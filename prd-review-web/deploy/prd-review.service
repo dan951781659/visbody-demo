@@ -7,7 +7,7 @@ Type=simple
 User=prd-review
 Group=prd-review
 WorkingDirectory=/opt/prd-review-web
-Environment=REVIEW_HOST=127.0.0.1 REVIEW_PORT=8765
+Environment=REVIEW_HOST=127.0.0.1 REVIEW_PORT=8765 REVIEW_REQUIRE_AUTH=1
 EnvironmentFile=-/etc/prd-review.env
 ExecStart=/usr/bin/python3 -B -u /opt/prd-review-web/server.py
 Restart=on-failure

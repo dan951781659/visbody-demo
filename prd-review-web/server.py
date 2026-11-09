@@ -632,7 +632,7 @@ class Handler(SimpleHTTPRequestHandler):
     def authenticate(self):
         users=read_users(USERS_FILE)
         if not users:
-            if HOST not in ('127.0.0.1','localhost','::1'):
+            if HOST not in ('127.0.0.1','localhost','::1') or os.environ.get('REVIEW_REQUIRE_AUTH') == '1':
                 self.reply(503, {'error':'公网服务必须先创建账号'}); return False
             self.identity={'username':'local','name':'本机用户','role':'admin'}
         else:
@@ -660,6 +660,12 @@ class Handler(SimpleHTTPRequestHandler):
         if self.path=='/healthz':return self.reply(200,{'ok':True,'version':VERSION})
         if not self.authenticate():return
         path=self.path.split('?')[0]
+        if path == '/login':
+            self.send_response(302)
+            self.send_header('Location', '/')
+            self.send_header('Content-Length', '0')
+            self.end_headers()
+            return
         if path.startswith('/api/jobs/'):
             with history_db() as db:row=db.execute('SELECT id,owner,status,stage,report_id,error FROM jobs WHERE id=?',(path.rsplit('/',1)[-1],)).fetchone()
             if not row or not self.can_read(row[1]):return self.reply(404,{'error':'任务不存在'})
@@ -884,7 +890,7 @@ class LimitedHTTPServer(ThreadingHTTPServer):
 
 if __name__ == '__main__':
     try:
-        if HOST not in ('127.0.0.1','localhost','::1') and not read_users(USERS_FILE):raise ValueError('公网监听必须先创建账号，运行 accounts.py')
+        if (HOST not in ('127.0.0.1','localhost','::1') or os.environ.get('REVIEW_REQUIRE_AUTH') == '1') and not read_users(USERS_FILE):raise ValueError('公网监听必须先创建账号，运行 accounts.py')
         start_worker()
         print('PRD Review v' + VERSION + ' · http://' + HOST + ':' + str(PORT), flush=True)
         LimitedHTTPServer((HOST, PORT), Handler).serve_forever()

@@ -136,11 +136,42 @@ curl -fsS http://127.0.0.1:8765/healthz
 sudo nginx -t
 ```
 
-Nginx 的 `location /` 应代理到 `http://127.0.0.1:8765`，并保留原始
-`Host`。若本机健康检查失败，先查 `sudo journalctl -u prd-review.service -n 80 --no-pager`。
+Nginx 使用 `deploy/nginx.conf`，网页从 `public` 目录直接提供，`/api/`、
+`/login` 和 `/healthz` 代理到 `http://127.0.0.1:8765`，并保留原始 `Host`。若本机健康检查失败，先查 `sudo journalctl -u prd-review.service -n 80 --no-pager`。
 若健康检查通过而域名访问失败，再检查 Nginx 的站点配置和错误日志。
 
 网页自动审阅使用独立浏览器服务。Playwright 1.60.0 要求 Python 3.9+，请用单独
 的 Python 3.9+ 环境或现有浏览器容器启动 `browser_service.py`，在主服务配置
 `REVIEW_BROWSER_URL` 和两端一致的 `BROWSER_SERVICE_TOKEN`。Python 3.6.9 的
 systemd 单元只启动主服务。浏览器服务接通后才可执行网页截图审阅。
+
+## 本次流水线与 Nginx 修复
+
+截图中的 Python 3.7.9 构建失败发生在 `importlib.import_module` 导入 `accounts` 时。
+流水线在仓库根目录执行检查，项目模块位于 `prd-review-web` 子目录，需配置模块搜索路径。
+将华为云构建步骤原有的 AST/importlib 单行检查替换为下面的命令。流水线界面中的旧命令需要运维更新。
+
+```sh
+set -eu
+python3 --version
+python3 -B prd-review-web/deploy/check_build.py
+```
+
+打包整个 `prd-review-web` 目录，保留 `accounts.py`、`web_import.py` 和 `package_import.py` 等依赖。
+部署路径示例为 `/opt/prd-review-web`。Nginx 的 `root` 仅指向其中 `public` 目录，
+服务账号需有数据目录写权限，Nginx 用户需有静态文件读权限。
+
+使用 `deploy/nginx.conf` 时替换域名和路径。已有 HTTPS 站点可将其中 location 配置合并到
+现有 HTTPS server，浏览器通过 HTTPS 登录。静态页面可以独立打开，评分、任务及历史需要后端服务运行。
+网页“账号登录”入口由后端鉴权后返回首页。
+
+服务模板启用 `REVIEW_REQUIRE_AUTH=1`。首次安装需创建 `prd-review` 系统账号、授予数据目录权限，
+并在启动前创建应用管理员。例如使用默认数据目录时执行
+
+```sh
+sudo install -d -o prd-review -g prd-review -m 0700 /opt/prd-review-web/.local
+sudo -u prd-review /usr/bin/python3 /opt/prd-review-web/accounts.py admin --name 管理员 --admin --file /opt/prd-review-web/.local/users.json
+```
+
+已有部署应使用原有账号和数据目录。若设置了 `REVIEW_DATA_DIR` 或 `REVIEW_USERS_FILE`，
+上面的账号文件路径必须与服务环境一致。更新代码后重启 systemd 服务，运行 `nginx -t` 通过后重载 Nginx。
