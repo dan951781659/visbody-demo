@@ -151,15 +151,15 @@ systemd 单元只启动主服务。浏览器服务接通后才可执行网页截
 
 截图中的 Python 3.7.9 构建失败发生在 `importlib.import_module` 导入 `accounts` 时。
 流水线在仓库根目录执行检查，项目模块位于 `prd-review-web` 子目录，需配置模块搜索路径。
-将华为云构建步骤原有的 AST/importlib 单行检查替换为下面的命令。流水线界面中的旧命令需要运维更新。
+将华为云构建步骤原有的 AST/importlib 单行检查和旧版文件清单打包命令整体替换为下面的命令。流水线界面中的旧命令需要运维更新。
 
 ```sh
 set -eu
 python3 --version
-python3 -B prd-review-web/deploy/check_build.py
+sh prd-review-web/deploy/build_package.sh
 ```
 
-打包整个 `prd-review-web` 目录，保留 `accounts.py`、`web_import.py` 和 `package_import.py` 等依赖。
+产物仍为 `dist/hudandan-web-dist.tar.gz`，压缩包包含顶层 `prd-review-web/`。脚本先检查真实模块导入，再按运行文件清单打包并校验必要文件；不包含 `.local`、`.env`、虚拟环境和真实密钥。只打包 `server.py`、`public`、`docs` 的旧指令会遗漏本地模块，导致 `ModuleNotFoundError: No module named 'accounts'`。
 部署路径示例为 `/opt/prd-review-web`。Nginx 的 `root` 仅指向其中 `public` 目录，
 服务账号需有数据目录写权限，Nginx 用户需有静态文件读权限。
 
@@ -177,6 +177,12 @@ sudo -u prd-review /usr/bin/python3 /opt/prd-review-web/accounts.py admin --name
 
 已有部署应使用原有账号和数据目录。若设置了 `REVIEW_DATA_DIR` 或 `REVIEW_USERS_FILE`，
 上面的账号文件路径必须与服务环境一致。更新代码后重启 systemd 服务，运行 `nginx -t` 通过后重载 Nginx。
+
+### 现有 hudandan-demo 域名
+
+`deploy/hudandan-demo.nginx.conf` 对应 `hudandan-demo.visbodyfit.com` 和当前服务器目录 `/visdata/demo/hudandan/prd-review-web/public`。先用 `nginx -T` 确认实际加载的站点目录及该域名已有配置；合并到已有站点或放到已被包含的配置目录，不重复定义域名、不覆盖其他站点。页面由 Nginx 提供，API 代理到本机 8765；先修复缺文件的部署包，再重启实际服务 `hudandan.service`。
+
+在服务器从 `/visdata/demo/hudandan` 解压新版包，不要在其子目录再次解压出嵌套的 `prd-review-web/prd-review-web`，也不要清空 `.local`。使用 `/usr/bin/python3 -B prd-review-web/deploy/check_build.py` 验证服务器解释器与模块导入，再检查 `http://127.0.0.1:8765/healthz`。域名配置重载后用 `curl -I -H 'Host: hudandan-demo.visbodyfit.com' http://127.0.0.1/` 验证站点匹配。公网输入登录凭据或 API Key 前需配置 HTTPS。
 
 ## 历史版本说明
 
