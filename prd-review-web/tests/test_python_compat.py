@@ -4,6 +4,8 @@ import importlib.util
 import io
 import json
 import os
+import runpy
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -11,6 +13,7 @@ from unittest import mock
 
 
 SOURCE = Path(__file__).resolve().parents[1] / 'server.py'
+sys.path.insert(0, str(SOURCE.parent))
 spec = importlib.util.spec_from_file_location('review_server', str(SOURCE))
 server = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(server)
@@ -42,7 +45,8 @@ class CompatibilityTests(unittest.TestCase):
         local.mkdir()
         (local / 'ai.json').write_text(json.dumps({'key': 'private-test-value'}))
         (self.root / 'server.py').write_text('private-source')
-        for name, value in (('PUBLIC', public), ('LOCAL', local)):
+        for name, value in (('PUBLIC', public), ('LOCAL', local),
+                            ('USERS_FILE', local / 'users.json'), ('HOST', '127.0.0.1')):
             patch = mock.patch.object(server, name, value)
             patch.start()
             self.addCleanup(patch.stop)
@@ -92,6 +96,15 @@ class CompatibilityTests(unittest.TestCase):
 
     def test_request_threads_are_daemons(self):
         self.assertTrue(server.ThreadingHTTPServer.daemon_threads)
+
+    def test_account_creation(self):
+        path = self.root / 'accounts.json'
+        args = ['accounts.py', 'test-user', '--name', '测试用户', '--file', str(path)]
+        with mock.patch.object(sys, 'argv', args), mock.patch('getpass.getpass', return_value='test-only-password'), mock.patch('builtins.print'):
+            runpy.run_path(str(SOURCE.parent / 'accounts.py'), run_name='__main__')
+        data = json.loads(path.read_text(encoding='utf-8'))
+        self.assertEqual(data['test-user']['name'], '测试用户')
+        self.assertNotEqual(data['test-user']['password'], 'test-only-password')
 
 
 if __name__ == '__main__':

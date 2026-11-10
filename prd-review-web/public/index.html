@@ -351,6 +351,7 @@ main,section,aside,.card,.verdict,.item-body{min-width:0}
 @media(max-width:640px){.uploader-field{margin:14px 16px 0}.history-card,.plan-card{padding:16px}.history-card{margin:18px 0}.composer-foot{align-items:stretch;flex-direction:column}.foot-right{justify-content:flex-end;flex-wrap:wrap}.field.inline{flex-wrap:wrap}.field.inline select{width:100%}.card-head{flex-wrap:wrap}.segmented{max-width:100%;flex-wrap:wrap}.report-actions{width:100%;flex-direction:row}.report-head{padding:20px;gap:18px}.verdict{min-width:0;flex-basis:100%}.extra-grid{grid-template-columns:1fr}.dots{gap:2px}.dots i{width:5px;height:5px}.item-head{padding:12px 14px;gap:8px}.item-body{padding:0 14px 16px}.report-nav{position:static}.dim{scroll-margin-top:80px}.top-actions{min-width:0}.top-actions .chip{max-width:130px;overflow:hidden}.dialog{max-height:calc(100dvh - 24px)}.modal{padding:12px}.grade-banner{padding:14px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media print{.history-card,.uploader-field{display:none!important}.plan-card,.dim,.grade-banner{box-shadow:none}.item-body{display:block!important}.report-nav{display:none!important}.plan-card li{break-inside:avoid}}
+.evidence-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:18px 0}.evidence-item{border:1px solid var(--line);border-radius:8px;padding:12px;min-width:0}.evidence-item img{width:100%;height:auto;display:block;border-radius:6px}.evidence-item p{font-size:12px;overflow-wrap:anywhere}.evidence-item summary{cursor:pointer;font-size:13px;font-weight:600}.job-row{padding:12px 0;border-bottom:1px solid var(--line);font-size:13px;overflow-wrap:anywhere}.job-row .btn{margin:8px 0}.job-error{color:var(--red,#a83e2f);margin:8px 0}.history-card details>ul{padding:14px 20px;font-size:13px;line-height:1.8}
 </style>
 </head>
 <body>
@@ -363,6 +364,7 @@ main,section,aside,.card,.verdict,.item-body{min-width:0}
     </a>
     <div class="top-actions">
       <span class="chip" id="engineChip"><span class="dot"></span><span id="engineText">检查中</span></span>
+      <a class="btn ghost" href="/login">账号登录</a>
       <button class="btn ghost" id="settings">评分服务设置</button>
     </div>
   </div>
@@ -372,7 +374,7 @@ main,section,aside,.card,.verdict,.item-body{min-width:0}
   <section class="hero">
     <p class="eyebrow">Product Quality Workspace</p>
     <h1>让需求，<em>在评审前</em>更清楚。</h1>
-    <p class="lede">导入语雀文档或 Markdown，按六个维度、二十个检查项逐条审阅。每一处扣分都回到原文行号，并给出可执行的修改方向。</p>
+    <p class="lede">导入需求网页、语雀文档或 Markdown，按六个维度、二十个检查项逐条审阅。每一处扣分都回到原文行号，并给出可执行的修改方向。</p>
     <ul class="facts">
       <li><b>6</b> 个维度</li>
       <li><b>20</b> 个检查项</li>
@@ -395,13 +397,13 @@ main,section,aside,.card,.verdict,.item-body{min-width:0}
 
         <div class="pane" id="pane-link" role="tabpanel" aria-labelledby="tab-link">
           <div class="field">
-            <span>语雀文档链接</span>
+            <span>文档 / 网页链接</span>
             <div class="row">
-              <input id="link" type="text" spellcheck="false" placeholder="https://www.yuque.com/团队/知识库/文档">
-              <button class="btn" id="fetchBtn">读取正文</button>
+              <input id="link" type="text" spellcheck="false" placeholder="https://…（语雀或交互式需求网页）">
+              <button class="btn" id="fetchBtn">预览正文</button>
             </div>
           </div>
-          <p class="hint">支持带标题的分享文本，会自动提取链接。语雀优先走开放 API 读取 Markdown；其他公开网页回退为正文提取。</p>
+          <p class="hint">支持带标题的分享文本，会自动提取链接。语雀优先走开放 API 读取 Markdown；交互式需求网页可直接点击「开始审阅」：后台浏览器检查页面与交互并保存截图证据，无需先读取正文。未覆盖内容会明确列出。</p>
           <details class="adv" id="yuqueBox" style="margin-top:12px">
             <summary>语雀授权 · 私有 / 企业空间</summary>
             <div class="inner">
@@ -419,10 +421,10 @@ main,section,aside,.card,.verdict,.item-body{min-width:0}
         <div class="pane hidden" id="pane-file" role="tabpanel" aria-labelledby="tab-file">
           <div class="drop" id="drop" tabindex="0" role="button" aria-label="选择 Markdown 文件">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
-            <strong id="filename">拖入 Markdown 文件，或点击选择</strong>
+            <strong id="filename">拖入 Markdown / 交互式需求 ZIP，或点击选择</strong>
             <em>.md / .markdown / .txt · 最大 1 MB</em>
           </div>
-          <input id="file" type="file" accept=".md,.markdown,.txt,text/markdown,text/plain" class="hidden">
+          <input id="file" type="file" accept=".md,.markdown,.txt,.zip,text/markdown,text/plain" class="hidden">
           <p class="hint">文件会读入下方正文框，可继续编辑后再评分。</p>
         </div>
 
@@ -488,7 +490,7 @@ main,section,aside,.card,.verdict,.item-body{min-width:0}
 
       <section class="card note-card">
         <h3>有依据，再下结论</h3>
-        <p>扣分需定位到原文与行号；Demo 未打开时标记待核验，不假装已检查。AI 结果仅作初审，需人工复核后再用于正式评审。</p>
+        <p>扣分需定位到原文与行号；页面和交互仅按真实浏览器证据确认，未覆盖内容标记待核验。AI 结果仅作初审，需人工复核后再用于正式评审。</p>
       </section>
     </aside>
   </div>
@@ -563,7 +565,7 @@ function setText(t, source) {
 $('text').addEventListener('input', countChars);
 $('clear').onclick = () => {
   setText('', '');
-  $('file').value = ''; $('filename').textContent = '拖入 Markdown 文件，或点击选择';
+  $('file').value = ''; $('filename').textContent = '拖入 Markdown / 交互式需求 ZIP，或点击选择';
   clearError(); $('results').classList.add('hidden'); $('results').innerHTML = '';
   document.body.classList.remove('has-report');
   state.result = null;
@@ -581,7 +583,11 @@ document.querySelectorAll('[data-tab]').forEach(btn => {
 /* file */
 async function loadFile(file) {
   if (!file) return;
-  if (!/\.(md|markdown|txt)$/i.test(file.name)) return showError('请选择 .md / .markdown / .txt 文件');
+  if (!/\.(md|markdown|txt|zip)$/i.test(file.name)) return showError('请选择 Markdown、TXT 或交互式需求 ZIP 文件');
+  if (/\.zip$/i.test(file.name)) {
+    if(file.size>150*1024*1024)return showError('ZIP最大150MB');
+    try { toast('正在提取交互式需求包…');const raw=new Uint8Array(await file.arrayBuffer());let binary='';for(let i=0;i<raw.length;i+=16384)binary+=String.fromCharCode(...raw.subarray(i,i+16384));const r=await api('/api/import-package',{data:btoa(binary)});setText(r.text,file.name+' · '+r.pages+'个页面 · 静态提取/交互待核验');$('filename').textContent=file.name;clearError();toast('导入完成，请确认正文与覆盖材料');}catch(e){showError(e.message)}return;
+  }
   if (file.size > 1000000) return showError('文件超过 1MB，请拆分后分别审阅');
   try {
     const t = await file.text();
@@ -609,8 +615,9 @@ $('fetchBtn').onclick = async () => {
     if (r.url) $('link').value = r.url;
     toast('正文已读取，共 ' + r.text.length.toLocaleString() + ' 字');
     if (r.warning) toast(r.warning);
+    if (r.pending?.length) toast('已导入静态材料，实际页面交互仍待核验，详见正文末尾');
   } catch (e) { showError(e.message); }
-  finally { b.disabled = false; b.textContent = '读取正文'; }
+  finally { b.disabled = false; b.textContent = '预览正文'; }
 };
 
 /* yuque token */
@@ -721,20 +728,36 @@ function startProgress() {
   setStep(0);
   const t0 = Date.now();
   $('elapsed').textContent = '0s';
-  const timers = [
-    setTimeout(() => { setStep(1); $('progressLabel').textContent = '模型正在逐项评分'; }, 900),
-    setTimeout(() => { setStep(2); $('progressLabel').textContent = '服务端正在校验分值与引用'; }, 12000),
-    setTimeout(() => { setStep(3); $('progressLabel').textContent = '正在生成审阅报告'; }, 45000)
-  ];
+  const timers = [];
+  $('progressLabel').textContent = '正在提交后台任务';
   const tick = setInterval(() => { $('elapsed').textContent = Math.round((Date.now() - t0) / 1000) + 's'; }, 500);
   return () => { timers.forEach(clearTimeout); clearInterval(tick); $('progress').classList.add('hidden'); };
+}
+
+async function waitForJob(id) {
+  while (true) {
+    const res=await fetch('/api/jobs/'+encodeURIComponent(id));
+    const job=await res.json();
+    if(!res.ok) throw Error(job.error || '任务读取失败');
+    $('progressLabel').textContent=job.stage || '任务处理中';
+    setStep(job.status==='queued' ? 0 : job.stage?.includes('模型') ? 2 : 1);
+    if(job.status==='completed') {
+      const response=await fetch('/api/history/'+job.report_id);
+      if(!response.ok) throw Error('报告读取失败');
+      return await response.json();
+    }
+    if(['failed','interrupted'].includes(job.status)) throw Error(job.error || job.stage);
+    await new Promise(resolve=>setTimeout(resolve,2000));
+  }
 }
 
 async function runReview() {
   if (state.busy) return;
   clearError();
   const text = $('text').value;
-  if (text.trim().length < 50) return showError('请先导入或粘贴至少 50 字的需求正文');
+  const linkMode = $('tab-link').getAttribute('aria-selected') === 'true';
+  const url = linkMode ? $('link').value.trim() : '';
+  if (!url && text.trim().length < 50) return showError('请填写需求链接，或粘贴至少50字的正文');
   if (!$('uploader').value.trim()) return showError('请先填写上传人姓名');
   const b = $('review');
   const stop = startProgress();
@@ -742,11 +765,14 @@ async function runReview() {
   b.innerHTML = '<span class="sp"></span>正在审阅…';
   $('results').classList.add('hidden');
   try {
-    const r = await api('/api/review', { text, uploader: $('uploader').value.trim(), scope: $('scope').value, ...state.cfg });
+    const job = await api('/api/jobs', { text: url ? '' : text, url, uploader: $('uploader').value.trim(), scope: $('scope').value, ...state.cfg });
+    localStorage.setItem('review-active-job', job.id);
+    const r = await waitForJob(job.id);
+    localStorage.removeItem('review-active-job');
     if (r.refusal) throw Error(r.refusal);
     state.result = r;
     renderReport(r);
-    loadHistory();
+    loadHistory();loadJobs();
     toast('审阅完成 · ' + (r.total ?? '—') + ' 分');
   } catch (e) {
     showError(e.message);
@@ -830,6 +856,15 @@ function renderReport(r) {
   h += '<button class="btn primary" onclick="exportReport()">导出审核报告</button>';
   h += '<button class="btn" onclick="window.print()">打印 / 存 PDF</button></div></div>';
 
+  if(r.browser_audit) {
+    const a=r.browser_audit;
+    h+='<section class="card history-card"><h3>浏览器检查证据</h3><p>本次记录 '+a.captures.length+' 个页面/状态、'+a.operations.length+' 次操作。截图已随本次评分发送模型；检查范围有限，不代表穷尽全部页面。</p><div class="evidence-grid">';
+    a.captures.forEach(c=>{h+='<details class="evidence-item"><summary>证据 '+esc(c.id)+' · '+esc(c.action)+'</summary><p>'+esc(c.url)+'</p><a href="'+esc(c.image_url)+'" target="_blank" rel="noopener"><img loading="lazy" src="'+esc(c.image_url)+'" alt="'+esc(c.action)+'的实际截图"></a></details>';});
+    h+='</div><details><summary>操作记录与未覆盖范围</summary><ul>';
+    a.operations.forEach(o=>{h+='<li>'+esc(o.action)+'：'+esc(o.result)+'</li>';});
+    a.pending.forEach(x=>{h+='<li>待核验：'+esc(x)+'</li>';});
+    h+='</ul></details></section>';
+  }
   if(r.grade) h += '<div class="grade-banner"><b>' + esc(r.grade.band) + ' · ' + esc(r.grade.status) + '</b><p>' + esc(r.grade.note) + '</p><span>上传人：' + esc(r.uploader) + ' · ' + esc(r.reviewed_at) + '</span></div>';
   // nav
   h += '<div class="report-nav"><div class="nav-tools">';
@@ -875,6 +910,9 @@ function renderReport(r) {
       h += '<span class="item-score ' + (na ? 'na' : '') + '">' + (na ? 'N/A' : x.score + '/5') + '</span>';
       h += '<svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
       h += '<div class="item-body"><p class="reason">' + esc(x.reason || '（未给出说明）') + '</p>';
+      if (x.browser_evidence_ids?.length && r.browser_audit) {
+        h+='<p class="reason">浏览器证据：'+x.browser_evidence_ids.map(id=>{const c=r.browser_audit.captures.find(c=>c.id===id);return c?'<a target="_blank" rel="noopener" href="'+esc(c.image_url)+'">截图 '+esc(id)+' · '+esc(c.action)+'</a>':'';}).join('；')+'</p>';
+      }
       if (x.evidence) {
         h += '<blockquote class="ev"><div class="meta"><b>第 ' + esc(x.line) + ' 行</b>';
         h += '<span class="fit ' + (x.evidence_verified ? 'ok' : 'no') + '">' + (x.evidence_verified ? '原文已匹配' : '引用待人工核对') + '</span></div>';
@@ -980,6 +1018,7 @@ function exportReport() {
     s += '| ' + d.name + ' | ' + d.earned + ' / ' + d.possible + ' | ' + rate + ' |\n';
   });
   s += '\n上传人：' + (r.uploader || '未记录') + '\n分档：' + (r.grade?.band || '未记录') + '\n评审建议：' + (r.grade?.status || '待人工复核') + '\n';
+  if(r.browser_audit) { s+='\n## 浏览器检查范围\n'; r.browser_audit.captures.forEach(c=>{s+='- 证据'+c.id+'：'+c.action+' · '+c.url+' · 截图路径 '+c.image_url+'\n';}); r.browser_audit.pending.forEach(x=>{s+='- 待核验：'+x+'\n';}); }
   s += '\n规则版本：' + (r.rule_version || '未记录') + '\n审核时间：' + (r.reviewed_at || '未记录') + '\n模型：' + (r.model || '未记录') + '\n';
   (r.dimensions || []).forEach(d => {
     s += '\n## ' + d.name + '（' + d.earned + '/' + d.possible + '）\n';
@@ -1005,8 +1044,18 @@ window.exportReport = exportReport;
 // Local review history (self-declared names, not authenticated identities).
 const nameBox=document.createElement('div');nameBox.className='uploader-field field';nameBox.innerHTML='<label for="uploader">上传人姓名（必填）</label><br><input id="uploader" type="text" maxlength="50" placeholder="请输入姓名" autocomplete="name"><span style="font-size:12px"> 姓名为自行填写，尚未验证账号身份</span>';
 document.querySelector('.editor').before(nameBox);
-const historyBox=document.createElement('section');historyBox.className='card history-card';historyBox.style.marginTop='24px';historyBox.innerHTML='<h3>审阅历史</h3><p>保存成功审阅的姓名、文档、时间、得分与完整报告。仅本机保存，重启后保留。</p><button id="refreshHistory" class="btn">刷新历史记录</button><div class="history-wrap" id="historyList"></div>';
+const historyBox=document.createElement('section');historyBox.className='card history-card';historyBox.style.marginTop='24px';historyBox.innerHTML='<h3>审阅历史</h3><p>保存成功审阅的姓名、文档、时间、得分与完整报告。服务端持久保存，重启后保留；成员查看自己的记录，管理员查看全部记录。</p><button id="refreshHistory" class="btn">刷新历史记录</button><div class="history-wrap" id="historyList"></div>';
 $('results').before(historyBox);
+const jobsBox=document.createElement('section');jobsBox.className='card history-card';jobsBox.innerHTML='<h3>我的后台任务</h3><p>关闭页面不会终止任务；服务重启会标记中断，可重新提交。</p><div id="jobsList"></div>';
+historyBox.before(jobsBox);
+async function loadJobs(){
+  try{const r=await fetch('/api/jobs');if(!r.ok)return;const data=await r.json();
+    $('jobsList').innerHTML=data.items.map(j=>'<div class="job-row"><span>'+esc(new Date(j.created*1000).toLocaleString())+' · '+esc(j.owner)+' · '+esc(j.stage)+'</span>'+(j.error?'<p class="job-error">'+esc(j.error)+'</p>':'')+(j.report_id?'<button class="btn" data-job-report="'+esc(j.report_id)+'">查看报告</button>':'')+'</div>').join('') || '<p>暂无任务</p>';
+    $('jobsList').querySelectorAll('[data-job-report]').forEach(b=>b.onclick=async()=>{const r=await fetch('/api/history/'+b.dataset.jobReport);if(r.ok)renderReport(await r.json());});
+  }catch(e){}
+}
+loadJobs();setInterval(loadJobs,10000);
+
 async function loadHistory(){try{const res=await fetch('/api/history');if(!res.ok)throw Error('读取失败');const data=await res.json();$('historyList').innerHTML='<table class="history-table"><thead><tr><th>时间</th><th>上传人</th><th>文档</th><th>得分</th><th>分档</th><th></th></tr></thead><tbody>'+data.items.map(x=>'<tr><td>'+esc(x.created)+'</td><td>'+esc(x.uploader)+'</td><td>'+esc(x.title)+'</td><td>'+esc(x.score??'—')+'</td><td>'+esc(x.grade)+'</td><td><button class="btn" data-history="'+esc(x.id)+'">查看报告</button></td></tr>').join('')+'</tbody></table>'+(data.items.length?'':'<p>暂无记录；旧报告不会自动补入。</p>');$('historyList').querySelectorAll('[data-history]').forEach(b=>b.onclick=async()=>{try{const res=await fetch('/api/history/'+b.dataset.history);if(!res.ok)throw Error('报告读取失败');renderReport(await res.json());}catch(e){toast(e.message)}});}catch(e){$('historyList').textContent='历史记录暂不可用，请确认服务已更新';}}
 $('refreshHistory').onclick=loadHistory;loadHistory();
 
@@ -1016,7 +1065,10 @@ function loadStatus() {
     state.status = r;
     buildRubric(r.rubric || []);
     $('stServer').className = 'status-item on';
-    $('stServer').querySelector('.v').textContent = '已连接 · 仅本机';
+    $('stServer').querySelector('.v').textContent = r.multiuser ? '已连接 · 团队服务' : '已连接 · 本机模式';
+    if(r.multiuser && r.user) { $('uploader').value=r.user.name; $('uploader').readOnly=true; nameBox.querySelector('span').textContent='当前登录账号：'+r.user.username+' · '+(r.user.role==='admin'?'管理员':'成员'); }
+    if(r.multiuser && r.user?.role==='admin') jobsBox.querySelector('h3').textContent='团队后台任务';
+    if(r.user?.role==='member') { $('settings')?.classList.add('hidden'); } 
     refreshEngine();
 
     const y = r.yuque || {};

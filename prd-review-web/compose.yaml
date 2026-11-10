@@ -1,0 +1,65 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    init: true
+    env_file: .env
+    environment:
+      REVIEW_BROWSER_URL: http://browser:8770
+    volumes:
+      - review-data:/data
+    networks: [review]
+    depends_on:
+      browser:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/healthz')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    read_only: true
+    tmpfs: [/tmp]
+  browser:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.browser
+    restart: unless-stopped
+    init: true
+    shm_size: 1gb
+    environment:
+      BROWSER_SERVICE_TOKEN: ${BROWSER_SERVICE_TOKEN:?请在.env配置浏览器服务密钥}
+      BROWSER_ASSET_HOSTS: ${BROWSER_ASSET_HOSTS:-}
+    networks: [review]
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8770/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    pids_limit: 256
+    mem_limit: 2g
+    # Chromium sandbox requires user namespaces; use the supplied upstream seccomp profile.
+    security_opt:
+      - seccomp=./deploy/seccomp_profile.json
+    cap_drop: [ALL]
+    read_only: true
+    tmpfs: [/tmp, /home/pwuser/.cache]
+  gateway:
+    image: caddy:2.10-alpine
+    restart: unless-stopped
+    environment:
+      REVIEW_DOMAIN: ${REVIEW_DOMAIN:?请配置绑定华为云公网IP的域名}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks: [review]
+    depends_on: [app]
+networks:
+  review:
+volumes:
+  review-data:
+  caddy-data:
+  caddy-config:
