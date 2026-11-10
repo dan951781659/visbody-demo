@@ -10,6 +10,7 @@ import json
 import os
 import re
 import socket
+import sys
 import time
 import sqlite3
 import uuid
@@ -17,10 +18,18 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from html.parser import HTMLParser
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from http.server import HTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
+from socketserver import ThreadingMixIn
 
-ROOT = Path(__file__).parent
+
+class ThreadingHTTPServer(ThreadingMixIn, HTTPServer):
+    """兼容 Python 3.6，保持请求线程随主进程退出。"""
+
+    daemon_threads = True
+
+
+ROOT = Path(__file__).resolve().parent
 PUBLIC = ROOT / 'public'
 LOCAL = ROOT / '.local'
 PORT = int(os.environ.get('REVIEW_PORT', '8765'))
@@ -445,7 +454,17 @@ class Handler(SimpleHTTPRequestHandler):
     server_version = 'PRDReview/' + VERSION
 
     def __init__(self, *a, **kw):
-        super().__init__(*a, directory=str(PUBLIC), **kw)
+        if sys.version_info >= (3, 7):
+            super().__init__(*a, directory=str(PUBLIC), **kw)
+        else:
+            super().__init__(*a, **kw)
+
+    def translate_path(self, path):
+        translated = super().translate_path(path)
+        if sys.version_info < (3, 7):
+            # 3.6 按工作目录解析路径；重新定位到 public，不切换进程工作目录。
+            translated = os.path.join(str(PUBLIC), os.path.relpath(translated, os.getcwd()))
+        return translated
 
     def log_message(self, *a):
         pass

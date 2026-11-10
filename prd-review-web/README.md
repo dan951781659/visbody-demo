@@ -4,10 +4,15 @@
 
 ## 启动
 
+最低兼容 Python 3.6.9，无第三方 Python 依赖。原实现使用的线程 HTTP 服务和静态目录参数依赖 Python 3.7；现已增加 3.6 兼容处理。Python 3.6 已停止官方维护，长期部署建议另行安装仍在维护的 Python 版本，不替换服务器系统自带的 Python。
+
 ```sh
-cd /Users/kean/Documents/零散咨询/prd-review-web
+cd /path/to/hudandan/prd-review-web
+python3 --version
 python3 server.py
 ```
+
+部署时确认启动服务的解释器与检查时一致（例如 systemd 的 `ExecStart=/usr/bin/python3 server.py`）。构建环境版本不会决定服务器运行版本；发布前应在服务器执行 `python3 -c 'import server'` 检查真实导入，启动后检查 `/` 和 `/api/status`。完整评分还依赖服务器 CA 证书、OpenSSL、网络及模型配置，不能只根据语法检查判断。
 
 访问 http://127.0.0.1:8765 。无第三方 Python 依赖，仅监听本机。
 
@@ -62,6 +67,7 @@ python3 server.py
 
 ## 变更记录
 
+- 2026-11-10：增加 Python 3.6.9 兼容处理，替换 3.7 新增的线程 HTTP 服务入口，兼容旧版静态文件路径解析；评分规则未修改。
 - v1.2.0：评分链路真实跑通（兼容 `max_completion_tokens` 等网关差异）；AI 密钥可选本机保存，刷新免重填；信息不足的维度不再显示为高分并单独标注；修正总分环依赖动画才落位、导航标签被裁切、范围说明混入英文 `all` 等问题。
 - v1.1.0：重做展示层（信息层级、报告分区、进度与状态反馈、移动端适配）；新增评分服务连通性自测、语雀授权本机保存、语雀正文行内标签清洗、更明确的上游错误提示；`/edit` 等链接后缀与分享短链给出针对性提示；页面与接口补 `no-store`、`nosniff`。
 - v1.0.0：首版，六维度 20 项评分、行号级证据、Markdown 报告导出。
