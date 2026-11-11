@@ -36,7 +36,7 @@ LOCAL = Path(os.environ.get('REVIEW_DATA_DIR', str(ROOT / '.local')))
 HOST = os.environ.get('REVIEW_HOST', '127.0.0.1')
 USERS_FILE = Path(os.environ.get('REVIEW_USERS_FILE', str(LOCAL / 'users.json')))
 REQUEST_USER = threading.local()
-JOB_QUEUE = queue.Queue(maxsize=20)
+JOB_QUEUE = queue.Queue()
 BROWSER_URL = os.environ.get('REVIEW_BROWSER_URL', 'http://127.0.0.1:8770')
 AUTH_FAILURES = {}
 AUTH_LOCK = threading.Lock()
@@ -141,11 +141,31 @@ def yuque_parts(url):
     return p, raw
 
 
+def service_config():
+    path = Path(os.environ.get('REVIEW_CONFIG_FILE', str(LOCAL / 'service-config.json')))
+    if not path.exists():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding='utf-8'))
+        if not isinstance(data, dict):
+            raise ValueError()
+        for name in ('ai', 'yuque'):
+            section = data.get(name, {})
+            if not isinstance(section, dict) or any(not isinstance(v, str) for v in section.values()):
+                raise ValueError()
+        return data
+    except (ValueError, OSError):
+        raise ValueError('服务端授权配置文件无效，请联系管理员检查 service-config.json')
+
+
 def yuque_file():
-    user = getattr(REQUEST_USER, 'identity', {}).get('username', 'local')
-    return LOCAL / ('yuque.json' if user == 'local' else 'yuque-' + __import__('hashlib').sha256(user.encode()).hexdigest() + '.json')
+    return LOCAL / 'yuque.json'
+
 
 def saved_yuque():
+    shared = service_config()
+    if 'yuque' in shared:
+        return shared['yuque']
     try:
         data = json.loads(yuque_file().read_text('utf-8'))
         if isinstance(data, dict) and data.get('token'):
@@ -179,6 +199,9 @@ def hint_of(token):
 
 # ---- AI 配置（可选保存在本机，权限 600，不进版本库） ----
 def saved_ai():
+    shared = service_config()
+    if 'ai' in shared:
+        return shared['ai']
     try:
         data = json.loads((LOCAL / 'ai.json').read_text('utf-8'))
         if isinstance(data, dict) and data.get('key'):
@@ -209,7 +232,7 @@ def save_ai(key, base='', model=''):
 
 def ai_settings(payload):
     """优先用请求里的配置，其次环境变量，最后本机保存的配置。"""
-    payload = payload or {}
+    payload = {}  # All requests use the server-owned configuration.
     disk = saved_ai()
     key = (payload.get('key') or '').strip() or os.environ.get('REVIEW_API_KEY', '') or disk.get('key', '')
     base = (payload.get('base') or '').strip() or os.environ.get('REVIEW_API_BASE', '') or disk.get('base', '') or DEFAULT_BASE
@@ -289,7 +312,7 @@ def import_document(value, token=''):
     if not is_yuque:
         token = ''  # Never forward Yuque credentials to a requirements website.
     if is_yuque:
-        if not token:token=saved.get('token','')
+        token=saved.get('token','')
         try:
             return fetch_yuque(url, token)
         except ValueError as api_error:
@@ -478,7 +501,7 @@ def perform_review(data, started):
 
     key, base, model = ai_settings(data)
     if not key:
-        raise ValueError('尚未配置 AI 密钥：点击右上角「评分服务设置」填写 API Key 后重试（也可用 REVIEW_API_KEY 环境变量启动）。')
+        raise ValueError('平台尚未配置评分服务，请联系管理员设置服务端授权配置。')
 
     uploader=str(data.get('uploader') or '').strip()
     if not uploader or len(uploader)>50:raise ValueError('请填写上传人姓名（1–50字）')
@@ -722,6 +745,8 @@ class Handler(SimpleHTTPRequestHandler):
             data = json.loads(self.rfile.read(n) or b'{}')
             path = self.path.split('?')[0]
 
+            if path in ('/api/config', '/api/yuque'):
+                return self.reply(403, {'error':'授权由服务端配置文件统一管理，请联系管理员'})
             if path in ('/api/config','/api/test') and self.identity['role']!='admin':
                 return self.reply(403,{'error':'仅管理员可配置共享评分服务'})
             if self.identity['role']!='admin':
@@ -798,14 +823,10 @@ def submit_job(data,identity):
     data={k:v for k,v in data.items() if k in ('text','url','scope','uploader','key','base','model')}
     if data.get('url'):data['url']=validate(normalize_url(data['url']))
     elif not 50<=len(str(data.get('text','')).strip())<=100000:raise ValueError('正文需为50–100000字，或填写需求链接')
-    if not ai_settings(data)[0]:raise ValueError('请先配置评分服务')
+    if not ai_settings(data)[0]:raise ValueError('平台尚未配置评分服务，请联系管理员')
     owner=identity['username'];now=time.time();jid=uuid.uuid4().hex
     with JOB_LOCK:
         with history_db() as db:
-            active=db.execute("SELECT count(*) FROM jobs WHERE owner=? AND status IN ('queued','running')",(owner,)).fetchone()[0]
-            recent=db.execute('SELECT count(*) FROM jobs WHERE owner=? AND created>?',(owner,now-3600)).fetchone()[0]
-            if active>=2 or recent>=10:raise ValueError('每账号最多2个待处理任务、每小时10次审阅')
-            if JOB_QUEUE.full():raise ValueError('任务队列已满，请稍后重试')
             # Persist the input, never credentials. Restarted tasks are explicitly interrupted, not billed again.
             payload={k:v for k,v in data.items() if k not in ('key','base','model')}
             db.execute('INSERT INTO jobs VALUES (?,?,?,?,?,?,?,?,?)',(jid,owner,json.dumps(payload,ensure_ascii=False),'queued','排队等待浏览器/评分服务','','',now,now))

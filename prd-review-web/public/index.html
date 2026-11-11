@@ -352,6 +352,7 @@ main,section,aside,.card,.verdict,.item-body{min-width:0}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media print{.history-card,.uploader-field{display:none!important}.plan-card,.dim,.grade-banner{box-shadow:none}.item-body{display:block!important}.report-nav{display:none!important}.plan-card li{break-inside:avoid}}
 .evidence-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:18px 0}.evidence-item{border:1px solid var(--line);border-radius:8px;padding:12px;min-width:0}.evidence-item img{width:100%;height:auto;display:block;border-radius:6px}.evidence-item p{font-size:12px;overflow-wrap:anywhere}.evidence-item summary{cursor:pointer;font-size:13px;font-weight:600}.job-row{padding:12px 0;border-bottom:1px solid var(--line);font-size:13px;overflow-wrap:anywhere}.job-row .btn{margin:8px 0}.job-error{color:var(--red,#a83e2f);margin:8px 0}.history-card details>ul{padding:14px 20px;font-size:13px;line-height:1.8}
+#settings, #stEngineBtn, details.adv, #modal {display:none!important}
 </style>
 </head>
 <body>
@@ -484,7 +485,7 @@ main,section,aside,.card,.verdict,.item-body{min-width:0}
         <div class="status-list" id="statusList">
           <div class="status-item" id="stServer"><span class="dot"></span><span class="k">本地服务</span><span class="v">检查中…</span></div>
           <div class="status-item" id="stEngine"><span class="dot"></span><span class="k">评分模型</span><span class="v">检查中…</span><button id="stEngineBtn" class="hidden">配置</button></div>
-          <div class="status-item" id="stYuque"><span class="dot"></span><span class="k">语雀授权</span><span class="v">未保存</span></div>
+          <div class="status-item" id="stYuque"><span class="dot"></span><span class="k">语雀授权</span><span class="v">服务器未配置</span></div>
         </div>
       </section>
 
@@ -610,7 +611,7 @@ $('fetchBtn').onclick = async () => {
   const b = $('fetchBtn');
   b.disabled = true; b.textContent = '读取中…'; clearError();
   try {
-    const r = await api('/api/fetch', { url, yuque_token: $('yuqueToken').value.trim() });
+    const r = await api('/api/fetch', { url });
     setText(r.text, r.source);
     if (r.url) $('link').value = r.url;
     toast('正文已读取，共 ' + r.text.length.toLocaleString() + ' 字');
@@ -627,8 +628,8 @@ $('saveYuque').onclick = async () => {
   try {
     const r = await api('/api/yuque', { token });
     $('yuqueState').className = 'test-line ok';
-    $('yuqueState').textContent = '已保存到本机 · ' + (r.hint || '');
-    toast('语雀授权已保存到本机');
+    $('yuqueState').textContent = '服务器已配置 · ' + (r.hint || '');
+    toast('语雀授权服务器已配置');
     loadStatus();
   } catch (e) { $('yuqueState').className = 'test-line bad'; $('yuqueState').textContent = e.message; }
 };
@@ -687,7 +688,7 @@ $('save').onclick = async () => {
       const r = await api('/api/config', { ...cfg, remember: true });
       if (state.status) state.status.ai = { ...(state.status.ai || {}), saved: r.saved, hint: r.hint, base: r.base, model: r.model };
       if (state.status) state.status.configured = true;
-      toast('配置已生效，密钥已保存到本机');
+      toast('配置已生效，密钥服务器已配置');
     } catch (e) { toast('配置已生效（本机保存失败：' + e.message + '）'); }
   } else {
     toast(cfg.key ? '配置已生效（仅本次页面）' : '配置已生效');
@@ -765,7 +766,7 @@ async function runReview() {
   b.innerHTML = '<span class="sp"></span>正在审阅…';
   $('results').classList.add('hidden');
   try {
-    const job = await api('/api/jobs', { text: url ? '' : text, url, uploader: $('uploader').value.trim(), scope: $('scope').value, ...state.cfg });
+    const job = await api('/api/jobs', { text: url ? '' : text, url, uploader: $('uploader').value.trim(), scope: $('scope').value });
     localStorage.setItem('review-active-job', job.id);
     const r = await waitForJob(job.id);
     localStorage.removeItem('review-active-job');
@@ -1073,10 +1074,10 @@ function loadStatus() {
 
     const y = r.yuque || {};
     $('stYuque').className = 'status-item ' + (y.saved ? 'on' : 'off');
-    $('stYuque').querySelector('.v').textContent = y.saved ? (y.hint || '已保存到本机') : '未保存';
+    $('stYuque').querySelector('.v').textContent = y.saved ? (y.hint || '服务器已配置') : '服务器未配置';
     if (y.saved) {
       $('yuqueState').className = 'test-line ok';
-      $('yuqueState').textContent = '已保存到本机 · ' + (y.hint || '');
+      $('yuqueState').textContent = '服务器已配置 · ' + (y.hint || '');
     }
     if (!state.cfg.base) state.cfg.base = (r.ai && r.ai.base) || r.default_base || '';
     if (!state.cfg.model) state.cfg.model = (r.ai && r.ai.model) || r.default_model || '';

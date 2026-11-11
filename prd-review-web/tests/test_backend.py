@@ -68,6 +68,24 @@ class Backend(unittest.TestCase):
   self.assertEqual(status,200);self.assertEqual(result['status'],'completed')
   self.assertEqual(self.request('/api/history/'+result['report_id'],'alice')[1]['total'],100)
   self.assertEqual(self.request('/api/history/'+result['report_id'],'bob')[0],404)
+ def test_shared_config_ignores_request_credentials(self):
+  config={'ai':{'key':'server-key','base':'https://example.com/v1','model':'shared-model'},'yuque':{'token':'shared-token'}}
+  (server.LOCAL/'service-config.json').write_text(json.dumps(config))
+  with patch.dict(os.environ,{'REVIEW_API_KEY':'','REVIEW_API_BASE':'','REVIEW_MODEL':''}):
+   self.assertEqual(server.ai_settings({'key':'client-key','base':'https://evil.example'}),('server-key','https://example.com/v1','shared-model'))
+  server.REQUEST_USER.identity={'username':'bob'}
+  self.assertEqual(server.saved_yuque()['token'],'shared-token')
+  status,body=self.request('/api/status','alice')
+  self.assertEqual(status,200)
+  self.assertNotIn('server-key',json.dumps(body));self.assertNotIn('shared-token',json.dumps(body))
+  self.assertEqual(self.request('/api/yuque','admin',{'token':'overwrite'})[0],403)
+ def test_submission_has_no_account_quota(self):
+  with server.history_db() as db:
+   for i in range(12):db.execute('INSERT INTO jobs VALUES (?,?,?,?,?,?,?,?,?)',(str(i),'alice','{}','running','','','',time.time(),time.time()))
+  with patch.object(server,'ai_settings',return_value=('test','','')):
+   status,result=self.request('/api/jobs','alice',{'text':'test '*30,'uploader':'Alice'})
+  self.assertEqual(status,202)
+  server.JOB_QUEUE.get_nowait();server.JOB_QUEUE.task_done()
  def test_browser_private_address_blocked(self):
   with patch('browser_audit.socket.getaddrinfo',return_value=[(2,1,6,'',('127.0.0.1',443))]):
    with self.assertRaises(ValueError):public_hosts('https://example.com/')

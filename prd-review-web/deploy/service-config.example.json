@@ -1,0 +1,10 @@
+{
+  "ai": {
+    "base": "https://api.aa.com.cn/api/v1",
+    "model": "gpt-6.1-sol",
+    "key": ""
+  },
+  "yuque": {
+    "token": ""
+  }
+}
