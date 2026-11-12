@@ -23,6 +23,35 @@ class Backend(unittest.TestCase):
    with urllib.request.urlopen(req) as r:return r.status,json.load(r)
   except urllib.error.HTTPError as e:
    raw=e.read();return e.code,json.loads(raw) if raw else {}
+ def test_account_management_permissions_and_lifecycle(self):
+  self.assertEqual(self.request('/api/users','alice')[0],403)
+  self.assertEqual(self.request('/api/users','alice',{'action':'team'})[0],403)
+  status,result=self.request('/api/users','admin',{'action':'team'})
+  self.assertEqual(status,200);self.assertEqual(len(result['created']),5)
+  users=json.loads(server.USERS_FILE.read_text())
+  for account in result['created']:
+   self.assertTrue(verify(account['password'],users[account['username']]['password']))
+  self.assertEqual(users['hudandan']['role'],'admin')
+  status,again=self.request('/api/users','admin',{'action':'team'})
+  self.assertEqual(again['created'],[]);self.assertEqual(len(again['existing']),5)
+  self.assertEqual(users,json.loads(server.USERS_FILE.read_text()))
+  listing=self.request('/api/users','admin')[1]
+  self.assertNotIn('password',json.dumps(listing))
+  self.assertEqual(self.request('/api/users','admin',{'action':'update','username':'alice','enabled':False})[0],200)
+  self.assertEqual(self.request('/api/history','alice')[0],401)
+  self.assertEqual(self.request('/api/users','admin',{'action':'update','username':'admin','enabled':False})[0],400)
+  self.assertEqual(self.request('/api/users','admin',{'action':'update','username':'alice','enabled':True})[0],200)
+  self.assertEqual(self.request('/api/history','alice')[0],200)
+  status,reset=self.request('/api/users','admin',{'action':'reset','username':'alice'})
+  self.assertEqual(status,200)
+  self.assertEqual(self.request('/api/history','alice')[0],401)
+  self.assertTrue(verify(reset['password'],json.loads(server.USERS_FILE.read_text())['alice']['password']))
+  self.assertEqual(server.USERS_FILE.stat().st_mode & 0o777,0o600)
+ def test_last_admin_and_duplicate_account_guard(self):
+  from accounts import manage_user
+  with self.assertRaises(ValueError):manage_user(server.USERS_FILE,'update',{'username':'admin','role':'member'})
+  self.assertEqual(self.request('/api/users','admin',{'action':'create','username':'alice','name':'覆盖'})[0],400)
+  self.assertEqual(self.request('/api/users','admin',{'action':'create','username':'../x','name':'坏账号'})[0],400)
  def test_passwords(self):
   self.assertTrue(verify('alice-test-password',self.users['alice']['password']));self.assertFalse(verify('wrong',self.users['alice']['password']))
  def test_auth_roles_and_history(self):

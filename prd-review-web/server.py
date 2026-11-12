@@ -19,7 +19,7 @@ import base64
 import threading
 import queue
 import secrets
-from accounts import read_users, verify
+from accounts import read_users, verify, public_users, manage_user
 from package_import import import_package
 from web_import import import_web
 import urllib.error
@@ -671,7 +671,7 @@ class Handler(SimpleHTTPRequestHandler):
                 if not raw.startswith('Basic '):raise ValueError()
                 username,password=base64.b64decode(raw[6:],validate=True).decode().split(':',1)
                 account=users.get(username,{})
-                if not verify(password,account.get('password','')):raise ValueError()
+                if not account.get('enabled',True) or not verify(password,account.get('password','')):raise ValueError()
                 self.identity={**account,'username':username};self.identity.pop('password',None)
             except Exception:
                 with AUTH_LOCK:AUTH_FAILURES[ip]=failures+[time.time()]
@@ -686,6 +686,9 @@ class Handler(SimpleHTTPRequestHandler):
         if self.path=='/healthz':return self.reply(200,{'ok':True,'version':VERSION})
         if not self.authenticate():return
         path=self.path.split('?')[0]
+        if path == '/api/users':
+            if self.identity['role']!='admin':return self.reply(403,{'error':'仅管理员可管理账号'})
+            return self.reply(200,{'items':public_users(USERS_FILE)})
         if path == '/login':
             self.send_response(302)
             self.send_header('Location', '/')
@@ -745,6 +748,10 @@ class Handler(SimpleHTTPRequestHandler):
             data = json.loads(self.rfile.read(n) or b'{}')
             path = self.path.split('?')[0]
 
+            if path == '/api/users':
+                if self.identity['role']!='admin':return self.reply(403,{'error':'仅管理员可管理账号'})
+                if not read_users(USERS_FILE):raise ValueError('请先在服务器运行 accounts.py --init-team 初始化管理员')
+                return self.reply(200,manage_user(USERS_FILE,data.get('action'),data,self.identity['username']))
             if path in ('/api/config', '/api/yuque'):
                 return self.reply(403, {'error':'授权由服务端配置文件统一管理，请联系管理员'})
             if path in ('/api/config','/api/test') and self.identity['role']!='admin':

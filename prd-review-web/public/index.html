@@ -353,6 +353,18 @@ main,section,aside,.card,.verdict,.item-body{min-width:0}
 @media print{.history-card,.uploader-field{display:none!important}.plan-card,.dim,.grade-banner{box-shadow:none}.item-body{display:block!important}.report-nav{display:none!important}.plan-card li{break-inside:avoid}}
 .evidence-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:18px 0}.evidence-item{border:1px solid var(--line);border-radius:8px;padding:12px;min-width:0}.evidence-item img{width:100%;height:auto;display:block;border-radius:6px}.evidence-item p{font-size:12px;overflow-wrap:anywhere}.evidence-item summary{cursor:pointer;font-size:13px;font-weight:600}.job-row{padding:12px 0;border-bottom:1px solid var(--line);font-size:13px;overflow-wrap:anywhere}.job-row .btn{margin:8px 0}.job-error{color:var(--red,#a83e2f);margin:8px 0}.history-card details>ul{padding:14px 20px;font-size:13px;line-height:1.8}
 #settings, #stEngineBtn, details.adv, #modal {display:none!important}
+#accountsDialog::backdrop{background:rgba(17,29,25,.34)}
+#accountForm input{width:100%;min-width:0}
+#accountsList .history-table{min-width:0;width:100%}
+@media(max-width:640px){
+ #accountsDialog{padding:16px!important}
+ #accountsDialog .card-head{padding:4px 0 16px}
+ #accountsList table,#accountsList tbody{display:block;width:100%}
+ #accountsList thead{display:none}
+ #accountsList tr{display:grid;grid-template-columns:1fr auto;gap:8px;padding:14px 0;border-bottom:1px solid var(--line)}
+ #accountsList td{display:block;border:0;padding:0;min-width:0;white-space:normal}
+ #accountsList td:last-child{grid-column:1/-1}
+}
 </style>
 </head>
 <body>
@@ -365,7 +377,8 @@ main,section,aside,.card,.verdict,.item-body{min-width:0}
     </a>
     <div class="top-actions">
       <span class="chip" id="engineChip"><span class="dot"></span><span id="engineText">检查中</span></span>
-      <a class="btn ghost" href="/login">账号登录</a>
+      <a class="btn ghost" href="/login" id="loginLink">账号登录</a>
+      <button class="btn ghost hidden" id="manageAccounts" type="button">账号管理</button>
       <button class="btn ghost" id="settings">评分服务设置</button>
     </div>
   </div>
@@ -522,6 +535,25 @@ main,section,aside,.card,.verdict,.item-body{min-width:0}
   </div>
 </div>
 
+<dialog id="accountsDialog" class="card" aria-labelledby="accountsTitle" style="margin:auto;width:min(840px,calc(100% - 32px));max-height:85vh;overflow:auto;border:1px solid var(--line);padding:24px">
+  <div class="card-head"><h2 id="accountsTitle">团队账号</h2><button class="btn ghost" id="closeAccounts" type="button">关闭</button></div>
+  <p style="margin:12px 0;color:var(--muted)">管理员可查看团队记录和管理账号；成员只查看自己的记录。停用账号不会删除历史记录。</p>
+  <form id="accountForm" style="display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:20px 0">
+    <label class="field" style="flex:1;min-width:140px">姓名<input id="accountName" type="text" required maxlength="50" autocomplete="off"></label>
+    <label class="field" style="flex:1;min-width:140px">登录账号<input id="accountUsername" type="text" required maxlength="64" pattern="[A-Za-z0-9_-]+" autocomplete="off" placeholder="如 ouyaping"></label>
+    <label class="field">角色<select id="accountRole"><option value="member">成员</option><option value="admin">管理员</option></select></label>
+    <button class="btn primary" type="submit">新增账号</button>
+  </form>
+  <button class="btn" id="createTeam" type="button">创建指定的五位团队账号</button>
+  <p style="margin:8px 0;color:var(--muted)">胡丹丹、欧亚平、刘蒙、李杨、常俊杰。已有同名登录账号将跳过，不修改原密码或角色。</p>
+  <p id="accountsError" role="alert" style="color:var(--bad);margin:12px 0"></p>
+  <div id="accountCredentials" class="hidden" style="padding:16px;margin:16px 0;background:var(--surface-2);border:1px solid var(--line);border-radius:12px">
+    <strong>请保存并分别发送给对应同事，关闭窗口后不再显示密码。</strong>
+    <pre id="accountSecrets" style="white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0"></pre>
+    <button class="btn" id="downloadAccounts" type="button">下载本次账号信息</button>
+  </div>
+  <div id="accountsList" style="overflow-x:auto"></div>
+</dialog>
 <div class="toast-wrap" id="toasts"></div>
 
 <script>
@@ -1060,10 +1092,60 @@ loadJobs();setInterval(loadJobs,10000);
 async function loadHistory(){try{const res=await fetch('/api/history');if(!res.ok)throw Error('读取失败');const data=await res.json();$('historyList').innerHTML='<table class="history-table"><thead><tr><th>时间</th><th>上传人</th><th>文档</th><th>得分</th><th>分档</th><th></th></tr></thead><tbody>'+data.items.map(x=>'<tr><td>'+esc(x.created)+'</td><td>'+esc(x.uploader)+'</td><td>'+esc(x.title)+'</td><td>'+esc(x.score??'—')+'</td><td>'+esc(x.grade)+'</td><td><button class="btn" data-history="'+esc(x.id)+'">查看报告</button></td></tr>').join('')+'</tbody></table>'+(data.items.length?'':'<p>暂无记录；旧报告不会自动补入。</p>');$('historyList').querySelectorAll('[data-history]').forEach(b=>b.onclick=async()=>{try{const res=await fetch('/api/history/'+b.dataset.history);if(!res.ok)throw Error('报告读取失败');renderReport(await res.json());}catch(e){toast(e.message)}});}catch(e){$('historyList').textContent='历史记录暂不可用，请确认服务已更新';}}
 $('refreshHistory').onclick=loadHistory;loadHistory();
 
+/* ---------- account administration ---------- */
+let accountBusy=false;
+async function refreshAccounts(){
+  const response=await fetch('/api/users');
+  if(!response.ok)throw Error('账号列表读取失败，请确认使用管理员账号登录');
+  const data=await response.json();
+  $('accountsList').innerHTML='<table class="history-table"><thead><tr><th>姓名 / 账号</th><th>角色</th><th>状态</th><th>操作</th></tr></thead><tbody>'+data.items.map(u=>{
+    const self=u.username===state.status?.user?.username;
+    return '<tr><td>'+esc(u.name)+'<br><small>'+esc(u.username)+'</small></td><td>'+ (u.role==='admin'?'管理员':'成员')+'</td><td>'+(u.enabled?'启用':'已停用')+'</td><td><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-user="'+esc(u.username)+'" data-action="reset">重置密码</button>'+(self?'': '<button class="btn" data-user="'+esc(u.username)+'" data-action="update" data-enabled="'+(!u.enabled)+'">'+(u.enabled?'停用':'启用')+'</button><button class="btn" data-user="'+esc(u.username)+'" data-action="update" data-role="'+(u.role==='admin'?'member':'admin')+'">'+(u.role==='admin'?'设为成员':'设为管理员')+'</button>')+'</div></td></tr>';
+  }).join('')+'</tbody></table>';
+  $('accountsList').querySelectorAll('button[data-user]').forEach(b=>b.onclick=()=>{
+    if(!confirm('确定对 '+b.dataset.user+' 执行“'+b.textContent+'”？'))return;
+    const data={action:b.dataset.action,username:b.dataset.user};
+    if(b.dataset.enabled!==undefined)data.enabled=b.dataset.enabled==='true';
+    if(b.dataset.role)data.role=b.dataset.role;
+    accountAction(data);
+  });
+}
+async function accountAction(data){
+  if(accountBusy)return;
+  accountBusy=true;$('accountsError').textContent='';
+  $('accountsDialog').querySelectorAll('button').forEach(b=>b.disabled=true);
+  try{
+    const result=await api('/api/users',data);
+    const created=result.created || (result.password?[result]:[]);
+    if(created.length){
+      $('accountCredentials').classList.remove('hidden');
+      $('accountSecrets').textContent += ($('accountSecrets').textContent?'\n\n':'')+created.map(u=>(u.name||'')+' 账号：'+u.username+'\n密码：'+u.password).join('\n\n');
+    }
+    if(result.existing?.length)toast('已跳过已有账号：'+result.existing.join('、'));
+    if(data.action==='create')$('accountForm').reset();
+    await refreshAccounts();
+  }catch(e){$('accountsError').textContent=e.message;}
+  finally{accountBusy=false;$('accountsDialog').querySelectorAll('button').forEach(b=>b.disabled=false);}
+}
+$('manageAccounts').onclick=async()=>{
+  $('accountsError').textContent='';$('accountsDialog').showModal();
+  try{await refreshAccounts();}catch(e){$('accountsError').textContent=e.message;}
+};
+$('closeAccounts').onclick=()=>$('accountsDialog').close();
+$('accountsDialog').addEventListener('cancel',e=>{if(accountBusy)e.preventDefault();});
+$('accountsDialog').addEventListener('close',()=>{$('accountSecrets').textContent='';$('accountCredentials').classList.add('hidden');});
+$('accountForm').onsubmit=e=>{e.preventDefault();accountAction({action:'create',username:$('accountUsername').value.trim(),name:$('accountName').value.trim(),role:$('accountRole').value});};
+$('createTeam').onclick=()=>accountAction({action:'team'});
+$('downloadAccounts').onclick=()=>{
+  const url=URL.createObjectURL(new Blob([$ ('accountSecrets').textContent],{type:'text/plain;charset=utf-8'}));
+  const link=document.createElement('a');link.href=url;link.download='团队账号-请妥善保管.txt';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
 /* ---------- status ---------- */
 function loadStatus() {
   fetch('/api/status').then(r => r.json()).then(r => {
     state.status = r;
+    $('manageAccounts').classList.toggle('hidden',!(r.multiuser && r.user?.role==='admin'));
+    if(r.multiuser && r.user)$('loginLink').textContent=r.user.name+' · 已登录';
     buildRubric(r.rubric || []);
     $('stServer').className = 'status-item on';
     $('stServer').querySelector('.v').textContent = r.multiuser ? '已连接 · 团队服务' : '已连接 · 本机模式';
