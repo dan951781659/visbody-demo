@@ -223,3 +223,19 @@ python3 /visdata/demo/hudandan/prd-review-web/accounts.py --init-team --file /�
 命令仅输出本次新建账号的初始密码，不要在公开流水线日志中执行。重复运行不会重置已有密码。新账号即时生效，无需重启；代码更新后需先重启后端服务。每位同事通过浏览器登录框输入各自英文账号和密码，评分和语雀授权共用服务端配置。重置自己的密码后浏览器会要求重新登录。当前使用 HTTP Basic 登录，需要换账号时可在独立浏览器配置或无痕窗口中登录。
 
 普通 CLI 新增：`python3 accounts.py ouyaping --name 欧亚平 --file /实际持久化数据目录/users.json`，输出生成密码。空用户文件中的首个账号自动成为管理员；重复账号拒绝覆盖，请使用网页重置密码。
+
+
+## 线上统一授权安装（2026-11-12）
+
+密钥不随 Git 或构建产物分发。运维在服务器上安装一次，全员共用；后续更新代码不要删除 `/etc/prd-review`。读取顺序：显式 `REVIEW_CONFIG_FILE` → `/etc/prd-review/service-config.json`（存在时）→ 数据目录 `service-config.json` → 旧 `ai.json` / `yuque.json`。AI 环境变量仍优先，已有显式路径应改为新路径或将文件安装到该路径。
+
+将已填好的授权 JSON 通过内部安全渠道上传服务器，执行（`服务运行用户` 由 `systemctl show hudandan.service -p User` 查看，空值表示 root）：
+
+```sh
+sudo python3 /visdata/demo/hudandan/prd-review-web/deploy/install_service_config.py --source /上传目录/service-config.json --owner 服务运行用户
+sudo systemctl restart hudandan.service
+```
+
+脚本验证两项授权完整性，原子安装文件，设置文件属主及 600 权限，不打印密钥。部署目录变化或重新解压不影响此配置。若现有服务使用 `REVIEW_CONFIG_FILE`，需将该环境变量指向 `/etc/prd-review/service-config.json`，或使用 `--target` 安装到已有指定路径。Docker 应将此文件只读挂载到容器同一路径；单纯修改宿主机文件不会自动进入容器。
+
+登录后应显示模型名称与「语雀授权：服务器已配置」。401 表示尚未登录，不能据此判定未配置。配置状态表示已加载凭据，实际可用性仍取决于供应商密钥有效性和语雀文档权限。

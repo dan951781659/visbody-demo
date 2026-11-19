@@ -52,6 +52,24 @@ class Backend(unittest.TestCase):
   with self.assertRaises(ValueError):manage_user(server.USERS_FILE,'update',{'username':'admin','role':'member'})
   self.assertEqual(self.request('/api/users','admin',{'action':'create','username':'alice','name':'覆盖'})[0],400)
   self.assertEqual(self.request('/api/users','admin',{'action':'create','username':'../x','name':'坏账号'})[0],400)
+ def test_persistent_shared_config_installation(self):
+  import importlib.util
+  spec=importlib.util.spec_from_file_location('config_installer',Path(server.__file__).parent/'deploy'/'install_service_config.py')
+  installer=importlib.util.module_from_spec(spec);spec.loader.exec_module(installer)
+  source=server.LOCAL/'source.json';target=server.LOCAL/'persistent'/'service-config.json'
+  data={'ai':{'key':'fixture-key','base':'https://example.com/v1','model':'fixture-model'},'yuque':{'token':'fixture-token'}}
+  source.write_text(json.dumps(data));installer.install(source,target)
+  self.assertEqual(target.stat().st_mode & 0o777,0o600)
+  with patch.object(server,'SYSTEM_CONFIG_FILE',target),patch.dict(os.environ,{'REVIEW_CONFIG_FILE':'','REVIEW_API_KEY':'','REVIEW_API_BASE':'','REVIEW_MODEL':''}):
+   self.assertEqual(server.ai_settings({}),('fixture-key','https://example.com/v1','fixture-model'))
+   self.assertEqual(server.saved_yuque()['token'],'fixture-token')
+   status,response=self.request('/api/status','alice')
+   self.assertTrue(response['configured']);self.assertTrue(response['yuque']['saved'])
+   override=server.LOCAL/'override.json';override.write_text(json.dumps({'ai':{'key':'override'}}))
+   with patch.dict(os.environ,{'REVIEW_CONFIG_FILE':str(override)}):self.assertEqual(server.saved_ai()['key'],'override')
+  source.write_text('{}')
+  with self.assertRaises(ValueError):installer.install(source,target)
+  self.assertEqual(json.loads(target.read_text()),data)
  def test_passwords(self):
   self.assertTrue(verify('alice-test-password',self.users['alice']['password']));self.assertFalse(verify('wrong',self.users['alice']['password']))
  def test_auth_roles_and_history(self):

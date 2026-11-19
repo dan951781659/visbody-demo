@@ -1142,7 +1142,7 @@ $('downloadAccounts').onclick=()=>{
 };
 /* ---------- status ---------- */
 function loadStatus() {
-  fetch('/api/status').then(r => r.json()).then(r => {
+  fetch('/api/status').then(r => { if(!r.ok){const error=Error(r.status===401?'请先登录账号，再查看服务器授权状态':'服务状态读取失败');error.status=r.status;throw error;} return r.json(); }).then(r => {
     state.status = r;
     $('manageAccounts').classList.toggle('hidden',!(r.multiuser && r.user?.role==='admin'));
     if(r.multiuser && r.user)$('loginLink').textContent=r.user.name+' · 已登录';
@@ -1163,10 +1163,12 @@ function loadStatus() {
     }
     if (!state.cfg.base) state.cfg.base = (r.ai && r.ai.base) || r.default_base || '';
     if (!state.cfg.model) state.cfg.model = (r.ai && r.ai.model) || r.default_model || '';
-  }).catch(() => {
+  }).catch(error => {
+    $('engineText').textContent=error.status===401?'请先登录':'服务状态未知';
+    $('stYuque').querySelector('.v').textContent=error.status===401?'登录后读取':'状态未知';
     $('stServer').className = 'status-item off';
     $('stServer').querySelector('.v').textContent = '无法连接';
-    showError('无法连接本地服务，请确认 终端 中的服务仍在运行（双击「启动需求审阅台.command」）。');
+    showError(error.message || '无法读取服务状态，请联系管理员检查后端服务。');
   });
 }
 

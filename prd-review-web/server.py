@@ -141,8 +141,12 @@ def yuque_parts(url):
     return p, raw
 
 
+SYSTEM_CONFIG_FILE = Path('/etc/prd-review/service-config.json')
+
+
 def service_config():
-    path = Path(os.environ.get('REVIEW_CONFIG_FILE', str(LOCAL / 'service-config.json')))
+    explicit = os.environ.get('REVIEW_CONFIG_FILE', '').strip()
+    path = Path(explicit) if explicit else (SYSTEM_CONFIG_FILE if SYSTEM_CONFIG_FILE.exists() else LOCAL / 'service-config.json')
     if not path.exists():
         return {}
     try:
@@ -231,7 +235,7 @@ def save_ai(key, base='', model=''):
 
 
 def ai_settings(payload):
-    """优先用请求里的配置，其次环境变量，最后本机保存的配置。"""
+    """所有用户共用服务端授权，环境变量优先于配置文件。"""
     payload = {}  # All requests use the server-owned configuration.
     disk = saved_ai()
     key = (payload.get('key') or '').strip() or os.environ.get('REVIEW_API_KEY', '') or disk.get('key', '')
