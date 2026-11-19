@@ -60,7 +60,8 @@ def inspect(url,directory,extra_hosts='',progress=lambda s:None):
             if signature in seen:return False
             seen.add(signature);n=len(captures)+1;name=f'{n:02d}.jpg'
             page.screenshot(path=str(directory/name),type='jpeg',quality=65,animations='disabled',timeout=8000)
-            captures.append({'id':n,'url':page.url,'action':label,'file':name,'text':text[:6500]})
+            links=page.locator('main a[href],article a[href],body a[href],iframe[src]').evaluate_all("""els=>els.filter(e=>!e.closest('nav,header,footer') && e.getClientRects().length).slice(0,100).map(e=>({url:e.href||e.src,label:(e.innerText||e.title||'嵌入页面').slice(0,150),context:(e.closest('li,p,tr')?.innerText||'').slice(0,250)}))""")
+            captures.append({'title':page.locator('h1').first.inner_text() if page.locator('h1').count() else page.title(),'links':links,'id':n,'url':page.url,'action':label,'file':name,'text':text[:6500]})
             if len(text)>6500:pending.append(f'证据{n}页面文字超长，仅提取前6500字')
             progress('已检查 '+str(n)+' 个页面/交互状态')
             return True

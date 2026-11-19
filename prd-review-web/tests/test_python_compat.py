@@ -91,7 +91,7 @@ class CompatibilityTests(unittest.TestCase):
     def test_history_uses_local_database(self):
         status, _, body = self.request('/api/history')
         self.assertEqual(status, 200)
-        self.assertEqual(json.loads(body.decode('utf-8')), {'items': []})
+        self.assertEqual(json.loads(body.decode('utf-8')), {'items': [], 'total': 0})
         self.assertTrue((server.LOCAL / 'history.sqlite3').exists())
 
     def test_request_threads_are_daemons(self):

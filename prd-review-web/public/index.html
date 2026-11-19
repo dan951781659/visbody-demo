@@ -7,10 +7,10 @@
 <meta name="color-scheme" content="light">
 <style>
 :root{
-  --bg:#F4F6F2;--surface:#FFFFFF;--surface-2:#FAFBF7;
-  --ink:#16201C;--ink-2:#3B4842;--muted:#78857F;--muted-2:#9AA6A0;
-  --line:#E3E7DF;--line-2:#D3DAD2;
-  --accent:#0D6B5A;--accent-2:#13907A;--accent-soft:#E6F1EC;--accent-ink:#0A4F43;
+  --bg:#F4F8FF;--surface:#FFFFFF;--surface-2:#F4F8FF;
+  --ink:#172B49;--ink-2:#435672;--muted:#435672;--muted-2:#7790B1;
+  --line:#D8E6FA;--line-2:#D8E6FA;
+  --accent:#0066E7;--accent-2:#0066E7;--accent-soft:#F4F8FF;--accent-ink:#0066E7;
   --warn:#A2612F;--warn-soft:#FAF0E4;--bad:#A33D2F;--bad-soft:#FBEDE9;
   --r-sm:8px;--r:13px;--r-lg:18px;
   --shadow:0 1px 2px rgba(18,32,27,.05),0 12px 32px -22px rgba(18,32,27,.35);
@@ -40,14 +40,14 @@ input,select,textarea{font:inherit;color:inherit}
 .top-actions{display:flex;align-items:center;gap:10px}
 .chip{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 11px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);font-size:12px;color:var(--ink-2);white-space:nowrap}
 .chip .dot{width:6px;height:6px;border-radius:50%;background:var(--muted-2);flex:none}
-.chip.ok{border-color:#CBE2D9;background:var(--accent-soft);color:var(--accent-ink)}
+.chip.ok{border-color:#D8E6FA;background:var(--accent-soft);color:var(--accent-ink)}
 .chip.ok .dot{background:var(--accent-2);box-shadow:0 0 0 3px rgba(19,144,122,.16)}
 .chip.warn{border-color:#EBD9C4;background:var(--warn-soft);color:var(--warn)}
 .chip.warn .dot{background:var(--warn)}
 
 /* ---------- buttons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:34px;padding:0 14px;border-radius:var(--r-sm);border:1px solid var(--line-2);background:var(--surface);font-size:13.5px;font-weight:500;color:var(--ink);transition:.16s ease;white-space:nowrap}
-.btn:hover{border-color:#BCC7BE;background:#FCFDFB;box-shadow:0 1px 2px rgba(18,32,27,.06)}
+.btn:hover{border-color:#7790B1;background:#F4F8FF;box-shadow:0 1px 2px rgba(18,32,27,.06)}
 .btn:active{transform:translateY(.5px)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;box-shadow:0 6px 16px -10px rgba(13,107,90,.9)}
 .btn.primary:hover{background:var(--accent-ink);border-color:var(--accent-ink)}
@@ -102,7 +102,7 @@ input,select,textarea{font:inherit;color:inherit}
 .remember input{width:14px;height:14px;margin-top:2px;accent-color:var(--accent);flex:none;cursor:pointer}
 .remember code,.dialog-head code{font-family:var(--mono);font-size:11.5px;background:var(--accent-soft);color:var(--accent-ink);padding:1px 5px;border-radius:4px}
 input[type=text],input[type=url],input[type=password],select{width:100%;height:40px;padding:0 12px;border:1px solid var(--line-2);border-radius:var(--r-sm);background:var(--surface);font-size:13.5px;transition:.15s;box-shadow:0 1px 1px rgba(18,32,27,.03) inset}
-input:hover,select:hover{border-color:#BFC9C0}
+input:hover,select:hover{border-color:#7790B1}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(13,107,90,.12)}
 select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path d='M2.5 4.5L6 8l3.5-3.5' fill='none' stroke='%2378857F' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/></svg>");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px;width:auto}
 .hint{font-size:12px;color:var(--muted)}
@@ -126,7 +126,7 @@ textarea#text::placeholder{color:var(--muted-2);font-family:var(--font);font-siz
 /* error + foot */
 .banner{margin:14px 22px 0;padding:11px 14px;border-radius:var(--r-sm);font-size:13px;display:flex;gap:9px;align-items:flex-start}
 .banner.error{background:var(--bad-soft);color:var(--bad);border:1px solid #F0D6CF}
-.banner.ok{background:var(--accent-soft);color:var(--accent-ink);border:1px solid #CBE2D9}
+.banner.ok{background:var(--accent-soft);color:var(--accent-ink);border:1px solid #D8E6FA}
 .banner b{font-weight:650}
 .composer-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 22px 20px;border-top:1px solid var(--line);margin-top:18px;background:var(--surface-2)}
 .foot-right{display:flex;align-items:center;gap:14px}
@@ -137,7 +137,7 @@ kbd{font-family:var(--mono);font-size:10.5px;padding:2px 5px;border:1px solid va
 .progress{margin:0 22px 18px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
 .progress-top{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--ink-2)}
 .progress-top b{font-weight:600}
-.progress-bar{height:4px;border-radius:99px;background:var(--bg-2,#EFF1EB);overflow:hidden;margin-top:10px}
+.progress-bar{height:4px;border-radius:99px;background:var(--bg-2,#F4F8FF);overflow:hidden;margin-top:10px}
 .progress-bar i{display:block;height:100%;width:35%;border-radius:99px;background:linear-gradient(90deg,var(--accent-soft),var(--accent-2),var(--accent));animation:slide 1.6s ease-in-out infinite}
 @keyframes slide{0%{transform:translateX(-100%)}100%{transform:translateX(320%)}}
 .steps{display:flex;gap:18px;margin-top:10px;font-size:11.5px;color:var(--muted-2)}
@@ -148,26 +148,26 @@ kbd{font-family:var(--mono);font-size:10.5px;padding:2px 5px;border:1px solid va
 
 /* ---------- rail ---------- */
 .rubric-list{padding:4px 18px 6px}
-.rubric-row{display:grid;grid-template-columns:1fr auto;gap:6px 10px;padding:8px 0 9px;border-bottom:1px solid #F0F3EC}
+.rubric-row{display:grid;grid-template-columns:1fr auto;gap:6px 10px;padding:8px 0 9px;border-bottom:1px solid #F4F8FF}
 .rubric-row:last-child{border-bottom:0}
 .rubric-row span{font-size:12.5px;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rubric-row b{font-family:var(--mono);font-size:11.5px;font-weight:600;color:var(--accent);align-self:center}
-.rubric-row .wb{grid-column:1/-1;height:4px;border-radius:99px;background:#E9EEE4;overflow:hidden}
+.rubric-row .wb{grid-column:1/-1;height:4px;border-radius:99px;background:#D8E6FA;overflow:hidden}
 .rubric-row .wb i{display:block;height:100%;background:linear-gradient(90deg,var(--accent-2),var(--accent));border-radius:99px}
 .fineprint{padding:0 18px 16px;font-size:11.5px;line-height:1.7;color:var(--muted)}
 .status-list{padding:0 18px 14px;display:flex;flex-direction:column;gap:1px}
-.status-item{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid #F0F3EC;font-size:12.5px}
+.status-item{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid #F4F8FF;font-size:12.5px}
 .status-item:last-child{border-bottom:0}
 .status-item .dot{width:6px;height:6px;border-radius:50%;background:var(--muted-2);flex:none}
 .status-item.on .dot{background:var(--accent-2);box-shadow:0 0 0 3px rgba(19,144,122,.14)}
-.status-item.off .dot{background:#C9CFC7}
+.status-item.off .dot{background:#D8E6FA}
 .status-item .k{color:var(--muted);flex:none}
 .status-item .v{color:var(--ink-2);font-weight:550;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .status-item button{margin-left:auto;border:0;background:transparent;color:var(--accent);font-size:11.5px;font-weight:600;padding:2px 4px;border-radius:4px}
 .status-item button:hover{background:var(--accent-soft)}
-.note-card{background:linear-gradient(155deg,#F0F5EC,#E7F0E8);border-color:#DDE7DA}
+.note-card{background:linear-gradient(155deg,#F4F8FF,#F4F8FF);border-color:#D8E6FA}
 .note-card h3{font-size:13.5px;font-weight:620;margin-bottom:8px}
-.note-card p{font-size:12.5px;line-height:1.75;color:#4E5F56}
+.note-card p{font-size:12.5px;line-height:1.75;color:#435672}
 
 /* ---------- report ---------- */
 .report{margin:34px 0 90px}
@@ -175,7 +175,7 @@ kbd{font-family:var(--mono);font-size:10.5px;padding:2px 5px;border:1px solid va
 .ring{position:relative;width:132px;height:132px;flex:none}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring circle{fill:none;stroke-width:9;stroke-linecap:round}
-.ring .bg{stroke:#EEF1E9}
+.ring .bg{stroke:#F4F8FF}
 .ring .fg{stroke:var(--accent-2);animation:ringDraw 1.1s cubic-bezier(.16,.84,.44,1)}
 @keyframes ringDraw{from{stroke-dashoffset:326.7}}
 .ring.mid .fg{stroke:#C8912F}
@@ -203,7 +203,7 @@ kbd{font-family:var(--mono);font-size:10.5px;padding:2px 5px;border:1px solid va
 .report-nav button:hover{border-color:var(--line-2);box-shadow:0 1px 3px rgba(18,32,27,.07)}
 .report-nav button b{font-family:var(--mono);font-size:11px;color:var(--accent);font-weight:600}
 .report-nav button.on{background:var(--ink);border-color:var(--ink);color:#fff}
-.report-nav button.on b{color:#9AD8C8}
+.report-nav button.on b{color:#7790B1}
 .report-nav .sep{flex:1;min-width:10px;height:18px;border-left:1px solid var(--line-2);margin:0 4px}
 .report-nav .tools{gap:6px;display:flex;flex:none}
 
@@ -217,19 +217,19 @@ kbd{font-family:var(--mono);font-size:10.5px;padding:2px 5px;border:1px solid va
 .dim-head .sum.na b{color:var(--muted-2);font-size:15px;font-weight:500}
 .dim-head .sum.na span{font-size:11px}
 .dim-note{padding:10px 20px 12px;border-bottom:1px solid var(--line);background:var(--surface-2);color:var(--muted);font-size:12px;line-height:1.7}
-.dim-bar{height:3px;background:#EFF2EA}
+.dim-bar{height:3px;background:#F4F8FF}
 .dim-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent-2),var(--accent));transition:width .8s cubic-bezier(.16,.84,.44,1)}
 .dim-bar.mid i{background:linear-gradient(90deg,#D9A94E,#C8912F)}
 .dim-bar.low i{background:linear-gradient(90deg,#C9745C,#B4543F)}
 
 .items{padding:2px 0}
-.item{border-bottom:1px solid #F1F4EC}
+.item{border-bottom:1px solid #F4F8FF}
 .item:last-child{border-bottom:0}
 .item-head{display:flex;align-items:center;gap:11px;width:100%;padding:12px 20px;border:0;background:transparent;text-align:left;transition:background .14s}
 .item-head:hover{background:var(--surface-2)}
 .item-name{font-size:13.5px;color:var(--ink-2);flex:1;min-width:0}
 .dots{display:inline-flex;gap:4px;flex:none}
-.dots i{width:7px;height:7px;border-radius:2.5px;background:#E2E7DD}
+.dots i{width:7px;height:7px;border-radius:2.5px;background:#D8E6FA}
 .dots i.on{background:var(--accent-2)}
 .item[data-level="mid"] .dots i.on{background:#C8912F}
 .item[data-level="low"] .dots i.on{background:#B4543F}
@@ -241,16 +241,16 @@ kbd{font-family:var(--mono);font-size:10.5px;padding:2px 5px;border:1px solid va
 .item.open .item-body{display:block;animation:fade .2s ease}
 @keyframes fade{from{opacity:0;transform:translateY(-2px)}to{opacity:1;transform:none}}
 .reason{font-size:13px;line-height:1.78;color:var(--ink-2)}
-blockquote.ev{margin:12px 0 0;padding:10px 13px;border-left:2px solid #C3D6CA;background:var(--surface-2);border-radius:0 var(--r-sm) var(--r-sm) 0}
+blockquote.ev{margin:12px 0 0;padding:10px 13px;border-left:2px solid #D8E6FA;background:var(--surface-2);border-radius:0 var(--r-sm) var(--r-sm) 0}
 blockquote.ev .meta{display:flex;align-items:center;gap:8px;margin-bottom:5px;font-size:10.5px;color:var(--muted)}
 blockquote.ev .meta b{font-family:var(--mono);color:var(--ink-2);font-weight:600}
-blockquote.ev p{font-size:12.5px;line-height:1.7;color:#4C5B54;font-family:var(--mono)}
+blockquote.ev p{font-size:12.5px;line-height:1.7;color:#435672;font-family:var(--mono)}
 .fit{display:inline-flex;align-items:center;gap:4px;padding:1px 6px;border-radius:4px;font-size:10px;font-weight:600}
 .fit.ok{background:var(--accent-soft);color:var(--accent-ink)}
 .fit.no{background:var(--warn-soft);color:var(--warn)}
-.advice{display:flex;gap:9px;margin-top:11px;padding:11px 13px;border-radius:var(--r-sm);background:linear-gradient(180deg,#F3F8F1,#EDF4EA);border:1px solid #E2EBDF}
+.advice{display:flex;gap:9px;margin-top:11px;padding:11px 13px;border-radius:var(--r-sm);background:linear-gradient(180deg,#F4F8FF,#F4F8FF);border:1px solid #D8E6FA}
 .advice .t{font-size:10.5px;font-weight:700;color:var(--accent);letter-spacing:.08em;flex:none;padding-top:2px}
-.advice p{font-size:12.5px;line-height:1.72;color:#41534A}
+.advice p{font-size:12.5px;line-height:1.72;color:#435672}
 .extra-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
 .extra-grid h3{font-size:13px;font-weight:620;padding:15px 20px 0;display:flex;align-items:center;gap:7px}
 .extra-grid h3 .n{font-family:var(--mono);font-size:10.5px;color:var(--muted);font-weight:500;background:var(--surface-2);border:1px solid var(--line);border-radius:5px;padding:0 5px;line-height:16px}
@@ -335,7 +335,7 @@ details.adv .inner input{height:34px;font-size:12.5px}
   .item-body{display:block!important}
 }
 
-.plan-card{padding:28px;margin-top:24px}.plan-card h4{margin:22px 0 10px;padding:10px 14px;background:var(--soft,#f1f5ef);border-radius:8px;font-size:15px}.plan-card ol{padding-left:24px;margin:0}.plan-card li{padding:12px 6px;line-height:1.8;border-bottom:1px solid #e5ebe3}.plan-card a{color:#176f61;text-decoration:none;font-weight:600}.plan-card li p{margin:8px 0;color:#765a29;background:#fbf7ed;padding:10px;border-radius:6px}.history-table{width:100%;border-collapse:collapse;font-size:13px}.history-table td,.history-table th{text-align:left;padding:12px;border-bottom:1px solid #e5ebe3}.history-wrap{overflow:auto}.grade-banner{padding:16px;margin:18px 0;border:1px solid #d5e5da;border-radius:10px;background:#f0f6ed}.uploader-field{margin:16px 0}.uploader-field input{width:240px;max-width:100%}
+.plan-card{padding:28px;margin-top:24px}.plan-card h4{margin:22px 0 10px;padding:10px 14px;background:var(--soft,#F4F8FF);border-radius:8px;font-size:15px}.plan-card ol{padding-left:24px;margin:0}.plan-card li{padding:12px 6px;line-height:1.8;border-bottom:1px solid #D8E6FA}.plan-card a{color:#0066E7;text-decoration:none;font-weight:600}.plan-card li p{margin:8px 0;color:#765a29;background:#fbf7ed;padding:10px;border-radius:6px}.history-table{width:100%;border-collapse:collapse;font-size:13px}.history-table td,.history-table th{text-align:left;padding:12px;border-bottom:1px solid #D8E6FA}.history-wrap{overflow:auto}.grade-banner{padding:16px;margin:18px 0;border:1px solid #D8E6FA;border-radius:10px;background:#F4F8FF}.uploader-field{margin:16px 0}.uploader-field input{width:240px;max-width:100%}
 
 /* Shared layout corrections for all report and form surfaces. */
 main,section,aside,.card,.verdict,.item-body{min-width:0}
@@ -343,7 +343,7 @@ main,section,aside,.card,.verdict,.item-body{min-width:0}
 .uploader-field{margin:18px 22px 0;padding:14px 16px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-sm);display:flex;flex-direction:column;gap:8px}
 .uploader-field br{display:none}.uploader-field label{font-size:12px;font-weight:600;color:var(--ink-2)}.uploader-field span{color:var(--muted);line-height:1.6}.uploader-field input{width:100%;max-width:360px}
 .history-card{padding:22px;margin:24px 0}.history-card h3{font-size:16px;margin-bottom:8px}.history-card>p{font-size:13px;color:var(--muted);margin-bottom:16px}.history-card>.btn{margin-bottom:14px}.history-wrap{max-width:100%;border:1px solid var(--line);border-radius:8px}.history-table{min-width:650px;table-layout:fixed}.history-table th{background:var(--surface-2);font-size:12px;color:var(--muted);font-weight:600}.history-table td{vertical-align:top;overflow-wrap:anywhere}.history-table th:nth-child(1){width:21%}.history-table th:nth-child(2){width:18%}.history-table th:nth-child(3){width:27%}.history-table th:nth-child(4),.history-table th:nth-child(5){width:9%}.history-table th:last-child{width:16%}.history-table tbody tr:hover{background:var(--surface-2)}
-.dim>.reason{padding:16px 20px;background:#fcfdfb;border-bottom:1px solid var(--line)}
+.dim>.reason{padding:16px 20px;background:#F4F8FF;border-bottom:1px solid var(--line)}
 .item-body>.reason+.reason{margin-top:10px}.item-head{min-height:48px}.dim-head{flex-wrap:wrap}.dim-head h3{flex:1;min-width:160px}.dim-head .sum{white-space:nowrap}
 .plan-card{padding:24px;margin-top:20px}.plan-card>h3{font-size:17px;margin-bottom:10px}.plan-card ol{list-style:decimal;padding-left:24px}.plan-card li{padding:12px 4px}.plan-card h4{font-weight:600;line-height:1.6}.plan-card a:hover{text-decoration:underline}.plan-card li::marker{color:var(--accent);font-weight:600}
 .grade-banner{font-size:13px;line-height:1.8}.grade-banner>b{display:block;font-size:16px}.grade-banner p{margin:8px 0}.grade-banner span{display:block;color:var(--muted);font-size:12px}
@@ -366,7 +366,7 @@ main,section,aside,.card,.verdict,.item-body{min-width:0}
  #accountsList td:last-child{grid-column:1/-1}
 }
 </style>
-</head>
+<link rel="stylesheet" href="workspace.css"></head>
 <body>
 
 <header class="topbar">
@@ -414,10 +414,10 @@ main,section,aside,.card,.verdict,.item-body{min-width:0}
             <span>文档 / 网页链接</span>
             <div class="row">
               <input id="link" type="text" spellcheck="false" placeholder="https://…（语雀或交互式需求网页）">
-              <button class="btn" id="fetchBtn">预览正文</button>
+              <button class="btn" hidden id="fetchBtn">预览正文</button>
             </div>
           </div>
-          <p class="hint">支持带标题的分享文本，会自动提取链接。语雀优先走开放 API 读取 Markdown；交互式需求网页可直接点击「开始审阅」：后台浏览器检查页面与交互并保存截图证据，无需先读取正文。未覆盖内容会明确列出。</p>
+          <p class="hint">支持语雀分享链接和交互式需求网页。提交后自动读取正文、引用材料及 Demo。</p>
           <details class="adv" id="yuqueBox" style="margin-top:12px">
             <summary>语雀授权 · 私有 / 企业空间</summary>
             <div class="inner">
@@ -535,8 +535,8 @@ main,section,aside,.card,.verdict,.item-body{min-width:0}
   </div>
 </div>
 
-<dialog id="accountsDialog" class="card" aria-labelledby="accountsTitle" style="margin:auto;width:min(840px,calc(100% - 32px));max-height:85vh;overflow:auto;border:1px solid var(--line);padding:24px">
-  <div class="card-head"><h2 id="accountsTitle">团队账号</h2><button class="btn ghost" id="closeAccounts" type="button">关闭</button></div>
+<section id="accountsDialog" class="card" aria-labelledby="accountsTitle" style="margin:auto;width:min(840px,calc(100% - 32px));max-height:85vh;overflow:auto;border:1px solid var(--line);padding:24px">
+  <div class="card-head"><h2 id="accountsTitle">团队账号</h2><button class="btn ghost" hidden id="closeAccounts" type="button">关闭</button></div>
   <p style="margin:12px 0;color:var(--muted)">管理员可查看团队记录和管理账号；成员只查看自己的记录。停用账号不会删除历史记录。</p>
   <form id="accountForm" style="display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:20px 0">
     <label class="field" style="flex:1;min-width:140px">姓名<input id="accountName" type="text" required maxlength="50" autocomplete="off"></label>
@@ -550,10 +550,10 @@ main,section,aside,.card,.verdict,.item-body{min-width:0}
   <div id="accountCredentials" class="hidden" style="padding:16px;margin:16px 0;background:var(--surface-2);border:1px solid var(--line);border-radius:12px">
     <strong>请保存并分别发送给对应同事，关闭窗口后不再显示密码。</strong>
     <pre id="accountSecrets" style="white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0"></pre>
-    <button class="btn" id="downloadAccounts" type="button">下载本次账号信息</button>
+    <button class="btn" id="copyAccounts" type="button">复制账号信息</button><button class="btn" id="downloadAccounts" type="button">下载本次账号信息</button>
   </div>
   <div id="accountsList" style="overflow-x:auto"></div>
-</dialog>
+</section>
 <div class="toast-wrap" id="toasts"></div>
 
 <script>
@@ -598,15 +598,36 @@ function setText(t, source) {
 $('text').addEventListener('input', countChars);
 $('clear').onclick = () => {
   setText('', '');
-  $('file').value = ''; $('filename').textContent = '拖入 Markdown / 交互式需求 ZIP，或点击选择';
+  if(inputMode==='file'){fileRead++;drafts.file={text:'',source:''}}
+  if(inputMode==='file')$('file').value = ''; if(inputMode==='file')$('filename').textContent = '拖入 Markdown / 交互式需求 ZIP，或点击选择';
   clearError(); $('results').classList.add('hidden'); $('results').innerHTML = '';
   document.body.classList.remove('has-report');
   state.result = null;
 };
 
+const drafts={file:{text:'',source:''},paste:{text:'',source:''}};
+let inputMode='link', fileRead=0;
+function fieldError(id,message){
+ const field=$(id),note=document.createElement('p');
+ document.querySelectorAll('.field-error').forEach(n=>n.remove());
+ note.className='field-error';note.id=id+'-error';note.setAttribute('role','alert');note.textContent=message;
+ field.after(note);field.setAttribute('aria-invalid','true');field.setAttribute('aria-describedby',note.id);field.focus();
+}
+function clearFieldErrors(){
+ document.querySelectorAll('.field-error').forEach(n=>n.remove());
+ document.querySelectorAll('[aria-invalid=true]').forEach(n=>{n.removeAttribute('aria-invalid');n.removeAttribute('aria-describedby')});
+}
+function fileResult(t,source){
+ drafts.file={text:t,source};
+ if(inputMode==='file')setText(t,source);
+}
+document.querySelector('.composer').addEventListener('input',clearFieldErrors);
 /* tabs */
 document.querySelectorAll('[data-tab]').forEach(btn => {
   btn.onclick = () => {
+    if(inputMode!=='link')drafts[inputMode]={text:$('text').value,source:state.source};
+    inputMode=btn.dataset.tab;clearFieldErrors();clearError();
+    if(drafts[inputMode])setText(drafts[inputMode].text,drafts[inputMode].source);
     document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-selected', String(b === btn)));
     ['link', 'file', 'paste'].forEach(k => $('pane-' + k).classList.toggle('hidden', k !== btn.dataset.tab));
     if (btn.dataset.tab === 'paste') $('text').focus();
@@ -616,18 +637,20 @@ document.querySelectorAll('[data-tab]').forEach(btn => {
 /* file */
 async function loadFile(file) {
   if (!file) return;
-  if (!/\.(md|markdown|txt|zip)$/i.test(file.name)) return showError('请选择 Markdown、TXT 或交互式需求 ZIP 文件');
+  const version=++fileRead;
+  const fail=message=>{if(version===fileRead && inputMode==='file')fieldError('drop',message)};
+  if (!/\.(md|markdown|txt|zip)$/i.test(file.name)) return fail('请选择 Markdown、TXT 或交互式需求 ZIP 文件');
   if (/\.zip$/i.test(file.name)) {
-    if(file.size>150*1024*1024)return showError('ZIP最大150MB');
-    try { toast('正在提取交互式需求包…');const raw=new Uint8Array(await file.arrayBuffer());let binary='';for(let i=0;i<raw.length;i+=16384)binary+=String.fromCharCode(...raw.subarray(i,i+16384));const r=await api('/api/import-package',{data:btoa(binary)});setText(r.text,file.name+' · '+r.pages+'个页面 · 静态提取/交互待核验');$('filename').textContent=file.name;clearError();toast('导入完成，请确认正文与覆盖材料');}catch(e){showError(e.message)}return;
+    if(file.size>150*1024*1024)return fail('ZIP最大150MB');
+    try { toast('正在提取交互式需求包…');const raw=new Uint8Array(await file.arrayBuffer());let binary='';for(let i=0;i<raw.length;i+=16384)binary+=String.fromCharCode(...raw.subarray(i,i+16384));const r=await api('/api/import-package',{data:btoa(binary)});if(version!==fileRead)return;fileResult(r.text,file.name+' · '+r.pages+'个页面 · 静态提取/交互待核验');$('filename').textContent=file.name;clearError();toast('导入完成，请确认正文与覆盖材料');}catch(e){fail(e.message)}return;
   }
-  if (file.size > 1000000) return showError('文件超过 1MB，请拆分后分别审阅');
+  if (file.size > 1000000) return fail('文件超过 1MB，请拆分后分别审阅');
   try {
     const t = await file.text();
-    setText(t, file.name);
+    if(version!==fileRead)return;fileResult(t, file.name);
     $('filename').textContent = file.name;
     clearError(); toast('已读取 ' + file.name);
-  } catch { showError('文件读取失败，请重试或直接粘贴正文'); }
+  } catch { fail('文件读取失败，请重试或直接粘贴正文'); }
 }
 $('file').onchange = e => loadFile(e.target.files[0]);
 $('drop').onclick = () => $('file').click();
@@ -790,8 +813,9 @@ async function runReview() {
   const text = $('text').value;
   const linkMode = $('tab-link').getAttribute('aria-selected') === 'true';
   const url = linkMode ? $('link').value.trim() : '';
-  if (!url && text.trim().length < 50) return showError('请填写需求链接，或粘贴至少50字的正文');
-  if (!$('uploader').value.trim()) return showError('请先填写上传人姓名');
+  if(linkMode && !/https:\/\//i.test(url))return fieldError('link','请输入完整的 HTTPS 需求链接');
+  if (!url && text.trim().length < 50) return fieldError(inputMode==='file'?'drop':'text','请提供至少 50 字的需求正文');
+  if (!$('uploader').value.trim()) return fieldError('uploader','请填写上传人姓名');
   const b = $('review');
   const stop = startProgress();
   state.busy = true; b.disabled = true;
@@ -799,14 +823,7 @@ async function runReview() {
   $('results').classList.add('hidden');
   try {
     const job = await api('/api/jobs', { text: url ? '' : text, url, uploader: $('uploader').value.trim(), scope: $('scope').value });
-    localStorage.setItem('review-active-job', job.id);
-    const r = await waitForJob(job.id);
-    localStorage.removeItem('review-active-job');
-    if (r.refusal) throw Error(r.refusal);
-    state.result = r;
-    renderReport(r);
-    loadHistory();loadJobs();
-    toast('审阅完成 · ' + (r.total ?? '—') + ' 分');
+    location.hash='/task/'+job.id;
   } catch (e) {
     showError(e.message);
   } finally {
@@ -815,6 +832,7 @@ async function runReview() {
 }
 $('review').onclick = runReview;
 document.addEventListener('keydown', e => {
+  if(e.isComposing || e.keyCode===229 || !['','#/new'].includes(location.hash))return;
   if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') { e.preventDefault(); runReview(); }
 });
 
@@ -889,6 +907,8 @@ function renderReport(r) {
   h += '<button class="btn primary" onclick="exportReport()">导出审核报告</button>';
   h += '<button class="btn" onclick="window.print()">打印 / 存 PDF</button></div></div>';
 
+  if(r.grade) h += '<div class="grade-banner"><b>' + esc(r.grade.band) + ' · ' + esc(r.grade.status) + '</b><p>' + esc(r.grade.note) + '</p><span>上传人：' + esc(r.uploader) + ' · ' + esc(r.reviewed_at) + '</span></div>';
+  h+='<details class="card history-card" id="coverage"><summary>材料核验</summary>'+(r.materials?.length?r.materials.map(m=>'<p><b>'+esc(m.id)+' · '+esc(m.title||m.url)+'</b> · '+esc(m.status)+'<br>'+esc(m.url)+(m.parent?' · 引自 '+esc(m.parent):'')+' '+esc(m.reason||'')+'</p>').join(''):(r.materials?'本次审阅使用提交正文':'旧版报告未记录材料覆盖'))+'</details>';
   if(r.browser_audit) {
     const a=r.browser_audit;
     h+='<section class="card history-card"><h3>浏览器检查证据</h3><p>本次记录 '+a.captures.length+' 个页面/状态、'+a.operations.length+' 次操作。截图已随本次评分发送模型；检查范围有限，不代表穷尽全部页面。</p><div class="evidence-grid">';
@@ -898,7 +918,6 @@ function renderReport(r) {
     a.pending.forEach(x=>{h+='<li>待核验：'+esc(x)+'</li>';});
     h+='</ul></details></section>';
   }
-  if(r.grade) h += '<div class="grade-banner"><b>' + esc(r.grade.band) + ' · ' + esc(r.grade.status) + '</b><p>' + esc(r.grade.note) + '</p><span>上传人：' + esc(r.uploader) + ' · ' + esc(r.reviewed_at) + '</span></div>';
   // nav
   h += '<div class="report-nav"><div class="nav-tools">';
   h += '<button data-nav="all" class="on">全部</button><button data-nav="low">仅看扣分项</button>';
@@ -948,7 +967,7 @@ function renderReport(r) {
       }
       if (x.evidence) {
         h += '<blockquote class="ev"><div class="meta"><b>第 ' + esc(x.line) + ' 行</b>';
-        h += '<span class="fit ' + (x.evidence_verified ? 'ok' : 'no') + '">' + (x.evidence_verified ? '原文已匹配' : '引用待人工核对') + '</span></div>';
+        h += '<span class="fit ' + (x.evidence_verified ? 'ok' : 'no') + '">' + esc((x.material_id||'')+' '+(x.evidence_verified ? '原文已匹配' : '引用待人工核对')) + '</span></div>';
         h += '<p>' + esc(x.evidence) + '</p></blockquote>';
       }
       if (x.impact) h += '<p class="reason"><b>影响：</b>' + esc(x.impact) + '</p>';
@@ -1031,8 +1050,8 @@ function buildRubric(rubric) {
   RUBRIC_W = rubric.map(x => x[1]);
   const max = Math.max(...rubric.map(x => x[1]));
   $('rubrics').innerHTML = rubric.map(x =>
-    '<li class="rubric-row"><span>' + esc(x[0]) + '</span><b>' + x[1] + '</b>' +
-    '<span class="wb"><i style="width:' + Math.round(x[1] / max * 100) + '%"></i></span></li>'
+    '<li class="rubric-row" tabindex="0"><span>' + esc(x[0]) + '</span><b>' + x[1] + '</b>' +
+    '<span class="wb"><i style="width:' + Math.round(x[1] / max * 100) + '%"></i></span><small style="grid-column:1/-1">'+x[2].map(esc).join(' · ')+'</small></li>'
   ).join('');
 }
 
@@ -1077,21 +1096,10 @@ window.exportReport = exportReport;
 // Local review history (self-declared names, not authenticated identities).
 const nameBox=document.createElement('div');nameBox.className='uploader-field field';nameBox.innerHTML='<label for="uploader">上传人姓名（必填）</label><br><input id="uploader" type="text" maxlength="50" placeholder="请输入姓名" autocomplete="name"><span style="font-size:12px"> 姓名为自行填写，尚未验证账号身份</span>';
 document.querySelector('.editor').before(nameBox);
-const historyBox=document.createElement('section');historyBox.className='card history-card';historyBox.style.marginTop='24px';historyBox.innerHTML='<h3>审阅历史</h3><p>保存成功审阅的姓名、文档、时间、得分与完整报告。服务端持久保存，重启后保留；成员查看自己的记录，管理员查看全部记录。</p><button id="refreshHistory" class="btn">刷新历史记录</button><div class="history-wrap" id="historyList"></div>';
+const historyBox=document.createElement('section');historyBox.className='card history-card';historyBox.innerHTML='<button id="refreshHistory" class="btn">刷新历史记录</button><div class="history-wrap" id="historyList"></div>';
 $('results').before(historyBox);
 const jobsBox=document.createElement('section');jobsBox.className='card history-card';jobsBox.innerHTML='<h3>我的后台任务</h3><p>关闭页面不会终止任务；服务重启会标记中断，可重新提交。</p><div id="jobsList"></div>';
 historyBox.before(jobsBox);
-async function loadJobs(){
-  try{const r=await fetch('/api/jobs');if(!r.ok)return;const data=await r.json();
-    $('jobsList').innerHTML=data.items.map(j=>'<div class="job-row"><span>'+esc(new Date(j.created*1000).toLocaleString())+' · '+esc(j.owner)+' · '+esc(j.stage)+'</span>'+(j.error?'<p class="job-error">'+esc(j.error)+'</p>':'')+(j.report_id?'<button class="btn" data-job-report="'+esc(j.report_id)+'">查看报告</button>':'')+'</div>').join('') || '<p>暂无任务</p>';
-    $('jobsList').querySelectorAll('[data-job-report]').forEach(b=>b.onclick=async()=>{const r=await fetch('/api/history/'+b.dataset.jobReport);if(r.ok)renderReport(await r.json());});
-  }catch(e){}
-}
-loadJobs();setInterval(loadJobs,10000);
-
-async function loadHistory(){try{const res=await fetch('/api/history');if(!res.ok)throw Error('读取失败');const data=await res.json();$('historyList').innerHTML='<table class="history-table"><thead><tr><th>时间</th><th>上传人</th><th>文档</th><th>得分</th><th>分档</th><th></th></tr></thead><tbody>'+data.items.map(x=>'<tr><td>'+esc(x.created)+'</td><td>'+esc(x.uploader)+'</td><td>'+esc(x.title)+'</td><td>'+esc(x.score??'—')+'</td><td>'+esc(x.grade)+'</td><td><button class="btn" data-history="'+esc(x.id)+'">查看报告</button></td></tr>').join('')+'</tbody></table>'+(data.items.length?'':'<p>暂无记录；旧报告不会自动补入。</p>');$('historyList').querySelectorAll('[data-history]').forEach(b=>b.onclick=async()=>{try{const res=await fetch('/api/history/'+b.dataset.history);if(!res.ok)throw Error('报告读取失败');renderReport(await res.json());}catch(e){toast(e.message)}});}catch(e){$('historyList').textContent='历史记录暂不可用，请确认服务已更新';}}
-$('refreshHistory').onclick=loadHistory;loadHistory();
-
 /* ---------- account administration ---------- */
 let accountBusy=false;
 async function refreshAccounts(){
@@ -1102,8 +1110,8 @@ async function refreshAccounts(){
     const self=u.username===state.status?.user?.username;
     return '<tr><td>'+esc(u.name)+'<br><small>'+esc(u.username)+'</small></td><td>'+ (u.role==='admin'?'管理员':'成员')+'</td><td>'+(u.enabled?'启用':'已停用')+'</td><td><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-user="'+esc(u.username)+'" data-action="reset">重置密码</button>'+(self?'': '<button class="btn" data-user="'+esc(u.username)+'" data-action="update" data-enabled="'+(!u.enabled)+'">'+(u.enabled?'停用':'启用')+'</button><button class="btn" data-user="'+esc(u.username)+'" data-action="update" data-role="'+(u.role==='admin'?'member':'admin')+'">'+(u.role==='admin'?'设为成员':'设为管理员')+'</button>')+'</div></td></tr>';
   }).join('')+'</tbody></table>';
-  $('accountsList').querySelectorAll('button[data-user]').forEach(b=>b.onclick=()=>{
-    if(!confirm('确定对 '+b.dataset.user+' 执行“'+b.textContent+'”？'))return;
+  $('accountsList').querySelectorAll('button[data-user]').forEach(b=>b.onclick=async()=>{
+    if(!await confirmAccount(b))return;
     const data={action:b.dataset.action,username:b.dataset.user};
     if(b.dataset.enabled!==undefined)data.enabled=b.dataset.enabled==='true';
     if(b.dataset.role)data.role=b.dataset.role;
@@ -1124,18 +1132,22 @@ async function accountAction(data){
     if(result.existing?.length)toast('已跳过已有账号：'+result.existing.join('、'));
     if(data.action==='create')$('accountForm').reset();
     await refreshAccounts();
+    toast((data.username||'团队账号')+' · 操作完成');
+    if(data.username)requestAnimationFrame(()=>Array.from($('accountsList').querySelectorAll('button')).find(button=>button.dataset.user===data.username)?.focus());
   }catch(e){$('accountsError').textContent=e.message;}
   finally{accountBusy=false;$('accountsDialog').querySelectorAll('button').forEach(b=>b.disabled=false);}
 }
-$('manageAccounts').onclick=async()=>{
-  $('accountsError').textContent='';$('accountsDialog').showModal();
-  try{await refreshAccounts();}catch(e){$('accountsError').textContent=e.message;}
-};
-$('closeAccounts').onclick=()=>$('accountsDialog').close();
-$('accountsDialog').addEventListener('cancel',e=>{if(accountBusy)e.preventDefault();});
-$('accountsDialog').addEventListener('close',()=>{$('accountSecrets').textContent='';$('accountCredentials').classList.add('hidden');});
+$('manageAccounts').onclick=()=>location.hash='/accounts';
 $('accountForm').onsubmit=e=>{e.preventDefault();accountAction({action:'create',username:$('accountUsername').value.trim(),name:$('accountName').value.trim(),role:$('accountRole').value});};
 $('createTeam').onclick=()=>accountAction({action:'team'});
+$('copyAccounts').onclick=async()=>{try{await navigator.clipboard.writeText($('accountSecrets').textContent);toast('已复制账号信息')}catch{toast('请选中账号信息后复制')}};
+async function confirmAccount(trigger){
+ const dialog=document.createElement('dialog');dialog.className='confirm-account';dialog.setAttribute('aria-labelledby','confirmHeading');
+ dialog.innerHTML='<h2 id="confirmHeading"></h2><p></p><form method="dialog"><button class="btn" value="cancel" autofocus>取消</button><button class="btn primary" value="ok">确认</button></form>';
+ dialog.querySelector('h2').textContent=trigger.textContent;dialog.querySelector('p').textContent='目标账号 '+trigger.dataset.user;
+ document.body.append(dialog);dialog.showModal();
+ return new Promise(resolve=>dialog.addEventListener('close',()=>{const ok=dialog.returnValue==='ok';dialog.remove();trigger.focus();resolve(ok)},{once:true}));
+}
 $('downloadAccounts').onclick=()=>{
   const url=URL.createObjectURL(new Blob([$ ('accountSecrets').textContent],{type:'text/plain;charset=utf-8'}));
   const link=document.createElement('a');link.href=url;link.download='团队账号-请妥善保管.txt';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -1175,5 +1187,5 @@ function loadStatus() {
 countChars();
 loadStatus();
 </script>
-</body>
+<script src="workspace.js"></script></body>
 </html>
