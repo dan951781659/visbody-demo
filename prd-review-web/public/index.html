@@ -496,9 +496,9 @@ main,section,aside,.card,.verdict,.item-body{min-width:0}
       <section class="card">
         <div class="card-head compact"><h3>运行状态</h3></div>
         <div class="status-list" id="statusList">
-          <div class="status-item" id="stServer"><span class="dot"></span><span class="k">本地服务</span><span class="v">检查中…</span></div>
+          <div class="status-item" id="stServer"><span class="dot"></span><span class="k">服务连接</span><span class="v">检查中…</span></div>
           <div class="status-item" id="stEngine"><span class="dot"></span><span class="k">评分模型</span><span class="v">检查中…</span><button id="stEngineBtn" class="hidden">配置</button></div>
-          <div class="status-item" id="stYuque"><span class="dot"></span><span class="k">语雀授权</span><span class="v">服务器未配置</span></div>
+          <div class="status-item" id="stYuque"><span class="dot"></span><span class="k">语雀授权</span><span class="v">检查中…</span></div>
         </div>
       </section>
 
@@ -578,7 +578,7 @@ function clearError() { showError(''); }
 async function api(path, data) {
   const r = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
   let v;
-  try { v = await r.json(); } catch { throw Error('本地服务返回异常，请确认服务仍在运行'); }
+  try { v = await r.json(); } catch { throw Error('服务端返回异常，请确认服务仍在运行'); }
   if (!r.ok) throw Error(v.error || '请求失败');
   return v;
 }
@@ -765,8 +765,8 @@ $('forget').onclick = async () => {
 };
 
 function refreshEngine() {
-  const ready = !!(state.cfg.key || state.status?.configured);
-  const label = state.cfg.model || state.status?.ai?.model || state.status?.model || '已连接';
+  const ready = state.status?.configured === true;
+  const label = state.status?.model || state.status?.ai?.model || '已连接';
   $('engineChip').className = 'chip ' + (ready ? 'ok' : 'warn');
   $('engineText').textContent = ready ? label : '未配置评分服务';
   $('stEngine').className = 'status-item ' + (ready ? 'on' : 'off');
@@ -1154,13 +1154,14 @@ $('downloadAccounts').onclick=()=>{
 };
 /* ---------- status ---------- */
 function loadStatus() {
-  fetch('/api/status').then(r => { if(!r.ok){const error=Error(r.status===401?'请先登录账号，再查看服务器授权状态':'服务状态读取失败');error.status=r.status;throw error;} return r.json(); }).then(r => {
+  fetch('/api/status', {cache:'no-store'}).then(r => { if(!r.ok){const error=Error(r.status===401?'请先登录账号，再查看服务器授权状态':'服务状态读取失败');error.status=r.status;throw error;} return r.json(); }).then(r => {
+    if(typeof r.configured!=='boolean' || typeof r.yuque?.saved!=='boolean')throw Error('服务端授权状态未知');
     state.status = r;
     $('manageAccounts').classList.toggle('hidden',!(r.multiuser && r.user?.role==='admin'));
     if(r.multiuser && r.user)$('loginLink').textContent=r.user.name+' · 已登录';
     buildRubric(r.rubric || []);
     $('stServer').className = 'status-item on';
-    $('stServer').querySelector('.v').textContent = r.multiuser ? '已连接 · 团队服务' : '已连接 · 本机模式';
+    $('stServer').querySelector('.v').textContent = '已连接 · ' + location.host;
     if(r.multiuser && r.user) { $('uploader').value=r.user.name; $('uploader').readOnly=true; nameBox.querySelector('span').textContent='当前登录账号：'+r.user.username+' · '+(r.user.role==='admin'?'管理员':'成员'); }
     if(r.multiuser && r.user?.role==='admin') jobsBox.querySelector('h3').textContent='团队后台任务';
     if(r.user?.role==='member') { $('settings')?.classList.add('hidden'); } 
@@ -1179,13 +1180,15 @@ function loadStatus() {
     $('engineText').textContent=error.status===401?'请先登录':'服务状态未知';
     $('stYuque').querySelector('.v').textContent=error.status===401?'登录后读取':'状态未知';
     $('stServer').className = 'status-item off';
-    $('stServer').querySelector('.v').textContent = '无法连接';
+    $('stServer').querySelector('.v').textContent = (error.status===401?'需登录 · ':'读取失败 · ')+location.host;
+    $('stEngine').querySelector('.v').textContent=error.status===401?'登录后读取':'状态未知';
     showError(error.message || '无法读取服务状态，请联系管理员检查后端服务。');
   });
 }
 
 countChars();
 loadStatus();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadStatus()});
 </script>
 <script src="workspace.js"></script></body>
 </html>
