@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <base href="./">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Visbody 身体与训练">
+  <meta id="flutterweb-theme" name="theme-color" content="#dce9fa">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Visbody">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+  <title>Visbody</title>
+  <style>
+    #startup {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(#dce9fa, #ffffff 45%);
+      color: #56627a;
+      font: 14px system-ui, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      #startup {
+        background: #0a0f20;
+        color: #a2aed0;
+      }
+      #flutterweb-theme { /* meta can't be styled; JS below updates content */ }
+    }
+  </style>
+  <script>
+    // English before Flutter paints: the startup text and the page description.
+    try {
+      const prefs = JSON.parse(localStorage.getItem('visbody.member.devicePrefs.v1') || '{}');
+      if (prefs.language === 'English') {
+        document.documentElement.lang = 'en';
+        document.querySelector('meta[name=description]')?.setAttribute('content', 'Visbody body & training');
+        window.addEventListener('DOMContentLoaded', () => {
+          const s = document.getElementById('startup');
+          if (s) s.textContent = 'Opening Visbody…';
+        });
+      }
+    } catch (_) {}
+    if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      document.getElementById('flutterweb-theme')?.setAttribute('content', '#0a0f20');
+    }
+  </script>
+</head>
+<body>
+  <div id="startup" role="status">正在打开 Visbody…</div>
+  <script>
+    window.addEventListener("flutter-first-frame", () => document.getElementById("startup")?.remove(), { once: true });
+  </script>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const embedded = window.self !== window.top;
+    if ((!embedded || params.get('reviewShell') === '1') && !params.has('report') && !params.has('tab')) {
+      document.getElementById('startup').remove();
+      import('./demo-shell.js?revision=review-navigation-1');
+    } else {
+    const bootstrap = document.createElement("script");
+    const localPreview = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
+    bootstrap.src = localPreview ? "flutter_bootstrap.js?preview=" + Date.now() : "flutter_bootstrap.js";
+    document.body.appendChild(bootstrap);
+    }
+  </script>
+</body>
+</html>

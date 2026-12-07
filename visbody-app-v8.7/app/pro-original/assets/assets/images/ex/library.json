@@ -1,0 +1,187 @@
+{
+ "version": "2026-11-30",
+ "style": "白底 · 灰白哑光人体模型（无五官）· 练到的肌群珊瑚橙高亮 #FF7A59 · 器械深灰 · 方形 1:1",
+ "items": [
+  {
+   "key": "db_bent_row",
+   "image": "assets/images/ex/db_bent_row.webp",
+   "nameZh": "哑铃俯身划船",
+   "nameEn": "Dumbbell bent-over row",
+   "muscles": [
+    "back",
+    "arms"
+   ],
+   "equipment": "哑铃",
+   "openGymRef": "0293",
+   "usedFor": "训练动作"
+  },
+  {
+   "key": "db_one_arm_row",
+   "image": "assets/images/ex/db_one_arm_row.webp",
+   "nameZh": "单臂哑铃划船",
+   "nameEn": "One-arm dumbbell row",
+   "muscles": [
+    "back",
+    "arms"
+   ],
+   "equipment": "哑铃 · 训练凳",
+   "openGymRef": "",
+   "usedFor": "训练动作"
+  },
+  {
+   "key": "band_kneel_pulldown",
+   "image": "assets/images/ex/band_kneel_pulldown.webp",
+   "nameZh": "跪姿弹力带下拉",
+   "nameEn": "Band kneeling lat pulldown",
+   "muscles": [
+    "back",
+    "shoulders"
+   ],
+   "equipment": "弹力带",
+   "openGymRef": "4358",
+   "usedFor": "训练动作"
+  },
+  {
+   "key": "bird_dog",
+   "image": "assets/images/ex/bird_dog.webp",
+   "nameZh": "鸟狗式",
+   "nameEn": "Bird dog",
+   "muscles": [
+    "core",
+    "glutes",
+    "back"
+   ],
+   "equipment": "瑜伽垫",
+   "openGymRef": "1241",
+   "usedFor": "训练动作"
+  },
+  {
+   "key": "dead_bug",
+   "image": "assets/images/ex/dead_bug.webp",
+   "nameZh": "死虫式",
+   "nameEn": "Dead bug",
+   "muscles": [
+    "core"
+   ],
+   "equipment": "瑜伽垫",
+   "openGymRef": "0276",
+   "usedFor": "训练动作"
+  },
+  {
+   "key": "chin_tuck",
+   "image": "assets/images/ex/chin_tuck.webp",
+   "nameZh": "收下巴",
+   "nameEn": "Chin tuck",
+   "muscles": [
+    "neck",
+    "back"
+   ],
+   "equipment": "自重",
+   "openGymRef": "3149",
+   "usedFor": "训练动作"
+  },
+  {
+   "key": "db_seated_press",
+   "image": "assets/images/ex/db_seated_press.webp",
+   "nameZh": "哑铃坐姿推举",
+   "nameEn": "Dumbbell seated shoulder press",
+   "muscles": [
+    "shoulders",
+    "arms"
+   ],
+   "equipment": "哑铃 · 训练凳",
+   "openGymRef": "0405",
+   "usedFor": "训练动作"
+  },
+  {
+   "key": "db_lateral_raise",
+   "image": "assets/images/ex/db_lateral_raise.webp",
+   "nameZh": "哑铃侧平举",
+   "nameEn": "Dumbbell lateral raise",
+   "muscles": [
+    "shoulders"
+   ],
+   "equipment": "哑铃",
+   "openGymRef": "0334",
+   "usedFor": "训练动作"
+  },
+  {
+   "key": "band_ext_rotation",
+   "image": "assets/images/ex/band_ext_rotation.webp",
+   "nameZh": "弹力带肩外旋",
+   "nameEn": "Band shoulder external rotation",
+   "muscles": [
+    "shoulders"
+   ],
+   "equipment": "弹力带",
+   "openGymRef": "2151",
+   "usedFor": "训练动作 · 康复训练目标"
+  },
+  {
+   "key": "band_pull_apart",
+   "image": "assets/images/ex/band_pull_apart.webp",
+   "nameZh": "弹力带拉开",
+   "nameEn": "Band pull-apart",
+   "muscles": [
+    "back",
+    "shoulders"
+   ],
+   "equipment": "弹力带",
+   "openGymRef": "1503",
+   "usedFor": "训练动作 · 改善体态目标"
+  },
+  {
+   "key": "jumping_jack",
+   "image": "assets/images/ex/jumping_jack.webp",
+   "nameZh": "开合跳",
+   "nameEn": "Jumping jack",
+   "muscles": [
+    "core",
+    "quads"
+   ],
+   "equipment": "自重",
+   "openGymRef": "3094",
+   "usedFor": "减脂目标"
+  },
+  {
+   "key": "goblet_squat",
+   "image": "assets/images/ex/goblet_squat.webp",
+   "nameZh": "哑铃高脚杯深蹲",
+   "nameEn": "Dumbbell goblet squat",
+   "muscles": [
+    "quads",
+    "glutes",
+    "arms"
+   ],
+   "equipment": "哑铃",
+   "openGymRef": "1760",
+   "usedFor": "增肌塑形目标"
+  },
+  {
+   "key": "air_bike",
+   "image": "assets/images/ex/air_bike.webp",
+   "nameZh": "风阻单车",
+   "nameEn": "Air bike",
+   "muscles": [
+    "chest",
+    "quads"
+   ],
+   "equipment": "风阻单车",
+   "openGymRef": "3893",
+   "usedFor": "心肺耐力目标"
+  },
+  {
+   "key": "thoracic_rotation",
+   "image": "assets/images/ex/thoracic_rotation.webp",
+   "nameZh": "跪姿胸椎旋转",
+   "nameEn": "Kneeling thoracic rotation",
+   "muscles": [
+    "back",
+    "shoulders"
+   ],
+   "equipment": "瑜伽垫",
+   "openGymRef": "8052",
+   "usedFor": "保持健康目标"
+  }
+ ]
+}
