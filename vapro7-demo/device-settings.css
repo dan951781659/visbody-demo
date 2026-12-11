@@ -106,3 +106,12 @@ a.legacy-settings__row:hover { background: #1d66e6; }
   font-size: calc(15px * var(--ds));
   text-decoration: none;
 }
+
+.legacy-settings__detail {
+  padding: calc(48px * var(--setting-unit));
+  border-radius: calc(32px * var(--setting-unit));
+  background: #555;
+  color: #e7e9f0;
+  font-size: calc(40px * var(--setting-unit));
+  line-height: 1.5;
+}

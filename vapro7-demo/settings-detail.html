@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>设备设置</title>
+    <link rel="stylesheet" href="./shared.css" />
+    <link rel="stylesheet" href="./device-settings.css" />
+  </head>
+  <body>
+    <main class="device-stage">
+      <section class="device device--settings device--settings-scroll legacy-settings">
+        <div class="settings-scroll-header">
+          <div class="status-bar status-bar--device-settings">
+            <span>18:32</span>
+            <span class="status-icons" aria-hidden="true">
+              <span class="status-icon status-icon--wifi"></span>
+              <span class="status-icon status-icon--signal"></span>
+              <span class="status-icon status-icon--gesture"></span>
+              <span class="status-icon status-icon--printer status-icon--ok"></span>
+              <span class="status-icon status-icon--mute"></span>
+            </span>
+          </div>
+          <div class="topbar">
+            <a
+              class="back-link"
+              href="./settings.html#measurement-flow"
+              data-stateful-link="./settings.html#measurement-flow"
+            >
+              <span class="back-link__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M19 12H5M12 5l-7 7 7 7" />
+                </svg>
+              </span>
+              <span data-mode-back-label>返回</span>
+            </a>
+          </div>
+          <h1 class="screen-title" id="setting-title">设备设置</h1>
+          <div class="settings-page-divider" aria-hidden="true"></div>
+        </div>
+
+        <div class="legacy-settings__list">
+          <div class="legacy-settings__detail" id="setting-description"></div>
+        </div>
+      </section>
+    </main>
+    <script>
+      const descriptions = new Map([
+        ["report", ["报告获取方式", "完成测量后，可扫描设备显示的二维码查看报告。"]],
+        ["heat", ["脚部加热设置", "此演示无法控制设备加热。"]],
+        ["lock", ["锁屏设置", "当前已关闭。此演示无法控制设备锁屏。"]]
+      ]);
+      const item = new URLSearchParams(location.search).get("item");
+      const [title, description] = descriptions.get(item) || ["设备设置", "请返回设置列表选择项目。"];
+      document.title = title;
+      document.getElementById("setting-title").textContent = title;
+      document.getElementById("setting-description").textContent = description;
+    </script>
+    <script src="./device-i18n.js"></script>
+    <script src="./shared.js"></script>
+  </body>
+</html>
