@@ -5,6 +5,7 @@
     zh: {
       "common.backHome": "← 首页",
       "common.back": "← 返回",
+      "common.backLabel": "返回",
       "common.backSettings": "← 设置",
       "common.settings": "设置",
       "common.done": "完成",
@@ -148,7 +149,7 @@
       "tile.standard.title": "快速测量",
       "tile.standard.displayTitle": "快速测量",
       "tile.standard.desc": "体重、体成分、围度、身高一次出结果",
-      "tile.standard.benefitDesc": "体重、体成分、围度、身高、体态一次完成",
+      "tile.standard.benefitDesc": "一次测量，了解您的体成分、身体围度、体态、体表热态等",
       "tile.standard.gestureHint": "请站上转台，握紧扶手",
       "tile.pro.title": "体态测量",
       "tile.pro.displayTitle": "体态评估",
@@ -429,6 +430,7 @@
     de: {
       "common.backHome": "← Start",
       "common.back": "← Zurück",
+      "common.backLabel": "Zurück",
       "common.backSettings": "← Einstellungen",
       "common.settings": "Einstellungen",
       "common.done": "Fertig",
@@ -1123,8 +1125,7 @@
       { sel: ".screen-title", key: "placeholder.flowTitle" }
     ],
     "settings-modes.html": [
-      { sel: "main p", key: "settings.redirectHint" },
-      { sel: "main a", key: "settings.redirectLink" }
+      { sel: "[data-mode-back-label]", key: "common.backLabel" }
     ]
   };
 
@@ -1278,7 +1279,7 @@
       applyBinding(binding, root);
     });
 
-    if (page === "settings.html") {
+    if (page === "settings-debug.html") {
       const measureRows = root.querySelectorAll("#measurement-flow .settings-row");
       if (measureRows[0]) {
         const label = measureRows[0].querySelector(".settings-row__label");
@@ -1293,25 +1294,11 @@
         if (subhints[0]) subhints[0].textContent = t("settings.voiceDemoHint");
         if (subhints[1]) subhints[1].textContent = t("settings.voiceGuide");
       }
-      const systemRows = root.querySelectorAll(".settings-group:not(#measurement-flow) .settings-row__label");
-      const systemKeys = [
-        "settings.sound",
-        "settings.brightness",
-        "settings.gesture",
-        "settings.print",
-        "settings.keyGuide",
-        "settings.network",
-        "settings.language",
-        "settings.reportDelivery",
-        "settings.footHeat",
-        "settings.lockScreen"
-      ];
-      systemRows.forEach((el, i) => {
-        if (systemKeys[i]) el.textContent = t(systemKeys[i]);
-      });
-      root.querySelectorAll(".settings-row__value").forEach((el) => {
-        const raw = el.textContent.trim();
-        if (raw === "已开启" || raw === "Ein") el.textContent = t("settings.on");
+    }
+
+    if (page === "settings.html") {
+      root.querySelectorAll("[data-settings-copy]").forEach((el) => {
+        el.textContent = t(el.dataset.settingsCopy, el.textContent.trim());
       });
     }
 

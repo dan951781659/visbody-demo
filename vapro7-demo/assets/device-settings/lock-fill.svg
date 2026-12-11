@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="72px" height="72px" viewBox="0 0 72 72" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>lock-fill</title>
+    <g id="设置" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="设置-上一页" transform="translate(-60, -1134)">
+            <g id="list" transform="translate(12, 1075)">
+                <g id="lock-fill" transform="translate(48, 59)">
+                    <polygon id="路径" points="0 0 72 0 72 72 0 72"></polygon>
+                    <path d="M63,30 L63,66 L9,66 L9,30 L63,30 Z M39,42 L33,42 L33,54 L39,54 L39,42 Z" id="形状结合" fill="#FFFFFF"></path>
+                    <path d="M46.5,8.81346626 C52.7077954,12.3975386 56.6382072,18.8856866 56.9762742,26.0003298 L50.9672063,26.0001649 C50.4527008,18.1820551 43.9482986,12 36,12 C28.0517014,12 21.5472992,18.1820551 21.0327937,26.0001649 L15.0237258,26.0003298 C15.3617928,18.8856866 19.2922046,12.3975386 25.5,8.81346626 C31.9974226,5.0621775 40.0025774,5.0621775 46.5,8.81346626 Z" id="形状结合" fill="#FFFFFF"></path>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

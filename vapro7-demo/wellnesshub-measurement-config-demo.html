@@ -1388,7 +1388,6 @@
               <div class="model-tab-row" id="modelSwitchBar" role="tablist" aria-label="设备型号"></div>
             </div>
 
-            <div class="runtime-mode-bar" id="runtimeModeBar" role="radiogroup" aria-label="门店运行模式"></div>
 
               <div class="config-grid">
                 <section class="panel panel--projects">
@@ -1717,7 +1716,7 @@
   const HOME_MEASURE_PREVIEW_META = {
     standard: {
       title: '快速测量',
-      benefitDesc: '体重、体成分、围度、身高、体态一次完成',
+      benefitDesc: '一次测量，了解您的体成分、身体围度、体态、体表热态等',
       gestureHint: '请站上转台，握紧扶手',
       illustration: './assets/home-select/posture-standing.svg',
       primary: true,
@@ -2288,7 +2287,6 @@
     configPanelMeasurement: document.getElementById('configPanelMeasurement'),
     modelBarTitle: document.getElementById('modelBarTitle'),
     modelSwitchBar: document.getElementById('modelSwitchBar'),
-    runtimeModeBar: document.getElementById('runtimeModeBar'),
     legacyBodyCompSelect: document.getElementById('legacyBodyCompSelect'),
     legacyGirthBlock: document.getElementById('legacyGirthBlock'),
     girthRadios: document.querySelectorAll('input[name="girthDisplayCount"]'),
@@ -2377,7 +2375,19 @@
   }
 
   function syncDeviceDemoFromState() {
-    const payload = toDevicePayloadFromWorkspace(state.workspace);
+    const ws = state.workspace;
+    const payload = toDevicePayloadFromWorkspace(ws);
+    const entry = getModelStoreEntry(state.activeModelId);
+    const otherMode = payload.measurementRuntimeMode === RUNTIME_MODE_QUICK ? RUNTIME_MODE_PRO : RUNTIME_MODE_QUICK;
+    const otherConfig = otherMode === RUNTIME_MODE_PRO ? entry.professionalModeConfig : entry.quickModeConfig;
+    payload.deviceModes = {
+      [payload.measurementRuntimeMode]: { ...payload },
+      [otherMode]: toDevicePayloadFromWorkspace({
+        ...ws,
+        ...otherConfig,
+        measurementRuntimeMode: otherMode,
+      }),
+    };
     try {
       localStorage.setItem(DEVICE_PAYLOAD_KEY, JSON.stringify(payload));
     } catch (err) {
@@ -2481,68 +2491,6 @@
     }).join('');
   }
 
-  function setRuntimeMode(mode) {
-    const next = mode === RUNTIME_MODE_PRO ? RUNTIME_MODE_PRO : RUNTIME_MODE_QUICK;
-    if (state.workspace.measurementRuntimeMode === next) return;
-    persistWorkspaceToModelStore(state.activeModelId, state.workspace);
-    state.workspace.measurementRuntimeMode = next;
-    const entry = getModelStoreEntry(state.activeModelId);
-    entry.measurementRuntimeMode = next;
-    const cfg = next === RUNTIME_MODE_PRO ? entry.professionalModeConfig : entry.quickModeConfig;
-    state.workspace.projects = deepClone(cfg.projects);
-    state.workspace.homeMeasurementOrderKeys = cfg.homeMeasurementOrderKeys
-      ? [...cfg.homeMeasurementOrderKeys]
-      : null;
-    state.workspace.deviceCapabilities = deepClone(
-      cfg.deviceCapabilities || defaultDeviceCapabilities(next)
-    );
-    applyModelCapabilityToProjects(state.workspace.projects, state.activeModelId);
-    repairMutexProjects(state.workspace.projects);
-    reconcilePostureLinkedReports(state.workspace.projects);
-  }
-
-  function renderRuntimeModeBar() {
-    if (!els.runtimeModeBar) return;
-    const mode = workspaceRuntimeMode();
-    const modeLabel = mode === RUNTIME_MODE_PRO ? '专业模式' : '快速模式';
-    const choices = [
-      {
-        id: RUNTIME_MODE_QUICK,
-        title: '快速模式',
-        desc: '一次主流程覆盖身体成分、体态与体围；步骤少、整体更快，适合日常筛查与客流高峰。',
-      },
-      {
-        id: RUNTIME_MODE_PRO,
-        title: '专业模式',
-        desc: '按测量项目分项完成；每项需按姿势要求站好再采数，整体更久，单点数据更稳、更细，适合对结果要求高的客户。',
-      },
-    ];
-    els.runtimeModeBar.innerHTML = `
-      <div class="runtime-mode-bar__head">
-        门店运行模式
-        <div class="runtime-mode-bar__sub">当前门店采用：${escapeHtml(modeLabel)}</div>
-      </div>
-      <div class="runtime-mode-choices" role="radiogroup" aria-label="门店运行模式">
-        ${choices
-          .map((choice) => {
-            const selected = choice.id === mode;
-            return `
-          <button
-            type="button"
-            class="runtime-mode-choice${selected ? ' selected' : ''}"
-            data-runtime-mode="${escapeHtml(choice.id)}"
-            role="radio"
-            aria-checked="${selected ? 'true' : 'false'}"
-          >
-            <span class="runtime-mode-choice__radio" aria-hidden="true"></span>
-            <span class="runtime-mode-choice__title">${escapeHtml(choice.title)}</span>
-            <span class="runtime-mode-choice__desc">${escapeHtml(choice.desc)}</span>
-          </button>`;
-          })
-          .join('')}
-      </div>`;
-  }
-
   function renderCapabilityRow({ name, desc, enabled, capKey, switchDisabled = false, nested = false }) {
     const disClass = switchDisabled ? ' disabled' : '';
     const disAttr = switchDisabled ? ' disabled' : '';
@@ -2618,7 +2566,6 @@
     renderConfigSubTabs();
     if (id === 'measurement') {
       renderModelBar();
-      renderRuntimeModeBar();
       renderProjects();
       renderAggregatedReports();
       renderPreview();
@@ -3199,7 +3146,6 @@
     syncLegacyFormControls();
     if (state.activeConfigSubTab !== 'style') {
       renderModelBar();
-      renderRuntimeModeBar();
       renderProjects();
       renderAggregatedReports();
       renderPreview();
@@ -3213,13 +3159,6 @@
       const subTabBtn = event.target.closest('[data-config-subtab]');
       if (subTabBtn && subTabBtn.closest('.config-subtabs')) {
         setConfigSubTab(subTabBtn.dataset.configSubtab);
-        return;
-      }
-
-      const runtimeBtn = event.target.closest('[data-runtime-mode]');
-      if (runtimeBtn && runtimeBtn.closest('#runtimeModeBar')) {
-        setRuntimeMode(runtimeBtn.dataset.runtimeMode);
-        render();
         return;
       }
 

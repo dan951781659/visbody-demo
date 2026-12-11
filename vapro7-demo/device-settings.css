@@ -1,0 +1,108 @@
+@font-face {
+  font-family: Device OPPOSans;
+  src: url("./assets/device-settings/OPPOSans-M.ttf") format("truetype");
+  font-display: swap;
+}
+
+.device.legacy-settings {
+  --setting-unit: calc(var(--ds) / 2.512);
+  padding: 0;
+  font-family: Device OPPOSans, sans-serif;
+}
+
+.legacy-settings .settings-scroll-header {
+  height: calc(409px * var(--setting-unit));
+  padding: calc(30px * var(--setting-unit)) calc(60px * var(--setting-unit)) 0;
+}
+
+.legacy-settings .status-bar {
+  justify-content: flex-start;
+  gap: calc(90px * var(--setting-unit));
+  padding: 0;
+  margin: 0;
+  font-size: calc(36px * var(--setting-unit));
+}
+
+.legacy-settings .topbar {
+  margin: calc(66px * var(--setting-unit)) 0 0;
+  padding: 0;
+}
+.legacy-settings .back-link { font-size: calc(34px * var(--setting-unit)); }
+.legacy-settings .back-link__icon { width: calc(46px * var(--setting-unit)); }
+
+.legacy-settings .screen-title {
+  margin: calc(76px * var(--setting-unit)) 0 0;
+  padding: 0;
+  font-size: calc(60px * var(--setting-unit));
+  font-weight: 400;
+  line-height: 1.3;
+  text-align: left;
+}
+
+.legacy-settings .settings-page-divider {
+  position: absolute;
+  top: calc(408px * var(--setting-unit));
+  right: calc(60px * var(--setting-unit));
+  left: calc(60px * var(--setting-unit));
+  height: 1px;
+  margin: 0;
+  background: #333;
+}
+
+.legacy-settings__list {
+  overflow: auto;
+  scrollbar-width: none;
+  padding: calc(23px * var(--setting-unit)) calc(60px * var(--setting-unit)) calc(38px * var(--setting-unit));
+}
+
+.legacy-settings__row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: calc(22px * var(--setting-unit));
+  height: calc(196px * var(--setting-unit));
+  margin-bottom: calc(24px * var(--setting-unit));
+  padding: 0 calc(132px * var(--setting-unit)) 0 calc(192px * var(--setting-unit));
+  border: calc(2px * var(--setting-unit)) solid #000;
+  border-radius: calc(32px * var(--setting-unit));
+  background: #555;
+  color: #e7e9f0;
+  text-decoration: none;
+}
+
+a.legacy-settings__row:focus-visible,
+a.legacy-settings__row:hover { background: #1d66e6; }
+
+.legacy-settings__label {
+  flex: 1;
+  font-size: calc(48px * var(--setting-unit));
+  line-height: 1.5;
+}
+.legacy-settings__value {
+  flex: none;
+  color: #ccc;
+  font-size: calc(40px * var(--setting-unit));
+  line-height: 1.5;
+}
+.legacy-settings__icon {
+  position: absolute;
+  left: calc(48px * var(--setting-unit));
+  width: calc(72px * var(--setting-unit));
+  height: calc(72px * var(--setting-unit));
+  object-fit: contain;
+}
+.legacy-settings__chevron {
+  position: absolute;
+  right: calc(60px * var(--setting-unit));
+  width: calc(22px * var(--setting-unit));
+  height: calc(22px * var(--setting-unit));
+  border-top: calc(4px * var(--setting-unit)) solid #999;
+  border-right: calc(4px * var(--setting-unit)) solid #999;
+  transform: rotate(45deg);
+}
+
+.device-debug-link {
+  color: #75a6fc;
+  font-size: calc(15px * var(--ds));
+  text-decoration: none;
+}

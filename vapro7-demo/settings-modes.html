@@ -2,20 +2,107 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="refresh" content="0; url=./settings.html#measurement-flow" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>正在跳转…</title>
+    <title>测量模式</title>
     <link rel="stylesheet" href="./shared.css" />
-    <script>
-      window.location.replace("./settings.html#measurement-flow");
-    </script>
+    <link rel="stylesheet" href="./device-settings.css" />
+    <style>
+      .mode-options {
+        margin-top: 0;
+        padding: calc(23px * var(--setting-unit)) calc(60px * var(--setting-unit)) 0;
+      }
+      .mode-option {
+        position: relative;
+        display: block;
+        padding: calc(48px * var(--setting-unit)) calc(224px * var(--setting-unit)) calc(32px * var(--setting-unit)) calc(48px * var(--setting-unit));
+        border: 2px solid #75a6fc;
+        border-radius: calc(32px * var(--setting-unit));
+        background: #1d66e6;
+        cursor: pointer;
+      }
+      .mode-option__title, .mode-option__description {
+        display: block;
+        color: #e7e9f0;
+      }
+      .mode-option__title { font-size: calc(48px * var(--setting-unit)); line-height: 1.5; }
+      .mode-option__description { margin-top: calc(24px * var(--setting-unit)); font-size: calc(32px * var(--setting-unit)); line-height: 1.5; }
+      .mode-option__switch {
+        position: absolute;
+        top: calc(48px * var(--setting-unit));
+        right: calc(48px * var(--setting-unit));
+        width: calc(136px * var(--setting-unit));
+        height: calc(80px * var(--setting-unit));
+      }
+      .mode-option__switch input { position: absolute; opacity: 0; }
+      .mode-option__track {
+        display: flex;
+        align-items: center;
+        height: 100%;
+        padding: 0 calc(10px * var(--setting-unit));
+        border: 2px solid #75a6fc;
+        border-radius: 999px;
+      }
+      .mode-option__track::before {
+        content: "";
+        width: calc(56px * var(--setting-unit));
+        height: calc(56px * var(--setting-unit));
+        border-radius: 50%;
+        background: white;
+      }
+      .mode-option__switch input:checked + .mode-option__track {
+        justify-content: flex-end;
+        border-color: transparent;
+        background: #2eb12f;
+      }
+      .mode-option__switch input:focus-visible + .mode-option__track { outline: 2px solid white; outline-offset: 3px; }
+    </style>
   </head>
   <body>
     <main class="device-stage">
-      <p style="padding: 24px; color: #8a9bb8; text-align: center">
-        测量流程设置已合并到「设备设置」。若未自动跳转，请
-        <a href="./settings.html#measurement-flow">点此打开设备设置</a>。
-      </p>
+      <section class="device device--settings device--settings-scroll legacy-settings">
+        <div class="settings-scroll-header">
+          <div class="status-bar status-bar--device-settings">
+            <span>18:32</span>
+            <span class="status-icons" aria-hidden="true">
+              <span class="status-icon status-icon--wifi"></span>
+              <span class="status-icon status-icon--signal"></span>
+              <span class="status-icon status-icon--gesture"></span>
+              <span class="status-icon status-icon--printer status-icon--ok"></span>
+              <span class="status-icon status-icon--mute"></span>
+            </span>
+          </div>
+          <div class="topbar">
+            <a
+              class="back-link"
+              href="./settings.html#measurement-flow"
+              data-stateful-link="./settings.html#measurement-flow"
+            >
+              <span class="back-link__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M19 12H5M12 5l-7 7 7 7" />
+                </svg>
+              </span>
+              <span data-mode-back-label>返回</span>
+            </a>
+          </div>
+          <h1 class="screen-title">测量模式</h1>
+          <div class="settings-page-divider" aria-hidden="true"></div>
+        </div>
+
+        <div class="settings-scroll-list mode-options">
+          <label class="mode-option">
+            <span class="mode-option__title">快速测量</span>
+            <span class="mode-option__description" id="quick-mode-description">转台旋转一圈，即可完成体成分、身体围度、体态和体表热态测量。由于测量姿势不同，体态评估结果可能与标准模式略有差异。</span>
+            <span class="mode-option__switch">
+              <input type="checkbox" role="switch" aria-label="快速测量"
+                aria-describedby="quick-mode-description" data-config-key="deviceQuickMeasurementEnabled" />
+              <span class="mode-option__track" aria-hidden="true"></span>
+            </span>
+          </label>
+        </div>
+      </section>
     </main>
+    <script src="./device-i18n.js"></script>
+    <script src="./shared.js"></script>
   </body>
 </html>

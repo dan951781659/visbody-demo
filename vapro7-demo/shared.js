@@ -5,6 +5,7 @@ const MEASUREMENT_CONFIG_KEY = "vapro7-measurement-config";
 const DEVICE_PERSISTED_KEYS = new Set([
   "voiceEnabled",
   "bodyCompositionPrepEnabled",
+  "deviceQuickMeasurementEnabled",
   "deviceLanguage"
 ]);
 
@@ -98,7 +99,7 @@ const HOME_TILE_META = {
     displayTitle: "快速测量",
     desc: "体重、体成分、围度、身高一次出结果",
     descLong: "快速测量：体重、体成分、围度、身高、体态一次出结果，适合首次到店用户。",
-    benefitDesc: "体重、体成分、围度、身高、体态一次完成",
+    benefitDesc: "一次测量，了解您的体成分、身体围度、体态、体表热态等",
     gestureHint: "请站上转台，握紧扶手",
     illustration: HOME_SELECT_ILLUSTRATIONS.posture,
     recommended: true,
@@ -495,11 +496,15 @@ function hubConfigBool(value) {
   return toBoolean(value);
 }
 
-function mapMeasurementConfigFromWellnessHubDemo() {
+function mapMeasurementConfigFromWellnessHubDemo(deviceQuickMeasurementEnabled) {
   try {
     const raw = localStorage.getItem(MEASUREMENT_CONFIG_KEY);
     if (!raw) return {};
-    const cfg = JSON.parse(raw);
+    const stored = JSON.parse(raw);
+    const mode = deviceQuickMeasurementEnabled ? RUNTIME_MODE_QUICK : RUNTIME_MODE_PROFESSIONAL;
+    const cfg = typeof deviceQuickMeasurementEnabled === "boolean"
+      ? stored?.deviceModes?.[mode] || stored
+      : stored;
     if (!cfg || (cfg.version !== 1 && cfg.version !== 2)) return {};
     const out = {};
     const runtime = cfg.measurementRuntimeMode;
@@ -668,17 +673,28 @@ function applyDevicePersistedFromSaved(merged, saved) {
 
 function loadState() {
   const fallback = defaultState();
-  const hub = mapMeasurementConfigFromWellnessHubDemo();
   const rawSaved = parseSavedState();
   const savedSession =
     rawSaved && typeof rawSaved === "object" ? stripHubManagedState(rawSaved) : null;
+  const query = getQueryOverrides();
+  const preference = {
+    deviceQuickMeasurementEnabled: toBoolean(
+      new URLSearchParams(window.location.search).get("deviceQuick")
+    ) ?? false
+  };
+  applyDevicePersistedFromSaved(preference, rawSaved);
+  const deviceQuick = preference.deviceQuickMeasurementEnabled;
   const merged = {
     ...fallback,
     ...(savedSession || {}),
-    ...getQueryOverrides(),
-    ...hub
+    ...query,
+    ...mapMeasurementConfigFromWellnessHubDemo(deviceQuick),
+    ...preference
   };
-  applyDevicePersistedFromSaved(merged, rawSaved && typeof rawSaved === "object" ? rawSaved : null);
+  if (typeof deviceQuick === "boolean") {
+    merged.measurementRuntimeMode = deviceQuick ? RUNTIME_MODE_QUICK : RUNTIME_MODE_PROFESSIONAL;
+    if (deviceQuick) merged.comprehensiveEnabled = true;
+  }
   return normalizeState(merged);
 }
 
@@ -712,6 +728,13 @@ function syncBrowserUrlWithState(state) {
 
 function patchState(patch) {
   const current = loadState();
+  if (typeof patch.deviceQuickMeasurementEnabled === "boolean") {
+    saveState({ ...current, deviceQuickMeasurementEnabled: patch.deviceQuickMeasurementEnabled });
+    const next = loadState();
+    syncBrowserUrlWithState(next);
+    renderState(next);
+    return next;
+  }
   const next = normalizeState({
     ...current,
     ...patch,
@@ -1687,6 +1710,20 @@ function buildStateQuery(state) {
   params.set("heightConfirm", state.heightConfirmRequired ? "1" : "0");
   params.set("weightStandalone", state.weightStandaloneEnabled ? "1" : "0");
   params.set("order", (state.measurementOrderKeys || DEFAULT_ORDER_KEYS).join(","));
+  // Forward the configured values before runtime mode hides mutually exclusive tiles.
+  const configured = { ...defaultState(), ...getQueryOverrides() };
+  params.set("runtimeMode", getMeasurementRuntimeMode(configured));
+  params.set("comprehensive", configured.comprehensiveEnabled ? "1" : "0");
+  params.set("posture", configured.postureModeEnabled ? "1" : "0");
+  params.set("pro", params.get("posture"));
+  params.set("bodycompGirth", configured.bodycompGirthModeEnabled ? "1" : "0");
+  params.set("girthOnly", configured.girthOnlyModeEnabled ? "1" : "0");
+  params.set("bodyCompSingle", configured.bodyCompSingleEnabled ? "1" : "0");
+  params.set("circumferenceSingle", configured.circumferenceSingleEnabled ? "1" : "0");
+  params.set("heightConfirm", configured.heightConfirmRequired ? "1" : "0");
+  if (typeof state.deviceQuickMeasurementEnabled === "boolean") {
+    params.set("deviceQuick", state.deviceQuickMeasurementEnabled ? "1" : "0");
+  }
   return params.toString();
 }
 
@@ -3131,10 +3168,15 @@ function renderState(nextState) {
     el.hidden = !state[key];
   });
 
+  const quickMode = getMeasurementRuntimeMode(state) === RUNTIME_MODE_QUICK;
+  document.querySelectorAll("[data-measurement-mode-value]").forEach((el) => {
+    el.textContent = quickMode ? "快速模式" : "标准模式";
+  });
+
   document.querySelectorAll("[data-config-key]").forEach((el) => {
     const key = el.dataset.configKey;
     if (el.type === "checkbox") {
-      el.checked = !!state[key];
+      el.checked = key === "deviceQuickMeasurementEnabled" ? quickMode : !!state[key];
     } else {
       el.value = state[key];
     }
@@ -3192,6 +3234,17 @@ function renderState(nextState) {
     return;
   }
 
+  document.querySelectorAll("[data-settings-height-status]").forEach((el) => {
+    el.textContent = state.heightMeasurementEnabled ? t("settings.on", "已开启") : t("settings.off", "已关闭");
+  });
+  document.querySelectorAll("[data-settings-language-status]").forEach((el) => {
+    el.textContent = state.deviceLanguage === "de" ? "Deutsch" : "简体中文";
+  });
+  document.querySelectorAll("[data-debug-back]").forEach((el) => {
+    if (new URLSearchParams(window.location.search).get("back") === "home") {
+      el.dataset.statefulLink = "./home.html";
+    }
+  });
   document.querySelectorAll("[data-stateful-link]").forEach((el) => {
     const target = el.dataset.statefulLink;
     el.setAttribute("href", appendReturnToFromPage(withStateQuery(target, state)));
