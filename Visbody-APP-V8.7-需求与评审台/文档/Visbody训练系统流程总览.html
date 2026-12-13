@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Visbody 训练系统流程总览</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #112440;
+      --muted: #455b77;
+      --line: #dbe4ef;
+      --paper: #f2f6fb;
+      --blue: #16478b;
+      --blue-bg: #edf5ff;
+      --green: #1b654f;
+      --green-bg: #eaf7f2;
+      --amber: #784716;
+      --amber-bg: #fff5e5;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font: 16px/1.65 "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; }
+    main { width: min(1240px, calc(100% - 48px)); margin: 0 auto 56px; }
+    header { color: #f7f9ff; background: #112b4c; padding: 42px 0 48px; }
+    header > div { width: min(1190px, calc(100% - 48px)); margin: auto; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { margin: 6px 0 10px; font-size: clamp(30px, 4.8vw, 54px); line-height: 1.25; letter-spacing: -.04em; }
+    h2 { font-size: clamp(22px, 3vw, 30px); line-height: 1.3; margin-bottom: 8px; }
+    h3 { font-size: 17px; line-height: 1.4; margin-bottom: 6px; }
+    header p { max-width: 780px; color: #d4e1f4; }
+    .brand { font-size: 13px; letter-spacing: .15em; font-weight: 700; }
+    nav { display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 16px 2px; border-bottom: 1px solid var(--line); }
+    a { color: #124e9b; text-underline-offset: .22em; }
+    nav a { font-weight: 650; }
+    :focus-visible { outline: 2px solid #346ac8; outline-offset: 4px; }
+    section { margin-top: 26px; scroll-margin-top: 18px; }
+    .subtitle, .panel p, .flow-card p { color: var(--muted); }
+    .panel { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: clamp(15px, 2.6vw, 30px); }
+    .diagram { margin: 14px 0 0; overflow-x: auto; padding-bottom: 4px; }
+    .diagram svg { width: 100%; min-width: 790px; display: block; }
+    .diagram text { text-anchor: middle; fill: var(--ink); font-family: inherit; }
+    .diagram .label { font-weight: 750; font-size: 21px; }
+    .diagram .detail { fill: var(--muted); font-size: 15px; }
+    .diagram .edge-label { font-size: 14px; fill: #604323; paint-order: stroke; stroke: #fff; stroke-width: 7; }
+    .diagram .edge { fill: none; stroke: #59718e; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+    .node { fill: var(--blue-bg); stroke: #a6c4e8; stroke-width: 1.5; }
+    .result { fill: var(--green-bg); stroke: #8cc3b0; stroke-width: 1.5; }
+    .decision { fill: var(--amber-bg); stroke: #cba378; stroke-width: 1.5; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+    .timeline { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .flow-card { padding: 17px; border: 1px solid var(--line); border-radius: 12px; background: #fcfdff; }
+    .flow-card span { display: block; color: var(--blue); font-size: 13px; font-weight: 750; margin-bottom: 5px; }
+    .timeline .flow-card { position: relative; border-top: 3px solid #4573b0; }
+    .timeline .flow-card:last-child { border-top-color: #348269; }
+    .timeline .flow-card:not(:last-child)::after {
+      content: "→"; position: absolute; right: -15px; top: 20px; z-index: 1;
+      width: 16px; text-align: center; color: var(--blue); background: #fff; font-weight: 750;
+    }
+    .row-flows { display: grid; gap: 13px; margin: 16px 0; }
+    .row-flows > div { display: grid; grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr) 24px minmax(0, 1fr); gap: 7px; align-items: stretch; }
+    .arrow { color: var(--blue); text-align: center; align-self: center; font-size: 20px; }
+    .row-flows .flow-card:last-child { background: var(--green-bg); }
+    .callout { margin-top: 15px; padding: 13px 16px; border-left: 3px solid #40846d; background: var(--green-bg); color: #285343; border-radius: 0 8px 8px 0; }
+    .table-wrap { overflow-x: auto; margin-top: 16px; }
+    table { width: 100%; min-width: 560px; border-collapse: collapse; }
+    th, td { padding: 12px 13px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { background: var(--blue-bg); color: var(--blue); }
+    td:first-child { white-space: nowrap; font-weight: 700; }
+    .links { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 16px; font-size: 14px; }
+    @media (max-width: 800px) {
+      main, header > div { width: calc(100% - 28px); }
+      header { padding: 32px 0; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .timeline .flow-card::after { display: none; }
+    }
+    @media (max-width: 520px) {
+      .grid, .row-flows > div { grid-template-columns: minmax(0, 1fr); }
+      .arrow { transform: rotate(90deg); line-height: 1; }
+    }
+    @media print {
+      body { background: #fff; font-size: 10pt; }
+      main, header > div { width: 100%; }
+      header { background: #fff; color: #112440; padding: 0 0 12px; }
+      header p { color: var(--muted); }
+      nav, .links { display: none; }
+      .panel { padding: 12px; break-inside: avoid; }
+      .diagram svg, table { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div>
+    <span class="brand">VISBODY</span>
+    <h1>训练系统流程总览</h1>
+    <p>会员可以直接训练，也可以用评估生成夸父计划。两条路径在开练、保存和报告汇合。教练处理已推送的计划审核和恢复复核。</p>
+  </div>
+</header>
+<main>
+  <nav aria-label="页面目录">
+    <a href="#overview">整体流程</a>
+    <a href="#assessment">评估与首份计划</a>
+    <a href="#cycle">夸父四周</a>
+    <a href="#recovery">不适与续练</a>
+    <a href="#report">训练报告</a>
+    <a href="#ownership">各端职责</a>
+  </nav>
+
+  <section id="overview" class="panel">
+    <h2>两条路径，共用一套训练流程</h2>
+    <p class="subtitle">左侧是会员自主训练，右侧是由有效评估发起的夸父计划。</p>
+    <figure class="diagram" tabindex="0" aria-label="整体流程图，可横向滚动">
+      <svg viewBox="0 0 1160 633" role="img" aria-labelledby="map-title map-desc">
+        <title id="map-title">会员训练入口、夸父计划和报告的整体流程</title>
+        <desc id="map-desc">会员可直接训练，或者选择体测和 MotionStation 首评。有有效基线时可生成夸父方案，教练确认后下发第一周。两条路径统一检查训练限制，随后实际训练、保存并生成报告。教练待审期间仍可使用直接训练入口。</desc>
+        <defs>
+          <marker id="end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0 0L8 4L0 8Z" fill="#59718e"/>
+          </marker>
+        </defs>
+        <g class="edge" marker-end="url(#end)">
+          <path d="M580 72V96H293V119"/>
+          <path d="M580 72V96H867V119"/>
+          <path d="M293 189V417H386"/>
+          <path d="M867 189V213"/>
+          <path d="M741 252H293"/>
+          <path d="M867 291V314"/>
+          <path d="M867 380V417H774"/>
+          <path d="M580 452V477"/>
+          <path d="M580 535V560"/>
+        </g>
+        <rect class="node" x="407" y="16" width="346" height="56" rx="18"/>
+        <text class="label" x="580" y="51">会员打开 Visbody App</text>
+        <rect class="node" x="77" y="119" width="432" height="70" rx="13"/>
+        <text class="label" x="293" y="148">直接训练</text>
+        <text class="detail" x="293" y="172">动作、课程／模板、官方计划、自由训练</text>
+        <rect class="node" x="651" y="119" width="432" height="70" rx="13"/>
+        <text class="label" x="867" y="148">选择入会评估</text>
+        <text class="detail" x="867" y="172">体测仪体测 · MotionStation 首次动作评估</text>
+        <polygon class="decision" points="867,213 993,252 867,291 741,252"/>
+        <text class="label" x="867" y="259">已有有效基线？</text>
+        <text class="edge-label" x="563" y="242">没有 · 可继续直接训练</text>
+        <text class="edge-label" x="893" y="308">有</text>
+        <rect class="node" x="651" y="314" width="432" height="66" rx="13"/>
+        <text class="label" x="867" y="342">夸父生成方案 → 教练首审</text>
+        <text class="detail" x="867" y="365">查看四周路线 · 确认后只下发第 1 周</text>
+        <rect class="decision" x="386" y="382" width="388" height="70" rx="13"/>
+        <text class="label" x="580" y="411">统一开练检查</text>
+        <text class="detail" x="580" y="434">无限制直接练 · 局部筛选 · 全局暂缓拦截</text>
+        <rect class="node" x="386" y="477" width="388" height="58" rx="13"/>
+        <text class="label" x="580" y="504">实际训练 · 完成或中途结束</text>
+        <text class="detail" x="580" y="525">MotionStation 上机执行 · 编排训练支持组间反馈</text>
+        <rect class="result" x="386" y="560" width="388" height="58" rx="13"/>
+        <text class="label" x="580" y="587">保存训练报告</text>
+        <text class="detail" x="580" y="609">按实练归档 · 有归属的夸父报告参与周期核对</text>
+      </svg>
+    </figure>
+    <p class="callout">没有做评估、报告无效或夸父仍在待审时，直接训练入口照常开放，实际开练按当前不适限制处理。训练达到保存条件并保存才生成报告，已确认的不适独立留存。</p>
+  </section>
+
+  <section id="assessment" class="panel">
+    <h2>评估与首份计划</h2>
+    <p class="subtitle">报告沿用体测端的会员唯一标识和所属门店绑定。两项评估可任意顺序完成。</p>
+    <div class="table-wrap" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">有效基线</th><th scope="col">夸父使用什么</th><th scope="col">如何进入审核</th></tr></thead>
+        <tbody>
+          <tr><td>两项均无</td><td>可用日常训练功能，保留评估入口。</td><td>没有首份个性化方案或教练待办。</td></tr>
+          <tr><td>仅体测</td><td>有效体成分和可用体态数据。</td><td>仅有体测仪的门店自动送审。双设备门店可从体测报告主动申请暂定计划。</td></tr>
+          <tr><td>仅 MotionStation</td><td>四个标准动作各 1 组的有效结果，单臂斜拉左右均测。</td><td>从首次评估报告发起。双设备门店也可等体测补齐。</td></tr>
+          <tr><td>两项均有效</td><td>两份报告合并作为基线，保留各自缺项和来源。</td><td>从任一报告提交。已在待审时补测，更新原待办版本。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="callout">教练首审看到四周路线和第 1 周逐场处方，确认后会员收到第 1 周排期。首版审核入口为「确认并下发第 1 周」。</p>
+    <p class="links"><a href="06 训练详细需求.html#app/loop-outline">查看首份计划详细需求</a></p>
+  </section>
+
+  <section id="cycle" class="panel">
+    <h2>夸父计划如何走完四周</h2>
+    <div class="grid timeline">
+      <article class="flow-card"><span>第 1 周</span><h3>下发后按场练</h3><p>保存实练和组间反馈。改期保留原场次及周次，跳过计未练。</p></article>
+      <article class="flow-card"><span>第 2 周</span><h3>按证据提出建议</h3><p>读取首周同动作、同条件的有效训练。建议经教练确认、会员接受后，只改仍适用且尚未开练的场次。</p></article>
+      <article class="flow-card"><span>第 3 周</span><h3>继续已生效安排</h3><p>按审核过的路线逐周生成。待审、未接受、证据不足或建议到期，继续执行已生效处方。</p></article>
+      <article class="flow-card"><span>第 4 周</span><h3>总结后结案</h3><p>第 28 日结束时按有效完成场次总结。达标发一次复测建议，会员可去复测或不再提醒。</p></article>
+    </div>
+    <p class="callout">会员随时可以主动复测。报告入库后继续按原计划训练，主动生成的新计划成功生效才替换旧待练安排，并从新计划第 1 日开始。复测建议和报告入库无需教练处理。</p>
+    <p class="links">
+      <a href="06 训练详细需求.html#app/loop-kuafu-cycle">查看四周联动详细需求</a>
+      <a href="06 训练详细需求.html#app/loop-week2">查看第 2 周规则</a>
+      <a href="06 训练详细需求.html#app/loop-week4">查看第 4 周规则</a>
+    </p>
+  </section>
+
+  <section id="recovery" class="panel">
+    <h2>局部暂缓后怎样续练</h2>
+    <div class="row-flows" aria-label="恢复后续练的三个阶段">
+      <div>
+        <article class="flow-card"><span>会员 · 第一次训练</span><h3>跳过暂缓动作后保存</h3><p>本场变为「部分完成」。实际完成的组写入报告，剩余组保留在原场次。</p></article>
+        <span class="arrow" aria-hidden="true">→</span>
+        <article class="flow-card"><span>会员与教练</span><h3>会员缓解后申请复核</h3><p>等待或继续暂缓时限制仍生效。通过后只解除教练确认的范围。</p></article>
+        <span class="arrow" aria-hidden="true">→</span>
+        <article class="flow-card"><span>会员 · 原场次</span><h3>当天只练可补的组</h3><p>重新检查剩余组，已存进度直接保留。补练后更新原报告，全部补齐才算完成。</p></article>
+      </div>
+    </div>
+    <p>明显疼、疼 · 肿或部位含「其他」时全局暂缓。独立动作按该动作判断。设备自由训练没有动作清单，有生效限制时暂停开练。</p>
+    <p class="links">
+      <a href="06 训练详细需求.html#app/loop-training-start/3">查看统一开练、局部暂缓与续练</a>
+    </p>
+  </section>
+
+  <section id="report" class="panel">
+    <h2>训练报告怎么归档</h2>
+    <div class="grid">
+      <article class="flow-card"><h3>课程与计划训练</h3><p>按实际动作和组次记录，支持普通、AI 和混合。因不适中途结束且保存时，报告标注原因及实际完成情况。</p></article>
+      <article class="flow-card"><h3>自由训练与独立 AI 动作</h3><p>力量、有氧、普拉提展示适用的整场指标。独立 AI 动作按实际次数记录，复盘按「第 X 次」定位。</p></article>
+      <article class="flow-card"><h3>首次评估</h3><p>复用日常训练报告正文，顶部标「首次评估」，底部提供对应的入会操作。有效基线用于夸父生成方案。</p></article>
+    </div>
+    <p class="links"><a href="06 训练详细需求.html#app/loop-report">查看训练报告详细需求</a></p>
+  </section>
+
+  <section id="ownership" class="panel">
+    <h2>各端负责什么</h2>
+    <div class="table-wrap" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">端或模块</th><th scope="col">职责</th></tr></thead>
+        <tbody>
+          <tr><td>Visbody 会员 App</td><td>选训练、看计划排期、控制开练、看报告、处理建议、申请恢复及自主复测。</td></tr>
+          <tr><td>体测仪、MotionStation 和算法</td><td>绑定会员，采集评估和实练数据，输出有效指标、动作识别和可用复盘。</td></tr>
+          <tr><td>夸父</td><td>以有效评估生成计划，从本计划训练取证做周度核对，并输出总结和复测建议。</td></tr>
+          <tr><td>教练 App</td><td>确认已推送的夸父方案和第 2 周建议，跟进不适、处理会员恢复申请。</td></tr>
+          <tr><td>门店及运营后台</td><td>维护门店设备、会员与负责教练的绑定，以及动作、课程与推荐计划的运营配置。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+</body>
+</html>
