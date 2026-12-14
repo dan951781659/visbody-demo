@@ -223,11 +223,11 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
 </ul>
 <h2>交互流程</h2>
 <div data-flow-source="first-approval-title"></div>
-<p><a href="#app/loop-outline">查看会员端申请、等待和补测</a></p>
+<p><a href="#app/loop-outline">查看会员端申请与下发</a></p>
 <h2>异常处理</h2>
 <ul>
-  <li>教练尚未确认时继续待审，会员可使用日常训练及已生效计划。有效补测在待审时更新同一待办，旧版页面重新加载后方可确认。</li>
-  <li>已下发后，补测无处方变化只归档。有处方变化且仍有可改场次时走同一计划的调整版本，按已确认范围应用到尚未开练的场次。</li>
+  <li>会员主动生成计划后创建一条待办。教练未确认时继续待审。会员仍可日常训练。</li>
+  <li>按提交时采用的报告审核。后续体测或练前评估只更新档案，不更换待审方案，不新建调整待办，不改已下发的处方。确认时仍核对最新训练限制。</li>
 </ul>
 </template>
 <template data-loop="week-two-review" data-title="夸父第 2 周调整审核">
@@ -313,7 +313,7 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
 <template data-loop="training-checklist" data-title="训练功能需求清单">
   <p class="lead">APP 训练板块八项已确认功能。</p>
 <h2>相关需求</h2>
-<p><a href="#app/loop-outline">入会评估与夸父首份计划</a> · <a href="#app/loop-report">训练报告</a>。两页的右侧需求描述展示规则正文。</p>
+<p><a href="#app/loop-outline">夸父首份计划</a> · <a href="#app/loop-report">训练报告</a>。两页的右侧需求描述展示规则正文。</p>
   <h2>功能与查验场景</h2>
   <div class="tablewrap" tabindex="0"><table class="training-checklist"><thead><tr><th scope="col">功能</th><th scope="col">界面和已定规则</th><th scope="col">查验场景</th></tr></thead><tbody>
     <tr><td>01 计划 Banner</td><td>「今天」和「训练」首页展示所选当日场次。显示标题、来源、动作或预计时间等基本信息，周期计划可显示第几周第几天。今日动作超过四项时横滑查看。多场时，在卡片内点「切换场次」打开底部列表。计划场进计划执行，预约进对应课程，已训练的场次只查看报告，未保存的当天场次可从头开始。两个首页共享所选场次，日历按同一个场次标识定位，三处读取相同进度。 <a href="#app/home">训练首页</a></td><td>分别查验无排期、单场、多场、未保存和已训练。用同日两个同名安排逐一切换，确认打开的是选中的场。无真实排期时给出空态或单独的计划预览入口，预览不能按今日场次核销。</td></tr>
@@ -352,6 +352,8 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
 
 <template data-loop="today-training" data-title="今天 · 训练卡片与激励语">
   <p class="lead">在「今天」浏览当次训练的全部动作，并通过列表刷新切换激励语。</p>
+  <h2>首次引导</h2>
+  <p>未保存过训练且尚未申请夸父计划时显示「开始评估」和「直接开练」。已取得有效结果时展示「生成计划」。本店无评估设备时只提供直接开练。官方计划和健康档案不影响引导。首次训练保存后，从「训练 → 我的计划」或「我的 → 健康与评估」仍可进入。<a href="#app/loop-outline">查看入口流程</a></p>
   <h2>今日训练卡片</h2>
   <ul><li>今日训练卡片从选中场次的处方读取全部动作，按编排顺序展示封面和动作名称。1 至 4 项直接展示，超过 4 项可左右滑动查看，尾部露出下一项。缺图用占位并保留名称；无动作时隐藏动作横条。</li><li>横滑只浏览当前场次的动作。用「切换场次」选择其他场次，切换后从第一项动作开始显示。点击标题、卡片或播放键沿用现有训练入口。</li></ul>
   <h2>激励文案</h2>
@@ -366,12 +368,12 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
 <template data-loop="loop" data-title="训练闭环总览">
 <p class="lead">选课程或进入已排场次 → 开始训练 → 组间反馈 → 结束保存 → 回到训练记录与日历。训练报告采用 APP 与 Motion 的统一结构。</p>
   <h2>界面布局</h2>
-  <p>「今天」和「训练」显示当日场次。「训练」提供动作跟练、肌肉、自定义课程、推荐计划和动作库。「我的」通过最近训练和训练历史进入单场报告。入会评估与首份夸父计划见蓝标章节，复测见对应章节。</p>
+  <p>「今天」和「训练」显示当日场次。「训练」提供动作跟练、肌肉、自定义课程、推荐计划和动作库。「我的」通过最近训练和训练历史进入单场报告。训练评估与首份计划见「夸父相关」，复测见对应章节。</p>
   <h2>功能设计</h2>
   <ul>
     <li>动作跟练使用后台发布的普通课程、统一动作库和逐组训练规则。管理员配置课程与推荐位，会员可跟练、加入推荐计划或创建个人课程。</li>
     <li>已保存的场次有独立报告入口。历史场次的报告关联由日历与训练记录保留。设备端和手机端查看同一场训练的报告。</li>
-    <li>会员可在「我的计划」管理已加入的推荐计划，在自定义课程详情独立预约日期。夸父首份计划统一走入会评估与教练确认流程。</li>
+    <li>会员可在「我的计划」管理已加入的推荐计划，在自定义课程详情独立预约日期。夸父首份计划统一走训练评估与教练确认流程。</li>
   </ul>
   <h2>交互流程</h2>
   <p class="loop-flow">推荐计划加入或由个人课程预约 → 选中场次 → 训练与反馈 → 保存本场记录 → 从日历或训练历史回看</p>
@@ -386,7 +388,7 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
     <li>动作跟练详情展示课程封面入口对应的课程名称、预计时间、配件、动作与逐组参数，底部「开始训练」。提供「另存为自定义课程」，预约从保存后的自定义课程详情发起。</li>
   </ul>
   <h2>功能设计</h2>
-  <p>健康档案用于记录训练目标、频率和伤病限制，保存后返回。普通课程和动作跟练可直接开始。首份夸父计划按门店设备和评估进度生成，见 <a href="#app/loop-outline">入会评估与夸父首份计划</a>。</p>
+  <p>健康档案用于记录训练目标、频率和伤病限制，保存后返回。普通课程和动作跟练可直接开始。会员可根据有效评估主动生成首份夸父计划，见 <a href="#app/loop-outline">夸父首份计划</a>。</p>
   <h2>交互流程</h2>
   <p class="loop-flow">健康档案 → 填写并保存 → 返回。动作跟练 → 开始普通课程 → 保存训练 → 查看该场记录。</p>
   <h2>异常处理</h2>
@@ -396,11 +398,11 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
   </ul>
 </template>
 
-<template data-loop="loop-outline" data-title="入会评估与夸父首份计划">
-<p class="lead">从首次体测、MotionStation 首次动作评估和日常训练评估三个节点建立需求。首份夸父计划按门店设备和入会评估结果提交，经教练确认后生效。</p>
+<template data-loop="loop-motion" data-title="MotionStation 首次评估">
+<p class="lead">练前评估由会员主动选择。它有独立的设备会话，结果用于建立动作基线。<a href="#app/loop-outline">查看夸父首份计划规则</a></p>
 <section data-assessment-tab="首评流程">
 <h2>首评流程</h2>
-<p>首次动作评估用于建立动作基线。新会员在 MotionStation 识别同一会员账号后进入；可选择「以后再测」，日常首练仍按普通训练结算。首次体测建立身体基线，两类结果各自入库。</p>
+<p>会员在已开通 MotionStation 的门店选择「做练前评估」，设备核验会员账号、门店和协议后开始。会员可直接训练。首次普通训练即使完成相同的四个 AI 动作，也只生成训练报告。</p>
 <div class="tablewrap" tabindex="0"><table><thead><tr><th scope="col">节点</th><th scope="col">记录与用途</th></tr></thead><tbody>
   <tr><td>首次体测</td><td>首次有效体测报告，提供体成分及体态等身体基线。</td></tr>
   <tr><td>MotionStation 首次动作评估</td><td>独立评估会话，报告标题旁标「首次评估」，保存本次实际测量作为动作基线。</td></tr>
@@ -410,7 +412,7 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
 <ul>
   <li>设备端开始页展示所选版本和四项顺序。标准版第 3 项单臂斜拉包含左、右两个测量单元，顺序由协议配置。跳过或采样失败时保留缺测状态。评估页面继承设备训练的站位、识别、暂停与设备状态。原型「约 8 分钟」用于预览。</li>
   <li>完成一项后展示本项已有结果，询问不适并提示下一项站位及器械。会员可主动开始下一项或跳过有关项目。报告记录实际用时、已测项目和每项数据。</li>
-  <li>首次评估的正文沿用日常训练报告。标题旁标「首次评估」，底部按门店设备条件展示生成计划或继续评估的操作。报告数据作为本次基线保存。后续比较按训练报告的通用口径展示。动画规则见<a href="#app/loop-report">训练报告</a>。</li>
+  <li>评估正文沿用<a href="#app/loop-report">训练报告</a>。标题旁标「首次评估」。左上角返回训练评估页或来源页，返回后保留报告，不自动送审。有效报告底部提供「生成我的训练计划」，下方提示「教练确认后，你会收到第 1 周的训练计划。」，已有申请时显示审核进度或已下发的计划。无效报告保留实测项目，不能作为动作依据。</li>
 </ul>
 <p><strong>计时与起练</strong>。项目间倒计时和起练方式读取已发布的首评协议。只有设备达到起练条件才允许开始。MotionStation 的 30 秒和 Flutter 的 40 秒是不同原型配置。</p>
 </section>
@@ -425,7 +427,7 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
   <tr><td>4</td><td>仰卧脚踏</td><td>按发布协议完成脚踏</td><td>骨盆稳定、下肢出力</td></tr>
 </tbody></table></div>
 <p><strong>次数、阻力与器械</strong>。目标次数、最低有效次数、初始阻力／弹簧、设备可执行范围、配件和床体切换条件从已发布的评估协议读取。单臂斜拉按协议指定开始侧及侧间休息，同组独立统计左右。</p>
-<p class="minor">当前 Flutter 中栏仍展示已有首评样本。右栏是准备交给研发的标准版规则。</p>
+<p>设备以会话类型、协议版本、项目 ID 和侧别标识首评。日常训练的 AI 识别分数、训练日期和累计次数均不用于判定首评。</p>
 <h3>入门版与温和版 · App 原型参考</h3>
 <p>入门版与温和版保留为后续候选配置。下表负荷来自 App 原型，供复核版本时参考。</p>
 <div class="tablewrap" tabindex="0"><table><thead><tr><th scope="col">版本</th><th scope="col">评估顺序</th><th scope="col">原型负荷</th></tr></thead><tbody>
@@ -459,55 +461,167 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
 <p>估算 1RM 由设备或算法提供，起始重量建议由计划服务生成。两者独立保存，并依据已有有效数据展示。示例分值和示例重量只供预览。</p>
 <p><strong>整份基线的准入</strong>。各项目独立判断有效性。首发标准版四项均通过，且单臂斜拉左右均有效，整份报告才可作为动作基线。未达到条件时保存已有结果，最低有效次数、补测期限及续测条件读取已发布协议。有效体测仍可独立参与对应计划路径。</p>
 </section>
-<section data-assessment-tab="出计划">
-<h2>出计划</h2>
-<p>先看会员名下有几项<strong>有效并已入库</strong>的基线，再按当前门店已开通设备判断是否自动送审。首份计划只由入会基线触发。会员可跳过评估、直接训练，普通训练报告独立保留。</p>
-<figure class="enrollment-flow">
-  <figcaption>夸父首份计划 · 从有效评估到送审</figcaption>
-  <svg class="enrollment-flowchart" viewBox="0 0 520 363" role="img" aria-labelledby="first-training-title first-training-desc">
-    <title id="first-training-title">夸父首份计划生成与审核流程</title>
-    <desc id="first-training-desc">沿用体测端既有的会员唯一标识与所属门店绑定，读取该会员已入库的有效报告。两项均无则直接训练。仅体测有效时，仅体测仪门店自动送审，双设备门店由会员主动申请。仅动作评估有效时由会员从报告发起。两项均有效时从任一报告申请合并计划。生成四周路线及第 1 周处方后，进入同一计划的审核待办。</desc>
-    <defs>
-      <marker id="first-training-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#47698d"/></marker>
-    </defs>
-    <rect class="flow-terminal" x="134" y="8" width="252" height="34" rx="17"/>
-    <text x="260" y="30">沿用体测身份与门店绑定</text>
-    <path d="M260 42V60" class="flow-link" marker-end="url(#first-training-arrow)"/>
-    <polygon class="flow-choice" points="260,60 380,96 260,132 140,96"/>
-    <text x="260" y="101">哪些评估已有效入库？</text>
-    <path d="M260 132V147 M68 158V147H452V158 M196 147V158 M324 147V158" class="flow-link"/>
-    <g class="flow-label">
-      <text x="68" y="174">两项都无</text><text x="196" y="174">仅体测</text>
-      <text x="324" y="174">仅动作评估</text><text x="452" y="174">两项都有</text>
-    </g>
-    <path d="M68 178V191" class="flow-link" marker-end="url(#first-training-arrow)"/>
-    <path d="M196 178V191" class="flow-link" marker-end="url(#first-training-arrow)"/>
-    <path d="M324 178V191" class="flow-link" marker-end="url(#first-training-arrow)"/>
-    <path d="M452 178V191" class="flow-link" marker-end="url(#first-training-arrow)"/>
-    <rect class="flow-terminal" x="8" y="192" width="120" height="68" rx="12"/>
-    <rect class="flow-step" x="136" y="192" width="120" height="68" rx="8"/>
-    <rect class="flow-step" x="264" y="192" width="120" height="68" rx="8"/>
-    <rect class="flow-step" x="392" y="192" width="120" height="68" rx="8"/>
-    <g style="font-size:14px">
-      <text x="68" y="219">直接训练</text><text x="68" y="242">保留补测入口</text>
-      <text x="196" y="211" style="font-size:13px">单设备自动送审</text><text x="196" y="231" style="font-size:13px">双设备由会员</text><text x="196" y="249" style="font-size:13px">申请暂定</text>
-      <text x="324" y="219">从首评报告发起</text><text x="324" y="242" style="font-size:13px">双设备时为暂定</text>
-      <text x="452" y="219">从任一报告</text><text x="452" y="242">申请合并计划</text>
-    </g>
-    <path d="M196 260V286H452V260 M324 260V286" class="flow-link"/>
-    <path d="M260 286V307" class="flow-link" marker-end="url(#first-training-arrow)"/>
-    <rect class="flow-step" x="126" y="308" width="268" height="42" rx="8"/>
-    <text x="260" y="334">送审四周路线和第 1 周处方</text>
-  </svg>
-</figure>
+</template>
+<template data-loop="loop-outline" data-title="夸父首份计划">
+<p class="lead">会员可直接训练。体测与练前评估任选一项有效后，会员点击「生成我的训练计划」才发起首份计划。教练确认后，会员收到第 1 周的训练计划。</p>
+<section data-assessment-tab="流程总览">
+<h2>先评估或先训练，由会员选择</h2>
+<p>首次进入不弹窗。「今天」给出引导，会员可直接开练。之后随时从「训练」或「我的」回到同一页，读取已保存的评估进度。</p>
+<figure class="enrollment-flow"><figcaption>从首次进入到收到第 1 周训练计划</figcaption><svg class="enrollment-flowchart" viewBox="0 0 520 810" role="img" aria-label="直接开练、稍后评估、生成计划与教练确认流程">
+<defs><marker id="member-entry-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#47698d"/></marker></defs>
+<path class="flow-link" d="M260 49V68" marker-end="url(#member-entry-arrow)"/>
+<path class="flow-link" d="M178 104H133V165" marker-end="url(#member-entry-arrow)"/>
+<path class="flow-link" d="M342 104H391V165" marker-end="url(#member-entry-arrow)"/>
+<path class="flow-link" d="M133 219V253" marker-end="url(#member-entry-arrow)"/>
+<path class="flow-link" d="M391 219V253" marker-end="url(#member-entry-arrow)"/>
+<path class="flow-link" d="M286 283H242" marker-end="url(#member-entry-arrow)"/>
+<path class="flow-link" d="M133 313V345" marker-end="url(#member-entry-arrow)"/>
+<path class="flow-link" d="M242 387H293" marker-end="url(#member-entry-arrow)"/>
+<path class="flow-link" d="M133 429V456" marker-end="url(#member-entry-arrow)"/>
+<path class="flow-link" d="M133 514V545" marker-end="url(#member-entry-arrow)"/>
+<path class="flow-link" d="M242 587H293" marker-end="url(#member-entry-arrow)"/>
+<path class="flow-link" d="M133 629V661" marker-end="url(#member-entry-arrow)"/>
+<path class="flow-link" d="M133 711V747" marker-end="url(#member-entry-arrow)"/>
+<path class="flow-link" d="M242 686H293" marker-end="url(#member-entry-arrow)"/>
+<rect class="flow-terminal" x="150" y="5" width="220" height="44" rx="22"/>
+<text x="260" y="32">绑定门店，进入「今天」</text>
+<polygon class="flow-choice" points="260,68 342,104 260,140 178,104"/>
+<text x="260" y="109">会员选择</text>
+<rect class="flow-step" x="24" y="165" width="218" height="54" rx="9"/>
+<text x="133" y="187">训练评估</text>
+<text x="133" y="207">按本店设备任选一项</text>
+<rect class="flow-step" x="286" y="165" width="210" height="54" rx="9"/>
+<text x="391" y="187">普通训练，按实练保存</text>
+<text x="391" y="207">首次保存后收起首页引导</text>
+<rect class="flow-step" x="286" y="253" width="210" height="60" rx="9"/>
+<text x="391" y="278">训练 → 我的计划</text>
+<text x="391" y="298">我的 → 健康与评估</text>
+<rect class="flow-step" x="24" y="253" width="218" height="60" rx="9"/>
+<text x="133" y="278">查看当前评估结果</text>
+<text x="133" y="298">可选择再做另一项</text>
+<polygon class="flow-choice" points="133,345 242,387 133,429 24,387"/>
+<text x="133" y="392">评估有效吗？</text>
+<rect class="flow-terminal" x="293" y="361" width="210" height="52" rx="26"/>
+<text x="398" y="382">可直接训练</text>
+<text x="398" y="402">暂不生成计划</text>
+<rect class="flow-step" x="24" y="456" width="218" height="58" rx="9"/>
+<text x="133" y="480">显示生成计划按钮</text>
+<text x="133" y="500">一项可用，两项合并</text>
+<polygon class="flow-choice" points="133,545 242,587 133,629 24,587"/>
+<text x="133" y="592">点击生成？</text>
+<rect class="flow-terminal" x="293" y="561" width="210" height="52" rx="26"/>
+<text x="398" y="582">保存报告，返回上页</text>
+<text x="398" y="602">不创建教练待办</text>
+<rect class="flow-step" x="24" y="661" width="218" height="50" rx="9"/>
+<text x="133" y="681">夸父生成方案</text>
+<text x="133" y="701">提交教练审核</text>
+<rect class="flow-terminal" x="293" y="660" width="210" height="52" rx="26"/>
+<text x="398" y="681">保留待审状态</text>
+<text x="398" y="701">日常训练照常</text>
+<rect class="flow-terminal" x="15" y="747" width="236" height="54" rx="27"/>
+<text x="133" y="769">收到第 1 周训练计划</text>
+<text x="133" y="789">按排期训练</text>
+<text class="flow-label" x="133" y="139">开始评估</text>
+<text class="flow-label" x="391" y="139">直接开练</text>
+<text class="flow-label" x="409" y="242">以后想生成计划</text>
+<text class="flow-label" x="267" y="377">否</text>
+<text class="flow-label" x="153" y="449">是</text>
+<text class="flow-label" x="267" y="577">返回</text>
+<text class="flow-label" x="153" y="650">是</text>
+<text class="flow-label" x="267" y="677">未确认</text>
+<text class="flow-label" x="165" y="737">已确认</text>
+</svg></figure>
+<h3>什么时候收起首页引导</h3>
+<p>首次普通训练保存成功后收起。只点「直接开练」、未保存就退出、填写健康档案、加入官方计划或完成评估都不算首次训练保存。先申请了夸父计划时，引导直接换成审核进度，确认后展示计划。刷新、换日和再次登录均按会员记录恢复，不重复弹窗。</p>
+<p>报告左上角可返回。返回后保留结果，不会提交计划。会员稍后仍可从训练评估页、有效报告或「训练 → 我的计划」继续。</p>
+</section>
+<section data-assessment-tab="门店与入口">
+<h2>门店与入口</h2>
+<h3>三个入口指向同一份评估记录</h3>
+<ul>
+<li><strong>今天。</strong>未保存过训练且未申请计划时，展示「开启你的个性化训练」。点「开始评估」进入训练评估页，已有有效评估时改为「生成计划」。点「直接开练」进入训练页。已有官方计划的当日场次照常展示。</li>
+<li><strong>训练 → 我的计划。</strong>训练首页及「查看全部」都保留夸父入口，可与官方计划共存。未申请的入口不计作已加入计划，不生成日历场次。</li>
+<li><strong>我的 → 健康与评估。</strong>健康档案、体测记录和练前评估独立于账号设置。体测记录按报告打开。点「练前评估」进入训练评估页，可查看已完成项或选择另一项。仅体测门店显示「体测」。无设备时保留历史记录，隐藏评估入口。</li>
+</ul>
+<div class="tablewrap"><table><thead><tr><th>计划或评估状态</th><th>我的计划</th><th>点击后</th></tr></thead><tbody>
+<tr><td>无有效报告</td><td>让夸父为你制定专属计划</td><td>去评估</td></tr>
+<tr><td>仅体测有效</td><td>已获取你的体测数据</td><td rowspan="3">「生成计划」先展示当前依据。会员点击「生成我的训练计划」才提交。</td></tr>
+<tr><td>仅练前评估有效</td><td>已了解你的动作表现</td></tr>
+<tr><td>两项有效</td><td>已获取体测和练前评估结果</td></tr>
+<tr><td>已提交</td><td>夸父计划 · 待教练确认</td><td>查看审核进度</td></tr>
+<tr><td>已下发</td><td>显示已生效计划，替换申请入口</td><td>查看计划详情与排期</td></tr>
+</tbody></table></div>
+<h3>门店设备决定可做项目</h3>
+<p>使用会员与当前门店的绑定关系，向 WellnessHub 读取本店已开通设备。切换门店时重新读取设备、报告授权和本店计划。姓名不作为归属依据。</p>
+<div class="tablewrap"><table><thead><tr><th>本店设备</th><th>会员可以选择</th><th>提示及进度</th></tr></thead><tbody>
+<tr><td>仅体测仪</td><td>做体测、直接开练</td><td>完成体测即可生成。隐藏练前评估和双项进度。</td></tr>
+<tr><td>仅 MotionStation</td><td>做练前评估、直接开练</td><td>完成 4 个标准动作即可按有效结果生成。隐藏本店不可用的体测入口。</td></tr>
+<tr><td>两者都有</td><td>做体测、做练前评估、直接开练</td><td>0/2 可任选一项。1/2 显示生成按钮，可选做另一项。2/2 合并两份结果生成一份计划。</td></tr>
+<tr><td>无设备或配置不可用</td><td>直接开练</td><td>隐藏不可用的评估入口，不创建计划。已保存的报告仍可按权限查看。</td></tr>
+</tbody></table></div>
+<p>进度按有效报告类型去重。同类做两次仍算一项。已完成项可打开报告。仅有体测时提示可结合动作表现，只有练前评估时提示结合体测会更精准。提示只出现在提供另一项的门店，无弹窗、倒计时或强制下一步。</p>
+<figure class="enrollment-flow"><figcaption>会员选择与首份计划</figcaption><svg class="enrollment-flowchart" viewBox="0 0 520 590" role="img" aria-label="会员选择与首份计划">
+<defs><marker id="first-plan-direction" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#47698d"/></marker></defs>
+<path class="flow-link" d="M198 54V76" marker-end="url(#first-plan-direction)"/>
+<path class="flow-link" d="M316 31H460V199" marker-end="url(#first-plan-direction)"/>
+<path class="flow-link" d="M85 122H66V198" marker-end="url(#first-plan-direction)"/>
+<path class="flow-link" d="M198 168V181H208V198" marker-end="url(#first-plan-direction)"/>
+<path class="flow-link" d="M311 122H347V198" marker-end="url(#first-plan-direction)"/>
+<path class="flow-link" d="M66 260V276H204V289" marker-end="url(#first-plan-direction)"/>
+<path class="flow-link" d="M208 260V276H204V289" marker-end="url(#first-plan-direction)"/>
+<path class="flow-link" d="M347 260V276H204V289" marker-end="url(#first-plan-direction)"/>
+<path class="flow-link" d="M323 334H342" marker-end="url(#first-plan-direction)"/>
+<path class="flow-link" d="M416 309V283H460V259" marker-end="url(#first-plan-direction)"/>
+<path class="flow-link" d="M204 379V408" marker-end="url(#first-plan-direction)"/>
+<path class="flow-link" d="M322 454H343" marker-end="url(#first-plan-direction)"/>
+<path class="flow-link" d="M204 500V524" marker-end="url(#first-plan-direction)"/>
+<rect class="flow-terminal" x="80" y="8" width="236" height="46" rx="23"/>
+<text x="198" y="36">进入训练评估</text>
+<polygon class="flow-choice" points="198,76 311,122 198,168 85,122"/>
+<text x="198" y="127">本店设备</text>
+<rect class="flow-step" x="5" y="198" width="122" height="62" rx="9"/>
+<text x="66" y="224">仅体测仪</text>
+<text x="66" y="244">做体测</text>
+<rect class="flow-step" x="134" y="198" width="148" height="62" rx="9"/>
+<text x="208" y="224">仅 MotionStation</text>
+<text x="208" y="244">做练前评估</text>
+<rect class="flow-step" x="289" y="198" width="116" height="62" rx="9"/>
+<text x="347" y="224">双设备</text>
+<text x="347" y="244">任选一项</text>
+<rect class="flow-terminal" x="409" y="199" width="102" height="60" rx="30"/>
+<text x="460" y="224">进入训练</text>
+<text x="460" y="244">选择页</text>
+<polygon class="flow-choice" points="204,289 323,334 204,379 85,334"/>
+<text x="204" y="339">至少一项有效？</text>
+<rect class="flow-step" x="342" y="309" width="148" height="50" rx="9"/>
+<text x="416" y="339">不生成计划</text>
+<polygon class="flow-choice" points="204,408 322,454 204,500 86,454"/>
+<text x="204" y="459">主动生成计划？</text>
+<rect class="flow-terminal" x="343" y="429" width="146" height="50" rx="25"/>
+<text x="416" y="459">仅保存报告</text>
+<rect class="flow-terminal" x="45" y="524" width="318" height="56" rx="28"/>
+<text x="204" y="547">按申请时的有效报告生成</text>
+<text x="204" y="567">一份方案交给教练审核</text>
+<text class="flow-label" x="385" y="21">直接开练</text>
+<text class="flow-label" x="438" y="80">或无评估设备</text>
 
+<text class="flow-label" x="333" y="320">否</text>
+<text class="flow-label" x="224" y="399">是</text>
+<text class="flow-label" x="333" y="442">否</text>
+<text class="flow-label" x="224" y="518">是</text>
+</svg></figure>
+<p>每种门店都可直接进入训练选择。实际开练执行<a href="#app/loop-training-start">统一开练检查</a>。普通训练、单个 AI 动作及其训练报告不增加评估进度，不自动生成或提交计划。</p>
+</section>
+<section data-assessment-tab="生成依据">
+<h2>生成依据</h2>
+<p>从训练评估页或有效报告点击「生成我的训练计划」。按当前会员和门店读取每类最新一份已入库、通过授权与协议校验的报告，固定报告 ID、版本和申请时间。有效报告有一类就采用这一类，有两类就合并。会员关闭报告只保留记录。</p>
 <h3>四种场景的输入和输出</h3>
 <p>体测和首次动作评估用于夸父生成个性化计划。会员可以直接使用普通课程、自由训练、独立 AI 动作或已加入的推荐计划，训练记录按实际训练来源保存。</p>
 <div class="tablewrap" tabindex="0"><table><thead><tr><th scope="col">已有有效基线</th><th scope="col">实际使用的数据和缺项</th><th scope="col">触发和输出</th></tr></thead><tbody>
-<tr><td>两项均无</td><td>未做、只有功能筛查、动作评估未达标或有效报告尚未入库，都归此路径。可用门店器材和会员偏好用于展示可练入口。当前训练限制继续执行。</td><td>本轮没有首份方案或教练待办。可做普通课程、自由训练、独立 AI 动作或加入推荐计划。保存日常训练单独出报告。有评估设备时保留对应补测入口，无设备时可直接训练。</td></tr>
-<tr><td>仅有效体测</td><td>取体重、有效体成分与可用体态。动作能力、单侧表现、逐次分和 1RM 留空。仅体测仪门店走默认动作库。双设备门店可选符合器材和限制的 Motion 动作，起始负荷来自已审核的无动作基线处方。</td><td>仅体测仪门店自动生成并送审。双设备门店由会员在体测报告主动申请暂定计划，也可先补测。方案注明「依据体测」和未取得的动作基线。</td></tr>
-<tr><td>仅有效 MotionStation 首评</td><td>取四项有效动作评估、侧别、实际阻力和有效指标。体脂、骨骼肌量、体态基线留空。采用门店可用的 Motion 动作库。</td><td>从首次评估报告主动发起。仅 MotionStation 门店生成标准送审方案。双设备门店可申请暂定计划或等体测补齐。方案注明「依据动作评估」。</td></tr>
-<tr><td>双评估均有效</td><td>两份报告归入同一会员的基线档案，完成顺序不限。体成分和体态读体测，动作能力、侧别和实际负荷读动作评估。使用 Motion 动作库与实际可用器材。</td><td>从任一报告提交同一份合并计划，展示两个来源及各自缺失字段。已经申请过暂定计划的，按「审核与补测」处理原计划。</td></tr>
+<tr><td>两项均无</td><td>未做、只有功能筛查、动作评估未达标或有效报告尚未入库，都归此路径。可用门店器材和会员偏好用于展示可练入口。当前训练限制继续执行。</td><td>本轮没有首份方案或教练待办。可做普通课程、自由训练、独立 AI 动作或加入推荐计划。保存日常训练单独出报告。有评估设备时保留对应评估入口，无设备时可直接训练。</td></tr>
+<tr><td>仅有效体测</td><td>取体重、有效体成分与可用体态。动作能力、单侧表现、逐次分和 1RM 留空。仅体测仪门店走默认动作库。双设备门店可选符合器材和限制的 Motion 动作，起始负荷来自已审核的无动作基线处方。</td><td>从体测报告或训练评估页主动生成。方案注明「依据体测」。</td></tr>
+<tr><td>仅有效 MotionStation 首评</td><td>取四项有效动作评估、侧别、实际阻力和有效指标。体脂、骨骼肌量、体态基线留空。采用门店可用的 Motion 动作库。</td><td>从练前评估报告或训练评估页主动生成。方案注明「依据动作评估」。</td></tr>
+<tr><td>双评估均有效</td><td>两份报告归入同一会员的基线档案，完成顺序不限。体成分和体态读体测，动作能力、侧别和实际负荷读动作评估。使用 Motion 动作库与实际可用器材。</td><td>从任一报告或训练评估页主动生成同一份方案。列出两个来源，保留各自缺失项。</td></tr>
 </tbody></table></div>
 
 <div>
@@ -515,8 +629,8 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
   <ul>
     <li><strong>会员来源。</strong>沿用体测端既有的会员唯一标识与所属门店绑定。App 使用当前登录会员所对应的既有唯一标识。夸父按该标识关联体测、动作评估和计划，所属门店按体测现行绑定关系核对，负责教练沿用门店配置。姓名、手机号与门店卡号可辅助人工核对，归档与审批使用已确认的会员 ID。</li>
     <li><strong>设备出数。</strong>体测仪和 MotionStation 在每次开测前绑定已核验的会员及当前门店。上报带原始报告或评估 ID、会员 ID、门店 ID、设备 ID、会话 ID。报告重传沿用原身份和原报告 ID。服务端以会话绑定校验上报归属，双方一致且门店使用关系有效后才纳入基线。</li>
-    <li><strong>未绑定或不匹配。</strong>标明待核对，暂停报告归档、补测合并和首份计划触发。提醒会员核对当前账号与门店编号，必要时由门店核对原报告。相同姓名或手机号重合时仍按各自会员 ID 处理。已经绑定的报告要纠正归属时，由有权限的门店人员走更正并保留原操作记录。</li>
-    <li><strong>教练核对。</strong>待办卡和审核页都显示姓名、会员编号与门店，依据区列出报告编号。确认、补测和下发都核对会员 ID、门店、计划 ID 与当前审核版本。更换显示姓名或出现同名会员时，各自的报告、已有计划与审核进度仍按原归属读取。</li>
+    <li><strong>未绑定或不匹配。</strong>标明待核对，暂停使用该报告。提醒会员核对当前账号与门店编号，必要时由门店核对原报告。相同姓名或手机号重合时仍按各自会员 ID 处理。已经绑定的报告要纠正归属时，由有权限的门店人员走更正并保留原操作记录。</li>
+    <li><strong>教练核对。</strong>待办卡和审核页都显示姓名、会员编号与门店，依据区列出报告编号。申请、确认和下发都核对会员 ID、门店、计划 ID 与当前审核版本。更换显示姓名或出现同名会员时，各自的报告、已有计划与审核进度仍按原归属读取。</li>
   </ul>
 </div>
 
@@ -543,13 +657,13 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
 <div class="tablewrap" tabindex="0"><table><thead><tr><th scope="col">来源</th><th scope="col">准入和缺项处理</th></tr></thead><tbody>
 <tr><td>会员档案、门店与器材配置</td><td>会员及所属门店沿用体测端既有绑定规则，门店已开通设备类型和可用器材取 WellnessHub 配置。报告须归同一会员、来自允许使用的设备并已入库。访客、演示数据、待同步和无效报告不作基线。门店或器材配置缺失时先补配置，保留直接训练入口。</td></tr>
 <tr><td>体测仪体成分报告</td><td>体重须为设备有效值，以 kg 记录，数值有限且大于 0。体脂率以 % 记录且大于 0、小于 100，骨骼肌量以 kg 记录且有限、大于 0，这两项至少有一项通过设备有效性校验。设备标记缺测或无效的值不纳入。腰围、头前引、肩部活动度按字段的有效性纳入。记录原报告 ID、时间、门店与设备。旧报告不满足当前协议时标明原因，提示重新体测。可独立使用仍有效的动作基线。</td></tr>
-<tr><td>MotionStation 独立首次动作评估</td><td>按开测时的首评协议、项目 ID、侧别及阈值校验。首发四项各 1 组，四项必读指标均有效，单臂斜拉左右各自通过。单侧缺测保留另一侧。该项目和整份 Motion 基线仍未通过，补齐后再判定。日常训练中同名动作及其 AI 分数不能替代首评。各动作来源、计算与有效条件见「数据口径」。</td></tr>
+<tr><td>MotionStation 独立首次动作评估</td><td>按开测时的首评协议、项目 ID、侧别及阈值校验。首发四项各 1 组，四项必读指标均有效，单臂斜拉左右各自通过。单侧缺测保留另一侧。该项目和整份 Motion 基线仍未通过，补齐后再判定。日常训练中同名动作及其 AI 分数不能替代首评。各动作来源及有效条件见<a href="#app/loop-motion">首次评估</a>。</td></tr>
 <tr><td>健康档案与当前训练限制</td><td>可选输入包括训练目标、经验、可练日和单场时长。缺项留空，由已发布模板提供明确默认值并在草案上标明。原型示例排期不作为正式默认。当前生效的不适限制、动作与器材限制优先。两份报告结论冲突时，按已发布的限制和模板匹配规则生成一份可执行方案。无法形成可执行处方时显示「暂无可用方案」，保留已入库的报告和日常训练入口。</td></tr>
 </tbody></table></div>
 
 <h3>夸父必须交付什么</h3>
 <ul>
-  <li><strong>送审方案。</strong>显示「体测／动作评估／双评估」及是否为暂定。列出原报告、可用指标、缺项、使用的默认值、计划目标、选用模板和关键处方依据。缺测项留空，不把缺测解释为表现差。</li>
+  <li><strong>送审方案。</strong>显示「体测／动作评估／双评估」及所用报告版本。列出原报告、可用指标、缺项、使用的默认值、计划目标、选用模板和关键处方依据。缺测项留空，不把缺测解释为表现差。</li>
   <li><strong>可执行处方和排期。</strong>每场标明周次、拟训练日、动作 ID 及顺序、器材和侧别，按动作给出组次或时长、起始阻力及单位、休息和可用的安全限制。起始阻力来自已审核处方或可追溯实测支持的规则。缺依据时用已发布的默认档，缺可用默认档时等待确认。</li>
   <li><strong>生效回执。</strong>记录计划 ID、审核版本、采用的报告版本、确认教练与时间、正式起始日、第 1 周生效版本及首个可练场次。待审只展示拟定排期。过期拟排期不回填为漏练。按会员可练日期安排审核通过后的首个可练日，无法排出有效场次时明确提示需重排。</li>
 </ul>
@@ -562,80 +676,63 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
 </ul>
 </section>
 
-<section data-assessment-tab="审核与补测">
-<h2>审核与补测</h2>
-<figure class="enrollment-flow">
-  <figcaption>首版确认下发与补测处理</figcaption>
-  <svg class="enrollment-flowchart" viewBox="0 0 520 700" role="img" aria-labelledby="first-approval-title first-approval-desc">
-    <title id="first-approval-title">夸父首版审核与补测流程</title>
-    <desc id="first-approval-desc">夸父生成首周处方。负责教练查看四周路线和第 1 周逐场处方。未确认时保持待审；确认后会员收到第 1 周计划。有效补测入库后，尚未下发的方案更新基线，待审时更新同一待办。已下发且处方不变时只归档补测。处方改变且有未开练的适用场次时，送审调整版。</desc>
-    <defs><marker id="first-approval-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#47698d"/></marker></defs>
-
-    <rect class="flow-terminal" x="142" y="8" width="240" height="36" rx="18"/>
-    <text x="262" y="31">夸父生成首周处方</text>
-    <path d="M262 44V67" class="flow-link" marker-end="url(#first-approval-arrow)"/>
-    <rect class="flow-step" x="142" y="68" width="240" height="55" rx="8"/>
-    <text x="262" y="90">教练在待办查看方案</text>
-    <text x="262" y="110">四周路线及第 1 周逐场处方</text>
-    <path d="M262 123V144" class="flow-link" marker-end="url(#first-approval-arrow)"/>
-    <polygon class="flow-choice" points="262,145 358,184 262,223 166,184"/>
-    <text x="262" y="189">已确认通过？</text>
-    <path d="M166 184H78V249" class="flow-link" marker-end="url(#first-approval-arrow)"/>
-    <text x="115" y="175" class="flow-label">未确认</text>
-    <path d="M262 223V249" class="flow-link" marker-end="url(#first-approval-arrow)"/>
-    <text x="289" y="241" class="flow-label">已确认</text>
-    <rect class="flow-step" x="12" y="250" width="132" height="54" rx="8"/>
-    <text x="78" y="273">保持待审</text><text x="78" y="292">日常训练照常</text>
-    <rect class="flow-terminal" x="163" y="250" width="198" height="54" rx="14"/>
-    <text x="262" y="273">会员收到第 1 周计划</text><text x="262" y="292">按排期开放首场</text>
-
-    <path d="M16 326H504" stroke="#cddff4" stroke-dasharray="4 4"/>
-    <rect class="flow-terminal" x="144" y="347" width="232" height="36" rx="18"/>
-    <text x="260" y="370">有效补测报告入库</text>
-    <path d="M260 383V403" class="flow-link" marker-end="url(#first-approval-arrow)"/>
-    <polygon class="flow-choice" points="260,404 361,441 260,478 159,441"/>
-    <text x="260" y="446">当前方案已下发？</text>
-    <path d="M159 441H100V506" class="flow-link" marker-end="url(#first-approval-arrow)"/>
-    <text x="129" y="432" class="flow-label">尚未下发</text>
-    <path d="M361 441H379V487" class="flow-link" marker-end="url(#first-approval-arrow)"/>
-    <text x="420" y="465" class="flow-label">已下发</text>
-    <rect class="flow-step" x="12" y="507" width="176" height="67" rx="8"/>
-    <text x="100" y="532">更新计划基线</text>
-    <text x="100" y="553">如已送审，更新同一待办</text>
-    <polygon class="flow-choice" points="379,488 500,535 379,582 258,535"/>
-    <text x="379" y="531">处方有变且有</text>
-    <text x="379" y="551">可调整场次？</text>
-    <path d="M258 535H246V626" class="flow-link" marker-end="url(#first-approval-arrow)"/>
-    <text x="226" y="598" class="flow-label">否</text>
-    <path d="M379 582V607H421V626" class="flow-link" marker-end="url(#first-approval-arrow)"/>
-    <text x="404" y="599" class="flow-label">是</text>
-    <rect class="flow-terminal" x="172" y="627" width="148" height="56" rx="14"/>
-    <text x="246" y="651">归档补测</text><text x="246" y="671">沿用已生效处方</text>
-    <rect class="flow-step" x="327" y="627" width="188" height="56" rx="8"/>
-    <text x="421" y="651">调整版沿用确认流程</text><text x="421" y="671">只更新未开练场次</text>
-  </svg>
-</figure>
-<h3>首版审核规则</h3>
+<section data-assessment-tab="审核与下发">
+<h2>审核与下发</h2>
+<figure class="enrollment-flow"><figcaption>生成、审核与下发</figcaption><svg class="enrollment-flowchart" viewBox="0 0 520 455" role="img" aria-label="生成、审核与下发">
+<defs><marker id="first-plan-review-direction" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#47698d"/></marker></defs>
+<path class="flow-link" d="M160 49V66" marker-end="url(#first-plan-review-direction)"/>
+<path class="flow-link" d="M294 105H322" marker-end="url(#first-plan-review-direction)"/>
+<path class="flow-link" d="M160 144V167" marker-end="url(#first-plan-review-direction)"/>
+<path class="flow-link" d="M160 227V248" marker-end="url(#first-plan-review-direction)"/>
+<path class="flow-link" d="M287 290H321" marker-end="url(#first-plan-review-direction)"/>
+<path class="flow-link" d="M160 332V360" marker-end="url(#first-plan-review-direction)"/>
+<rect class="flow-terminal" x="32" y="5" width="256" height="44" rx="22"/>
+<text x="160" y="32">会员点击生成计划</text>
+<polygon class="flow-choice" points="160,66 294,105 160,144 26,105"/>
+<text x="160" y="110">方案可执行？</text>
+<rect class="flow-terminal" x="322" y="75" width="188" height="60" rx="30"/>
+<text x="416" y="100">保留报告，可重试</text>
+<text x="416" y="120">不创建待办</text>
+<rect class="flow-step" x="23" y="167" width="274" height="60" rx="9"/>
+<text x="160" y="192">固定本次报告及版本</text>
+<text x="160" y="212">教练查看四周路线和首周处方</text>
+<polygon class="flow-choice" points="160,248 287,290 160,332 33,290"/>
+<text x="160" y="295">教练确认？</text>
+<rect class="flow-terminal" x="321" y="260" width="186" height="60" rx="30"/>
+<text x="414" y="285">继续待审</text>
+<text x="414" y="305">日常训练照常</text>
+<rect class="flow-terminal" x="23" y="360" width="274" height="58" rx="29"/>
+<text x="160" y="384">下发第 1 周</text>
+<text x="160" y="404">按排期训练</text>
+<path class="flow-link" d="M414 320V360M321 389H297" stroke-dasharray="5 4"/><rect class="flow-step" x="321" y="360" width="186" height="58" rx="9"/>
+<text x="414" y="384">新增评估只归档</text>
+<text x="414" y="404">不替换已提交方案</text>
+<text class="flow-label" x="308" y="96">否</text>
+<text class="flow-label" x="178" y="160">是</text>
+<text class="flow-label" x="304" y="281">否</text>
+<text class="flow-label" x="179" y="351">是</text>
+</svg></figure>
 <ul>
   <li>夸父生成可执行的第 1 周处方后，向负责教练创建一条待办。资料未达生成条件时保留补测入口，继续使用日常训练功能。</li>
   <li>教练查看四周路线和第 1 周逐场处方，点击「确认并下发第 1 周」。未确认时保持待审，普通训练和已生效计划照常。未分配教练时，会员看到「等待门店安排教练」。</li>
   <li>确认时校验负责人权限、方案最新版本和现行训练限制。通过后向本会员下发第 1 周计划，按生效排期开放开练。重复确认返回同一份下发结果。</li>
-  <li>同一会员在同一门店保留一份进行中的夸父计划。首份入会评估补齐沿用原审核版本规则。会员训练期间主动复测后生成新方案，按四周总结与复测章节的替换规则执行。</li>
+  <li>同一会员在同一门店只保留一份进行中的夸父计划。会员主动复测后明确选择生成新计划时，按<a href="#app/loop-week4">复测与换计划</a>执行。</li>
 </ul>
-<h3>补齐首份入会评估</h3>
-<div class="tablewrap" tabindex="0"><table><thead><tr><th scope="col">补测入库时的状态</th><th scope="col">处理规则</th></tr></thead><tbody>
-<tr><td>还未提交方案</td><td>更新同一基线档案，按当前门店设备和有效评估结果确定发起入口。</td></tr>
-<tr><td>方案待审</td><td>沿用计划 ID 和同一待办，更新待审版本。教练确认前须查看最新版。</td></tr>
-<tr><td>已下发，处方无变化或没有可调整场次</td><td>归档新报告和复算结果，保留原审核记录，继续按已生效的处方执行。</td></tr>
-<tr><td>已下发，处方有变化且有可调整场次</td><td>在同一计划下生成调整版，沿用教练确认流程。确认前继续按生效处方训练。确认后仅更新符合条件且尚未开练的场次，周期起算日沿用原计划。</td></tr>
-</tbody></table></div>
+<h3>另一项评估稍后完成</h3>
+<ul>
+<li>尚未申请时更新进度。点击生成时使用当时有效的数据。</li>
+<li>已提交时只更新档案和评估进度。「查看审核进度」展示原申请依据。未回复一直待审，既不超时生效也不重复推送。App 与设备重试共用同一次申请。</li>
+<li>已下发时显示「查看我的训练计划」。新增报告不改变动作、排期、处方或起算日。新的训练限制仍按统一开练检查执行。</li>
+</ul>
 </section>
 <section data-assessment-tab="异常与查验">
 <h2>异常与查验</h2>
 <div class="tablewrap" tabindex="0"><table><thead><tr><th scope="col">场景</th><th scope="col">建议处理及验收点</th></tr></thead><tbody>
-  <tr><td>两项都跳过，或先练再评估</td><td>「今天」可点「直接训练」，入会评估页可点「以后再测，直接训练」。训练报告照常保存。可从「我的 → 入会评估」主动补做。</td></tr>
+  <tr><td>两项都不做</td><td>从「今天」或评估页直接开练。单个 AI 动作只计实际次数并生成普通训练报告。即使同日完成四个标准动作也不建立首评记录。</td></tr>
+  <tr><td>查看后返回</td><td>从评估报告返回时仍可见 1/2 或 2/2，查看另一项或直接开练都不提交计划。返回已提交的报告也不取消申请。</td></tr>
+  <tr><td>先练后评</td><td>保存一次独立 AI 动作训练，首页引导收起。「我的计划」仍有去评估入口，「健康与评估」仍可主动进入，评估进度保持 0/2。</td></tr>
   <tr><td>访客试练</td><td>访客体验不入会员基准档案。</td></tr>
-  <tr><td>单项跳过／AI 缺测／暂停中断</td><td>区分已测、已跳过、未测及数据无效。报告按实际情况保留部分结果；无有效结果时不写入动作基线，也不开放提交计划。</td></tr>
+  <tr><td>首评缺项或中断</td><td>只保留实测结果。无有效动作基线时不计入进度。有有效体测仍可依据体测生成。</td></tr>
   <tr><td>自觉不适</td><td>保留不适及发生项目。App 原型提示减轻下一项或改不负重；MotionStation 描述换成不负重。正式流程读取发布协议的替换、停止条件及设备回执。</td></tr>
   <tr><td>方案缺资料或生成失败</td><td>报告可回看，保留补测或重试入口。可执行处方生成前不创建教练待办。重试复用同一次申请。</td></tr>
   <tr><td>同步失败或重复上报</td><td>保持未同步状态，携原评估 ID 重试。确认保存后再显示已有动作基线；重复上传及重复提交只读回同一已办状态。</td></tr>
@@ -646,7 +743,7 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
 <p><strong>缺项与补测</strong>。Flutter 演示可跳过项目。正式流程按发布协议的补测期限判断能否在原评估标识下续测，只补缺失或无效部分。超期或协议不可比时创建新评估，旧报告保留。</p>
 <p><strong>暂停、不适与掉线规则</strong>。按照发布的恢复与停止规则处理暂停、不适及掉线。允许换项时使用协议配置的替换清单。有效续测或重试沿用原评估标识。</p>
 <h3>查验顺序</h3>
-<p>按四种基线状态检查出计划入口 → 验证单侧缺测与同一报告重传 → 验证方案生成失败、未分配及教练未确认 → 比对待审补齐时的版本和旧版拒绝结果 → 核对首审可见四周路线但只开放第 1 周，再分别验收下发后补测处方不变、有变化和没有可改场次。</p>
+<p>分别检查四种门店、双设备的两种完成顺序、仅有普通 AI 训练、重复申请、同名会员和教练未回复。待审及下发后再完成另一项，原待办、原依据、排期和处方均保持不变。</p>
 </section>
 </template>
 
@@ -734,7 +831,7 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
   <figcaption>夸父四周流程 · 会员端、夸父与教练端</figcaption>
   <svg class="enrollment-flowchart" viewBox="0 0 566 958" role="img" aria-labelledby="kuafu-cycle-title kuafu-cycle-desc">
     <title id="kuafu-cycle-title">夸父四周计划跨端泳道图</title>
-    <desc id="kuafu-cycle-desc">会员完成评估，夸父按门店分流提交首份方案，教练确认后下发第1周。第2周调整由教练确认、会员接受后作用于尚未开练场次。第3、4周照常训练。四周结束时结算，向达标会员给一次复测建议，本轮流程结案。</desc>
+    <desc id="kuafu-cycle-desc">会员完成评估后主动生成首份方案并提交教练，教练确认后下发第1周。第2周调整由教练确认、会员接受后作用于尚未开练场次。第3、4周照常训练。四周结束时结算，向达标会员给一次复测建议，本轮流程结案。</desc>
     <defs><marker id="kuafu-cycle-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#47698d"/></marker></defs>
     <rect x="9" y="13" width="166" height="935" rx="10" fill="#f3f7ff"/><rect x="9" y="13" width="166" height="36" rx="10" fill="#e1eeff"/><text x="92" y="36">会员端</text>
     <rect x="202" y="13" width="166" height="935" rx="10" fill="#edf7f6"/><rect x="202" y="13" width="166" height="36" rx="10" fill="#dbefec"/><text x="285" y="36">夸父</text>
@@ -761,7 +858,7 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
       <path d="M195 845H165"/>
       <path d="M285 884V904"/>
     </g>
-    <rect class="flow-step" x="17" y="71" width="148" height="51" rx="9"/><text x="91" y="92">完成有效评估</text><text x="91" y="111">按门店分流送审</text>
+    <rect class="flow-step" x="17" y="71" width="148" height="51" rx="9"/><text x="91" y="92">完成有效评估</text><text x="91" y="111">会员点击生成</text>
     <rect class="flow-step" x="210" y="71" width="149" height="51" rx="9"/><text x="284.5" y="92">生成四周路线</text><text x="284.5" y="111">及首周逐场处方</text>
     <rect class="flow-terminal" x="403" y="71" width="150" height="51" rx="9"/><text x="478" y="92">查看四周与首周</text><text x="478" y="111">确认下发第 1 周</text>
     <rect class="flow-step" x="210" y="161" width="149" height="51" rx="9"/><text x="284.5" y="191.5">第 1 周处方生效</text>

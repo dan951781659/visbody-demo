@@ -87,6 +87,17 @@
       .panel { padding: 12px; break-inside: avoid; }
       .diagram svg, table { min-width: 0; }
     }
+  .entry-flow{margin:16px 0;padding:12px 16px;background:#f8fbff;border:1px solid var(--line);border-radius:12px}
+    .entry-flow summary{cursor:pointer;color:#124e9b;font-weight:650}
+    .entry-flow figure{margin:16px auto 0;width:100%;max-width:560px}
+    .entry-flow figcaption{text-align:center;margin-bottom:10px;font-weight:600}
+    .entry-flow svg{display:block;width:100%;height:auto}
+    .enrollment-flowchart text{font:600 15px system-ui,"Microsoft YaHei",sans-serif;fill:#203551;text-anchor:middle}
+.enrollment-flowchart .flow-step{fill:#fff;stroke:#a8bcd5;stroke-width:1.4}
+.enrollment-flowchart .flow-choice{fill:#ebf4ff;stroke:#5d91cd;stroke-width:1.5}
+.enrollment-flowchart .flow-terminal{fill:#dcecff;stroke:#73a2d9;stroke-width:1.5}
+.enrollment-flowchart .flow-link{stroke:#47698d;stroke-width:1.7;fill:none;stroke-linejoin:round}
+.enrollment-flowchart .flow-label{font-size:14px;fill:#124f9a;paint-order:stroke;stroke:#f8fbff;stroke-width:7px;stroke-linejoin:round}
   </style>
 </head>
 <body>
@@ -136,12 +147,12 @@
         <text class="label" x="293" y="148">直接训练</text>
         <text class="detail" x="293" y="172">动作、课程／模板、官方计划、自由训练</text>
         <rect class="node" x="651" y="119" width="432" height="70" rx="13"/>
-        <text class="label" x="867" y="148">选择入会评估</text>
-        <text class="detail" x="867" y="172">体测仪体测 · MotionStation 首次动作评估</text>
+        <text class="label" x="867" y="148">选择训练评估</text>
+        <text class="detail" x="867" y="172">按本店设备选择体测或练前评估</text>
         <polygon class="decision" points="867,213 993,252 867,291 741,252"/>
-        <text class="label" x="867" y="259">已有有效基线？</text>
-        <text class="edge-label" x="563" y="242">没有 · 可继续直接训练</text>
-        <text class="edge-label" x="893" y="308">有</text>
+        <text class="label" x="867" y="259">已评估并申请？</text>
+        <text class="edge-label" x="563" y="242">否 · 可以直接开练</text>
+        <text class="edge-label" x="893" y="308">是</text>
         <rect class="node" x="651" y="314" width="432" height="66" rx="13"/>
         <text class="label" x="867" y="342">夸父生成方案 → 教练首审</text>
         <text class="detail" x="867" y="365">查看四周路线 · 确认后只下发第 1 周</text>
@@ -161,15 +172,80 @@
 
   <section id="assessment" class="panel">
     <h2>评估与首份计划</h2>
-    <p class="subtitle">报告沿用体测端的会员唯一标识和所属门店绑定。两项评估可任意顺序完成。</p>
+    <p>「今天」提供首次引导，直接开练并保存后收起。以后从「训练 → 我的计划」或「我的 → 健康与评估」随时进入训练评估。报告可返回，只有点击「生成我的训练计划」才提交教练。</p>
+    <details class="entry-flow"><summary>查看流程图 · 先评估或先训练</summary><figure class="enrollment-flow"><figcaption>从首次进入到收到第 1 周训练计划</figcaption><svg class="enrollment-flowchart" viewBox="0 0 520 810" role="img" aria-label="直接开练、稍后评估、生成计划与教练确认流程">
+<defs><marker id="member-entry-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#47698d"/></marker></defs>
+<path class="flow-link" d="M260 49V68" marker-end="url(#member-entry-arrow)"/>
+<path class="flow-link" d="M178 104H133V165" marker-end="url(#member-entry-arrow)"/>
+<path class="flow-link" d="M342 104H391V165" marker-end="url(#member-entry-arrow)"/>
+<path class="flow-link" d="M133 219V253" marker-end="url(#member-entry-arrow)"/>
+<path class="flow-link" d="M391 219V253" marker-end="url(#member-entry-arrow)"/>
+<path class="flow-link" d="M286 283H242" marker-end="url(#member-entry-arrow)"/>
+<path class="flow-link" d="M133 313V345" marker-end="url(#member-entry-arrow)"/>
+<path class="flow-link" d="M242 387H293" marker-end="url(#member-entry-arrow)"/>
+<path class="flow-link" d="M133 429V456" marker-end="url(#member-entry-arrow)"/>
+<path class="flow-link" d="M133 514V545" marker-end="url(#member-entry-arrow)"/>
+<path class="flow-link" d="M242 587H293" marker-end="url(#member-entry-arrow)"/>
+<path class="flow-link" d="M133 629V661" marker-end="url(#member-entry-arrow)"/>
+<path class="flow-link" d="M133 711V747" marker-end="url(#member-entry-arrow)"/>
+<path class="flow-link" d="M242 686H293" marker-end="url(#member-entry-arrow)"/>
+<rect class="flow-terminal" x="150" y="5" width="220" height="44" rx="22"/>
+<text x="260" y="32">绑定门店，进入「今天」</text>
+<polygon class="flow-choice" points="260,68 342,104 260,140 178,104"/>
+<text x="260" y="109">会员选择</text>
+<rect class="flow-step" x="24" y="165" width="218" height="54" rx="9"/>
+<text x="133" y="187">训练评估</text>
+<text x="133" y="207">按本店设备任选一项</text>
+<rect class="flow-step" x="286" y="165" width="210" height="54" rx="9"/>
+<text x="391" y="187">普通训练，按实练保存</text>
+<text x="391" y="207">首次保存后收起首页引导</text>
+<rect class="flow-step" x="286" y="253" width="210" height="60" rx="9"/>
+<text x="391" y="278">训练 → 我的计划</text>
+<text x="391" y="298">我的 → 健康与评估</text>
+<rect class="flow-step" x="24" y="253" width="218" height="60" rx="9"/>
+<text x="133" y="278">查看当前评估结果</text>
+<text x="133" y="298">可选择再做另一项</text>
+<polygon class="flow-choice" points="133,345 242,387 133,429 24,387"/>
+<text x="133" y="392">评估有效吗？</text>
+<rect class="flow-terminal" x="293" y="361" width="210" height="52" rx="26"/>
+<text x="398" y="382">可直接训练</text>
+<text x="398" y="402">暂不生成计划</text>
+<rect class="flow-step" x="24" y="456" width="218" height="58" rx="9"/>
+<text x="133" y="480">显示生成计划按钮</text>
+<text x="133" y="500">一项可用，两项合并</text>
+<polygon class="flow-choice" points="133,545 242,587 133,629 24,587"/>
+<text x="133" y="592">点击生成？</text>
+<rect class="flow-terminal" x="293" y="561" width="210" height="52" rx="26"/>
+<text x="398" y="582">保存报告，返回上页</text>
+<text x="398" y="602">不创建教练待办</text>
+<rect class="flow-step" x="24" y="661" width="218" height="50" rx="9"/>
+<text x="133" y="681">夸父生成方案</text>
+<text x="133" y="701">提交教练审核</text>
+<rect class="flow-terminal" x="293" y="660" width="210" height="52" rx="26"/>
+<text x="398" y="681">保留待审状态</text>
+<text x="398" y="701">日常训练照常</text>
+<rect class="flow-terminal" x="15" y="747" width="236" height="54" rx="27"/>
+<text x="133" y="769">收到第 1 周训练计划</text>
+<text x="133" y="789">按排期训练</text>
+<text class="flow-label" x="133" y="139">开始评估</text>
+<text class="flow-label" x="391" y="139">直接开练</text>
+<text class="flow-label" x="409" y="242">以后想生成计划</text>
+<text class="flow-label" x="267" y="377">否</text>
+<text class="flow-label" x="153" y="449">是</text>
+<text class="flow-label" x="267" y="577">返回</text>
+<text class="flow-label" x="153" y="650">是</text>
+<text class="flow-label" x="267" y="677">未确认</text>
+<text class="flow-label" x="165" y="737">已确认</text>
+</svg></figure></details>
+    <p class="subtitle">报告沿用体测端的会员唯一标识和所属门店绑定。按门店设备开放入口，双设备显示 0/2、1/2、2/2。任一项有效即可主动生成。普通 AI 训练不计为评估。</p>
     <div class="table-wrap" tabindex="0">
       <table>
         <thead><tr><th scope="col">有效基线</th><th scope="col">夸父使用什么</th><th scope="col">如何进入审核</th></tr></thead>
         <tbody>
           <tr><td>两项均无</td><td>可用日常训练功能，保留评估入口。</td><td>没有首份个性化方案或教练待办。</td></tr>
-          <tr><td>仅体测</td><td>有效体成分和可用体态数据。</td><td>仅有体测仪的门店自动送审。双设备门店可从体测报告主动申请暂定计划。</td></tr>
-          <tr><td>仅 MotionStation</td><td>四个标准动作各 1 组的有效结果，单臂斜拉左右均测。</td><td>从首次评估报告发起。双设备门店也可等体测补齐。</td></tr>
-          <tr><td>两项均有效</td><td>两份报告合并作为基线，保留各自缺项和来源。</td><td>从任一报告提交。已在待审时补测，更新原待办版本。</td></tr>
+          <tr><td>仅体测</td><td>有效体成分和可用体态数据。</td><td>会员主动生成即可送审。若有 MotionStation，可选做练前评估。</td></tr>
+          <tr><td>仅 MotionStation</td><td>四个标准动作各 1 组的有效结果，单臂斜拉左右均测。</td><td>可直接生成。本店有体测仪时，提示结合体测会更精准。</td></tr>
+          <tr><td>两项均有效</td><td>两份报告合并作为基线，保留各自缺项和来源。</td><td>从任一报告生成同一份方案。提交后新增报告只归档，不重审、不改计划。</td></tr>
         </tbody>
       </table>
     </div>
@@ -215,7 +291,7 @@
     <div class="grid">
       <article class="flow-card"><h3>课程与计划训练</h3><p>按实际动作和组次记录，支持普通、AI 和混合。中途保存也只展示实练。反馈时间、动作组次和当时的已练与未练清单由教练在不适跟进中查看。</p></article>
       <article class="flow-card"><h3>自由训练与独立 AI 动作</h3><p>力量、有氧、普拉提展示适用的整场指标。独立 AI 动作按实际次数记录，复盘按「第 X 次」定位。</p></article>
-      <article class="flow-card"><h3>首次评估</h3><p>复用日常训练报告正文，顶部标「首次评估」，底部提供对应的入会操作。有效基线用于夸父生成方案。</p></article>
+      <article class="flow-card"><h3>首次评估</h3><p>复用日常训练报告正文，顶部标「首次评估」，可从左上角返回。会员点击「生成我的训练计划」后才会提交教练。有效基线用于夸父生成方案。</p></article>
     </div>
     <p class="links"><a href="06 训练详细需求.html#app/loop-report">查看训练报告详细需求</a></p>
   </section>

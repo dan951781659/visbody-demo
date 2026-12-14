@@ -1427,7 +1427,7 @@ const moduleSpecs = {
   "plans": {
     "story": "作为有周期计划的会员，我希望看清整个周期排了多少次、今天有多少组，以及每个预计数字的依据。",
     "rules": [
-      "训练首页「我的计划」展示会员已采纳的计划。点卡片或「查看全部」进入计划列表和详情，按周及日期查看实际场次。推荐计划是独立入口，点「查看全部」进入「全部训练」的「计划」页签。",
+      "训练首页「我的计划」展示已加入的计划和夸父专属计划入口。先训练的会员也可随时从这里去评估。待审可看进度，已下发只显示计划本身。点卡片或「查看全部」进入计划列表和详情，按周及日期查看实际场次。推荐计划是独立入口，点「查看全部」进入「全部训练」的「计划」页签。",
       "夸父计划与已加入推荐计划共用计划详情。上方依次显示封面、计划名称和标签。夸父计划的标签首位显示彩色「夸父生成」，有绑定体测时显示来源。中部用同一套按周、按日期选择器和动作编排。",
       "训练课程详情将「预计时间」和「所需配件」分行标注。时长用分钟、秒等单位显示；按课程动作顺序显示去重后的上机配件。没有上机配件时显示「无上机配件」。可计算的预计训练容量和消耗热量各自标注。",
       "夸父计划在动作内容下保留「计划进度与四周路线」，展开可查看加入时间、可用的预计指标、阶段状态及下一周入口。第 4 周开放「查看训练总结与复测」。",
@@ -2478,7 +2478,7 @@ const moduleSpecs = {
     ]
   }
 };
-const overviews = {"app":{"title":"APP 训练需求概述","goal":"会员选择课程后，可在已连接的设备上训练。结束时由用户决定保存或放弃，日历、个人记录与肌群统计遵从同一结算结果。","roles":"会员使用手机；本人专属设备执行指令并保留设备记录；运营发布官方课程和推荐计划，会员也可维护自定义课程。入会评估与夸父首份计划见训练流程章节。","scope":"本轮覆盖训练 Banner、动作跟练、肌肉、自定义课程、推荐计划、加入计划、动作库及训练日历。","contracts":["开始一份课程即建立独立场次。离开手机仍可接回设备上正在进行的同一场。","训练保存后只记实练，本场显示「已训练」，仅可回看。未保存不计进度，当天可重新开练。已确认的不适独立保留。","保存的记录保留实际训练结果和原定目标。汇总以已保存场次为准。"],"handoff":"运营发布课程版本 → APP 获取已发布快照 → 开始时固定本场内容 → 设备记录训练结果 → 按保存决定进入报告和统计。"},"admin":{"title":"后台管理需求概述","goal":"管理员编排公共课程并发布，会员从 App 动作跟练查看同一份内容并开始。","roles":"管理员编辑、发布与下架公共课程。会员浏览和执行已发布课程。","scope":"管理员在「动作跟练」编排公共训练课程，配置运营专用动作，管理 APP 跟练卡片的顺序、发布和下架。","contracts":["同一份课程直接决定 App 卡片和详情。","普通会员可在已发布课程和对应训练记录中查看运营专用动作，个人课程不能新增这些动作。","已进入训练确认的场次使用当时的课程快照。"],"handoff":"创建课程 → 编排动作与逐组参数 → 发布到 App → 会员查看详情并开始"}};
+const overviews = {"app":{"title":"APP 训练需求概述","goal":"会员选择课程后，可在已连接的设备上训练。结束时由用户决定保存或放弃，日历、个人记录与肌群统计遵从同一结算结果。","roles":"会员使用手机；本人专属设备执行指令并保留设备记录；运营发布官方课程和推荐计划，会员也可维护自定义课程。首份计划及首次评估见「夸父相关」。","scope":"本轮覆盖训练 Banner、动作跟练、肌肉、自定义课程、推荐计划、加入计划、动作库及训练日历。","contracts":["开始一份课程即建立独立场次。离开手机仍可接回设备上正在进行的同一场。","训练保存后只记实练，本场显示「已训练」，仅可回看。未保存不计进度，当天可重新开练。已确认的不适独立保留。","保存的记录保留实际训练结果和原定目标。汇总以已保存场次为准。"],"handoff":"运营发布课程版本 → APP 获取已发布快照 → 开始时固定本场内容 → 设备记录训练结果 → 按保存决定进入报告和统计。"},"admin":{"title":"后台管理需求概述","goal":"管理员编排公共课程并发布，会员从 App 动作跟练查看同一份内容并开始。","roles":"管理员编辑、发布与下架公共课程。会员浏览和执行已发布课程。","scope":"管理员在「动作跟练」编排公共训练课程，配置运营专用动作，管理 APP 跟练卡片的顺序、发布和下架。","contracts":["同一份课程直接决定 App 卡片和详情。","普通会员可在已发布课程和对应训练记录中查看运营专用动作，个人课程不能新增这些动作。","已进入训练确认的场次使用当时的课程快照。"],"handoff":"创建课程 → 编排动作与逐组参数 → 发布到 App → 会员查看详情并开始"}};
 const pages=[{"id":"home","group":"训练总览","title":"训练首页","intent":"选择今天要做的训练，区分安排、独立开练和跟练内容。"},{"id":"follow","group":"训练总览","title":"动作跟练详情","intent":"直接使用管理员发布的训练课程，查看动作和组数后开练。"},{"id":"library","group":"训练总览","title":"动作库","intent":"用户可从类别找到动作，判断所需器材与记录方式，再独立开练。"},{"id":"templates","group":"安排与准备","title":"自定义课程","intent":"以一份课程启动一次训练；课程可以复用，每次开练都有新的场次。"},{"id":"plans","group":"安排与准备","title":"我的计划","intent":"查看计划来源、加入时间和排期，管理已采纳的夸父计划与已加入的推荐计划。"},{"id":"schedule","group":"安排与准备","title":"训练日历","intent":"按日期查看计划、课程预约和实际训练记录。"},{"id":"confirm","group":"安排与准备","title":"计划执行","intent":"在开练前查看所属计划、场次状态和当次课程。"},{"id":"prep","title":"开练与安装示意","group":"安排与准备","intent":"先进控制页设置负荷，手动播放开练。后续安装示意变化时提供提醒。"},{"id":"free","group":"训练执行","title":"自由训练设置","intent":"本人上机后选择自由训练模式，设置设备能力范围内的参数再开练。"},{"id":"device","group":"训练执行","title":"设备训练","intent":"一人一机。手机发送控制指令，用户可以在设备上继续训练，设备保留训练事实。"},{"id":"settle","group":"训练执行","title":"结束与同步","intent":"明确区分离开遥控器、结束保存和结束不保存。"},{"id":"loop-report","group":"训练结果","title":"训练报告","intent":"查看本场训练概况、动作和逐组数据。"},{"id":"profiledata","group":"训练结果","title":"我的 · 训练数据","intent":"沿用旧版 7 天统计与「最近训练」记录卡，支持查看课程与计划产生的训练记录。"},{"id":"history","group":"训练结果","title":"训练记录","intent":"按实际训练日期回看单次报告、来源、完成情况及可用指标。"},{"id":"muscle","group":"训练总览","title":"肌肉模块","intent":"回顾选定周期内，哪些肌群在已保存的训练中出现，以及出现得有多频繁。"},{"id":"loop-load","group":"训练流程","title":"组间负重建议","intent":"按本组反馈显示实际的下一组阻力，会员确认后再同步设备。"},{"id":"loop-discomfort","group":"训练流程","title":"不适反馈与恢复核对","intent":"组间反馈支持多选部位，查看受影响动作与会员、教练双确认流程。"}];
 const variants={'loop-load':['同一动作下一组','即将换动作'],'loop-discomfort':['组间反馈 · 有点疼','组间反馈 · 明显疼','组间反馈 · 疼 · 肿','不足 1 分钟 · 结束确认','可以保存 · 结束确认','中途结束并保存 · 训练报告','首次申请恢复','等教练确认','继续暂缓 · 再次申请','开练分流 · Flutter','退出不保存 · 不适复核'],prep:['首个动作待开始','换动作提醒'],home:['训练首页','切换今日场次','没有训练安排','今天 · 计划 Banner'],recommended:['推荐计划入口','推荐计划详情','加入计划 · 选择训练日','全部训练 · 计划'],follow:['动作跟练详情','动作详情弹窗','编辑官方课程副本'],library:['首页预览','全部动作','我的收藏','动作详情','首页 AI 入口'],templates:['自定义课程','个人课程详情','训练日历 · 预约／取消'],plans:['我的计划','已加入推荐计划','夸父生成计划'],schedule:['训练日历','同日多来源 · 跳转'],confirm:['今日计划执行','独立课程详情','过期未训练'],free:['力量','普拉提','有氧'],device:['训练控制','连接的设备','扫码连接'],settle:['训练不足 1 分钟','已保存报告'],profiledata:['我的 · 训练数据'],history:['周 · 训练统计','单次报告','坐姿划船 · 逐组明细','月 · 训练日历','全部训练记录','自定义课程筛选'],muscle:['本周','30 天','90 天','全部','部位详情 · 30 天'],publish:['入口管理','课程管理','发布记录']};
 const $=id=>getElement(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -2536,10 +2536,10 @@ const reportDetails={
  },
  'report-assessment':{
    title:'首次评估',scene:'reportAssessment',
-   intent:'正文与日常训练报告共用布局、顺序和字段。顶部「训练报告」旁显示「首次评估」标签，底部显示入会评估对应的计划操作。',
-   rules:['标准版依次为站姿夹背拉、站姿推举、单臂斜拉、仰卧脚踏，各 1 组。单臂斜拉在第 1 组分别记录左右结果，两侧都有效才计该项完成。','组次、AI 评分、复盘、设备指标和缺项均按日常报告规则显示。本次评估作为基线保存。满足条件时可从底部生成首份夸父计划并发给教练确认。仅有 MotionStation 的演示底栏显示「生成我的 4 周计划 · 发给教练确认」。'],
+   intent:'正文与日常训练报告共用布局、顺序和字段。顶部「训练报告」旁显示「首次评估」标签，底部显示训练评估对应的计划操作。',
+   rules:['标准版依次为站姿夹背拉、站姿推举、单臂斜拉、仰卧脚踏，各 1 组。单臂斜拉在第 1 组分别记录左右结果，两侧都有效才计该项完成。','组次、AI 评分、复盘、设备指标和缺项均按日常报告规则显示。四项均通过且单臂斜拉两侧有效才计入动作基线。由会员点击底部按钮生成首份夸父计划并发给教练确认。有效报告底部显示「生成我的训练计划」，下方提示「教练确认后，你会收到第 1 周的训练计划。」左上角可返回训练评估页或报告来源页。返回保留报告，不生成计划。'],
    errors:['动作或某一侧缺测时保留已有值并显示缺测状态。组内只有一次可比、同分或缺实录时，应用通用复盘回退规则。'],
-   related:['loop-outline','入会评估的动作配置、数据与有效条件']
+   related:['loop-motion','首次评估的动作配置、数据与有效条件']
  },
  'report-discomfort':{
    title:'中途保存',preview:'?module=discomfort&static=1&v=9',
@@ -2572,7 +2572,8 @@ const legacyReportRoutes={
 };
 const kuafuLinks=[
  ['loop-kuafu-cycle','四周联动与教练审核'],
- ['loop-outline','入会评估与夸父首份计划'],
+ ['loop-outline','夸父首份计划'],
+ ['loop-motion','MotionStation 首次评估'],
  ['loop-week2','第 2 周核对与调整'],
  ['loop-week4','第 4 周总结与复测'],
  ['loop-kuafu-api','提醒与算法取数']
@@ -2824,7 +2825,7 @@ function mountAssessmentTabs(content){
  const group=document.createElement('div');
  group.className='assessment-tabs';
  group.setAttribute('role','tablist');
- group.setAttribute('aria-label','入会评估需求');
+ group.setAttribute('aria-label','训练评估需求');
  const buttons=panels.map((panel,index)=>{
   const button=document.createElement('button');
   button.type='button';
@@ -2874,7 +2875,7 @@ function docPage(){
   }
   if(rulePanels.has(active))content.append(rulePanels.get(active).content.cloneNode(true));
   content.append(loopPage.content.cloneNode(true));
-  if(active==='loop-outline')mountAssessmentTabs(content);
+  if(active==='loop-outline'||active==='loop-motion')mountAssessmentTabs(content);
   const liveLink=content.querySelector('[data-recommended-live]');
   if(liveLink){liveLink.hidden=!online;liveLink.querySelector('a').href=flutterUrl('recommended',1);}
   v.replaceChildren(content);
@@ -2925,18 +2926,24 @@ function docPage(){
  v.innerHTML=`<div class="doccontent"><div class="eyebrow">${names[side]} / 产品需求文档</div><h1>${title}</h1>${body}</div>`;
 }
 const enrollmentScenes=[
- ['体测先完成','enrollmentBody'],
- ['动作评估先完成','enrollmentMotionFirst'],
- ['两项评估已齐','enrollmentReady'],
- ['首份计划 · 会员与教练联动','enrollmentCoach'],
- ['暂定计划到补齐','enrollmentFlow'],
- ['两项都未做 · 直接训练','enrollmentNoAssessment'],
- ['仅有体测仪 · 自动送审','enrollmentBodyOnlyVenue'],
- ['仅 MotionStation · 由报告申请','reportAssessment'],
- ['门店无评估设备 · 直接训练','enrollmentNoDevices'],
+ ['今天 · 首次引导','enrollmentToday'],
+ ['训练 · 先练后评','enrollmentPlans'],
+ ['我的 · 健康与评估','enrollmentProfile'],
+ ['双设备 · 自选评估','enrollmentNoAssessment'],
+ ['仅体测仪','enrollmentBodyOnlyVenue'],
+ ['仅 MotionStation','enrollmentMotionOnlyVenue'],
+ ['无评估设备','enrollmentNoDevices'],
+ ['双设备 · 已做体测 1/2','enrollmentFlow'],
+ ['体测报告 · 1/2','enrollmentBody'],
+ ['练前评估报告 · 1/2','enrollmentMotionFirst'],
+ ['两项均有效 · 2/2','enrollmentReady'],
+ ['等待教练确认','enrollmentWaiting'],
+ ['第 1 周已下发','enrollmentIssued'],
+ ['会员与教练 · 待审','enrollmentCoach'],
 ];
 const directScenes={
  'loop-outline':enrollmentScenes,
+ 'loop-motion':[['标准版 · 首次评估报告','reportAssessment'],['练前评估先完成','enrollmentMotionFirst']],
  'loop-report':[['训练报告','reportCustom']],
  ...Object.fromEntries(Object.entries(reportDetails).map(([id,{title,scene,examples=[]}])=>[id,[[title,scene],...examples]]))
 };
