@@ -94,9 +94,12 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
   <section data-rule-tab="0">
     <h3>中途结束后的页面</h3>
     <figure class="enrollment-flow">
-      <figcaption>结束并保存 · 部分完成的训练报告</figcaption>
-      <a href="06 训练详细需求-assets/discomfort-9.png" target="_blank" rel="noopener"><img src="06 训练详细需求-assets/discomfort-9.png" width="230" style="max-width:100%;height:auto" alt="Flutter 训练报告显示部分完成和因不适结束" loading="lazy"></a>
-      <p class="enrollment-flow-note"><a href="#app/report-discomfort">在训练结果查看 Flutter 报告</a> · <a href="#app/loop-discomfort/10">中间查看退出不保存后的不适复核</a></p>
+      <figcaption>同一次中途结束 · 会员与教练各自可见的内容</figcaption>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;text-align:center">
+        <div><a href="06 训练详细需求-assets/discomfort-9.png" target="_blank" rel="noopener"><img src="06 训练详细需求-assets/discomfort-9.png" width="230" style="max-width:100%;height:auto" alt="会员训练报告仅包含已练的坐姿划船一组" loading="lazy"></a><p class="enrollment-flow-note"><a href="#app/report-discomfort">会员 · 训练报告</a></p></div>
+        <div><a href="06 训练详细需求-assets/discomfort-coach.png" target="_blank" rel="noopener"><img src="06 训练详细需求-assets/discomfort-coach.png" width="230" style="max-width:100%;height:auto" alt="教练跟进显示反馈时间、动作、组次和未执行内容" loading="lazy"></a><p class="enrollment-flow-note"><a href="#coach/recovery/1">教练 · 不适跟进</a></p></div>
+      </div>
+      <p class="enrollment-flow-note"><a href="#app/loop-discomfort/10">退出不保存</a>时不生成会员训练报告。已确认的不适及反馈时的训练快照仍保留。</p>
     </figure>
   </section>
 </template>
@@ -245,16 +248,16 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
 <template data-loop="recovery" data-title="不适跟进与恢复复核">
 <p class="lead">原始不适反馈用于跟进。会员确认已缓解并提交后，教练处理本轮恢复申请。</p>
 <h2>界面布局</h2>
-<p>待办显示会员、不适部位、程度、动作及组次。「明显疼」用待跟进标签，「疼 · 肿」优先关注。恢复申请另显示会员确认、申请时间及上一轮结论。</p>
+<p>待办按门店及会员唯一标识关联，显示反馈时间、训练来源、计划与课程名称（如有）、反馈动作和组次、部位与程度。按反馈时刻列出已练动作和各组实做次数或时长，以及尚未执行的动作、组数和目标次数或时长。标明选择结束还是跳过受限动作。缺失字段不推算。「明显疼」用待跟进标签，「疼 · 肿」优先关注。恢复申请另显示会员确认、申请时间及上一轮结论。</p>
 <h2>业务规则</h2>
 <ul>
-  <li>「通过恢复申请」解除本轮覆盖的限制，返回原安排。教练复核只影响训练限制，场次处方与已保存进度保留。</li>
-  <li>若采用部分恢复，勾选继续暂缓的动作，其余动作可在后续开练时恢复。全部动作仍暂缓时按继续暂缓处理。</li>
+  <li>原始不适与报告独立保存。确认结束时，无论报告是否保存，均向负责教练发送反馈当时的训练快照。仅选择继续时不立即发送结束跟进，后续申请恢复时附上反馈快照。未执行清单只供复核，不创建训练任务。申请待审时有新不适，合并保留限制和各次反馈，原申请失效，会员缓解后重新申请。</li>
+  <li>「通过恢复申请」只解除本轮确认的限制。下次开练重新检查其余限制。已保存场次始终只读，原处方、报告和计划进度不随复核变化。</li>
   <li>「继续暂缓」结束本轮，原限制保留。会员缓解后可再次申请。新待办显示本次申请时间及上一轮结论。等待期间，当前限制持续生效。</li>
 </ul>
 <h2>交互流程</h2>
 <div data-flow-template="discomfort-coach-flow"></div>
-<p><a href="#app/loop-discomfort">查看会员端的不适反馈</a> · <a href="#app/loop-training-start/3">查看原场次续练</a></p>
+<p><a href="#app/loop-discomfort">查看会员端的不适反馈</a> · <a href="#app/loop-training-start/3">查看暂缓、保存与解限</a></p>
 <h2>异常处理</h2>
 <ul>
   <li>结果提交失败时保留待办及现有限制，可重试同一轮。</li>
@@ -267,7 +270,7 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
   <figcaption>主动结束、放弃与保存重试</figcaption>
   <svg class="enrollment-flowchart" viewBox="0 0 500 571" role="img" aria-labelledby="settle-flow-title settle-flow-desc">
     <title id="settle-flow-title">主动结束、放弃与保存重试</title>
-    <desc id="settle-flow-desc">普通结束确认可继续训练或放弃当前训练段。通过保存校验并收到设备结束确认后写入原场报告。写入失败用原场标识重试。</desc>
+    <desc id="settle-flow-desc">普通结束确认可继续训练或放弃本次训练。通过保存校验并收到设备结束确认后写入原场报告。写入失败用原场标识重试。</desc>
     <defs><marker id="settle-flow-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#47698d"/></marker></defs>
     <g class="flow-link" marker-end="url(#settle-flow-arrow)">
       <path d="M249 50V79"/><path d="M147 118H134"/><path d="M351 118H366"/><path d="M249 157V185"/><path d="M361 228H372"/><path d="M249 271V300"/><path d="M350 339H365"/><path d="M486 339H495V278H249V300"/><path d="M249 378V402"/><path d="M146 442H130"/><path d="M70 468V495H6V391H249V402"/><path d="M249 482V526"/>
@@ -282,10 +285,10 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
     <rect x="365" y="313" width="121" height="52" rx="9" class="flow-step"/><text x="425.5" y="334.5">核对设备状态</text><text x="425.5" y="353.5">确认后重试</text>
     <polygon points="249,402 352,442 249,482 146,442" class="flow-choice"/><text x="249" y="447">原场记录写入成功？</text>
     <rect x="10" y="416" width="120" height="52" rx="9" class="flow-step"/><text x="70" y="437.5">保留待保存记录</text><text x="70" y="456.5">原场标识重试</text>
-    <rect x="128" y="526" width="242" height="35" rx="16" class="flow-terminal"/><text x="249" y="548.5">生成或更新同一场训练报告</text>
+    <rect x="128" y="526" width="242" height="35" rx="16" class="flow-terminal"/><text x="249" y="548.5">生成一份报告 · 本场已训练</text>
     <text x="139" y="85" class="flow-label">继续</text><text x="357" y="85" class="flow-label">放弃</text><text x="266" y="172" class="flow-label">保存</text><text x="365" y="185" class="flow-label">否</text><text x="230" y="287" class="flow-label">是</text><text x="358" y="306" class="flow-label">否</text><text x="267" y="390" class="flow-label">是</text><text x="130" y="405" class="flow-label">否</text><text x="268" y="510" class="flow-label">是</text>
   </svg>
-  <p class="enrollment-flow-note">保存校验未通过时提示原因，用户可以返回训练或确认结束当前训练段。设备已确认结束后，写入重试只针对原场记录。</p>
+  <p class="enrollment-flow-note">保存校验未通过时提示原因，用户可以返回训练或确认结束本次训练。设备已确认结束后，写入重试只针对原场记录。</p>
 </figure>
 </template>
 <template data-rule-panel="loop-report">
@@ -313,14 +316,14 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
 <p><a href="#app/loop-outline">入会评估与夸父首份计划</a> · <a href="#app/loop-report">训练报告</a>。两页的右侧需求描述展示规则正文。</p>
   <h2>功能与查验场景</h2>
   <div class="tablewrap" tabindex="0"><table class="training-checklist"><thead><tr><th scope="col">功能</th><th scope="col">界面和已定规则</th><th scope="col">查验场景</th></tr></thead><tbody>
-    <tr><td>01 计划 Banner</td><td>「今天」和「训练」首页展示所选当日场次。显示标题、来源、动作或预计时间等基本信息，周期计划可显示第几周第几天。今日动作超过四项时横滑查看。多场时，在卡片内点「切换场次」打开底部列表。计划场进计划执行，预约进对应课程，已完成可查看报告，当天部分完成可续练。两个首页共享所选场次，日历按同一个场次标识定位，三处读取相同进度。 <a href="#app/home">训练首页</a></td><td>分别查验无排期、单场、多场、部分完成和已完成。用同日两个同名安排逐一切换，确认打开的是选中的场。无真实排期时给出空态或单独的计划预览入口，预览不能按今日场次核销。</td></tr>
+    <tr><td>01 计划 Banner</td><td>「今天」和「训练」首页展示所选当日场次。显示标题、来源、动作或预计时间等基本信息，周期计划可显示第几周第几天。今日动作超过四项时横滑查看。多场时，在卡片内点「切换场次」打开底部列表。计划场进计划执行，预约进对应课程，已训练的场次只查看报告，未保存的当天场次可从头开始。两个首页共享所选场次，日历按同一个场次标识定位，三处读取相同进度。 <a href="#app/home">训练首页</a></td><td>分别查验无排期、单场、多场、未保存和已训练。用同日两个同名安排逐一切换，确认打开的是选中的场。无真实排期时给出空态或单独的计划预览入口，预览不能按今日场次核销。</td></tr>
     <tr><td>02 动作跟练</td><td>管理员在「后台管理 → 课程管理」创建和编排官方课程，维护封面、标题、副标题、动作和逐组参数，上架后可开启 APP 展示及指定顺序。APP 显示前 3 项，未填副标题用动作数、组数兜底，无展示项则收起栏目。详情可开始训练和另存为自定义课程。预约从另存后的个人课程进入。 <a href="#admin/entries">后台课程管理</a> · <a href="#app/follow">动作跟练详情</a></td><td>上架多门课，切换展示及顺序，检查 APP 与后台一致。关闭展示项后刷新首页。已打开的课程开始前核对状态、版本，旧版已开练场次保留原快照。另存后分别检查官方详情和个人副本的编辑、预约入口。</td></tr>
     <tr><td>03 肌肉模块</td><td>采用 Motion 动作库九个部位标签（腹、腰、背、胸、手臂、肩、臀、大腿、小腿），在人体热区旁展示各部位的实际完成组数。支持本周、30 天、90 天、全部；周期含今天。点部位进入详情，带入部位与范围，可更换部位、快捷周期或起止日期。起止均包含，开始不晚于结束，结束不晚于今天。 <a href="#app/muscle">肌肉模块</a></td><td>用多标签动作、无标签动作、部分保存及无数据场景查验：一组在同一个部位只计一次，可同时参与多个部位。无标签组不归部位。改范围后卡片、组数和训练明细一致，返回后首页保留原选择。</td></tr>
     <tr><td>04 自定义课程</td><td>入口放在「我的计划」下方。可新建、编辑、从官方跟练另存，在动作库搜索并增删、重排，调整各组的重量、次数和休息。详情可直接开练，或点训练日历选日期预约。预约初始为「预约」，成功显示「已预约」，再次点击可取消尚未开练的预约。个人课程最多 100 门。 <a href="#app/templates">自定义课程</a></td><td>新建后编辑、直接训练、预约及取消预约。直接开练生成独立场次，同日已有同名预约时也不自动归入。检查另存副本和已预约场次的快照，编辑课程时历史记录继续可查。个人课程满额后仍可编辑已有课程。</td></tr>
     <tr><td>05 推荐计划 <small>沿用原版</small></td><td>训练页横滑展示前三个推荐计划，右侧「查看全部」打开「全部训练」的「计划」页签。详情从封面与收藏、标题、标签到每周安排、计划动作和训练内容。加入前按「第 N 周／第 N 天」浏览，该选择只预览当天内容。 <a href="#app/training-catalog-review">推荐计划与加入详情</a></td><td>切换周和天，看动作与逐组处方同步变化。验证首页三张卡、查看全部、名称搜索、类型筛选及收藏，确认预览与收藏都不会创建排期。</td></tr>
     <tr><td>06 加入计划 <small>沿用原版</small></td><td>详情点「加入计划」，底部弹层只选本周实际日期，默认全不选，选满要求天数才可提交。按日期顺序把各周的训练日内容映射到所选星期，后续周沿用本周安排。加入后显示在「我的计划」及训练日历，有今日待练场次才显示「开始训练」，否则置灰「今日暂无训练内容」。支持在「更多」里对待练单场跳过、改期或退出计划。 <a href="#app/plans">我的计划</a></td><td>用每周 3 次的计划验证默认未选、少选不能提交、跨周沿用星期、重复提交只生成一份。加入后核对今日和日历；验证同日可多场，单场改期或跳过只影响该场，退出撤销待练排期，历史可回看。管理员改版后已加入快照保持原编排。</td></tr>
     <tr><td>07 动作库 <small>沿用原版</small></td><td>训练首页按动作类别预览，每类最多 8 个，右侧「查看全部」进入「全部训练」的「动作」页签，带入当前类别。支持名称搜索、类别、部位和仅 AI 筛选。全部训练只有「动作／计划」两个页签，AI 作为筛选。右上角爱心进入统一「我的收藏」，按动作和计划切换。 <a href="#app/library">动作库</a></td><td>从动作库和推荐计划分别进「全部训练」，检查默认页签和筛选保持。查验动作详情的示范、直接开练和收藏，下架、仅运营可用的动作不参与会员可选列表。动作与计划收藏使用同一列表入口。</td></tr>
-    <tr><td>08 训练日历</td><td>月历展示训练排期和保存记录。同日多场分开。已加入计划卡回计划详情并定位日期和具体场次；课程预约回课程详情；独立训练打开对应报告。计划或预约的已保存报告走卡片上的「查看报告」。过去未练可只读，未来不提前核销。 <a href="#app/schedule">训练日历</a></td><td>让同一天同时有计划、个人课程预约、已开始及已保存训练，逐条点开核对路由、归属和蓝绿标记。核对跨日只显示一次、同日补练归原场、改期和取消只作用于相关场。</td></tr>
+    <tr><td>08 训练日历</td><td>月历展示训练排期和保存记录。同日多场分开。已加入计划卡回计划详情并定位日期和具体场次；课程预约回课程详情；独立训练打开对应报告。计划或预约的已保存报告走卡片上的「查看报告」。过去未练可只读，未来不提前核销。 <a href="#app/schedule">训练日历</a></td><td>让同一天同时有计划、个人课程预约、已开始及已保存训练，逐条点开核对路由、归属和蓝绿标记。核对跨日只显示一次、已保存场次不再开练、改期和取消只作用于相关场。</td></tr>
   </tbody></table></div>
 </template>
 
@@ -640,7 +643,7 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
   <tr><td>同名与错归属</td><td>让两位同名会员都送审，只通过其中一位。核对一位收到第 1 周计划，另一位仍待审。用另一位的设备报告做补测，校验拒绝且原有基线、待办和计划均保留。</td></tr>
 </tbody></table></div>
 <p>查验示例：单臂斜拉左侧有效、右侧识别失败时，保留左侧数据，第 3 项不计已测，报告标明右侧缺测。重复上报同一项目和侧别时更新原记录。</p>
-<p><strong>部分完成与补测</strong>。Flutter 演示可跳过项目。正式流程按发布协议的补测期限判断能否在原评估标识下续测，只补缺失或无效部分。超期或协议不可比时创建新评估，旧报告保留。</p>
+<p><strong>缺项与补测</strong>。Flutter 演示可跳过项目。正式流程按发布协议的补测期限判断能否在原评估标识下续测，只补缺失或无效部分。超期或协议不可比时创建新评估，旧报告保留。</p>
 <p><strong>暂停、不适与掉线规则</strong>。按照发布的恢复与停止规则处理暂停、不适及掉线。允许换项时使用协议配置的替换清单。有效续测或重试沿用原评估标识。</p>
 <h3>查验顺序</h3>
 <p>按四种基线状态检查出计划入口 → 验证单侧缺测与同一报告重传 → 验证方案生成失败、未分配及教练未确认 → 比对待审补齐时的版本和旧版拒绝结果 → 核对首审可见四周路线但只开放第 1 周，再分别验收下发后补测处方不变、有变化和没有可改场次。</p>
@@ -660,11 +663,11 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
     <li>手动播放才发出开始指令。连接、模式、配件和设备回执核对通过后更新状态。换配件或床体的安装示意变化时，按已配置的媒体提醒。</li>
     <li>「跳过」只在还有后续可执行动作、且设备安全状态允许时显示。组间休息用「开始下一组」提前结束休息。跳过后进入下一动作待开始。</li>
     <li>组反馈关联动作和组次。组间负重由会员按 <a href="#app/loop-load">组间负重建议</a>选择，设备确认后只改该动作的下一组。选择不适进入 <a href="#app/loop-discomfort">不适反馈与恢复核对</a>。未来场次的调整走夸父计划的审核流程。</li>
-    <li>当前训练段不足 60 秒不保存。达到 60 秒且已有完成组的编排训练，可保存实际部分或放弃；已保存的部分训练留在原场。同日可执行的剩余组才可补练。确认过的不适反馈独立保存。</li>
+    <li>暂停保留本场进度。结束时不足 60 秒不保存。达到 60 秒后，编排训练须至少完成 1 组，独立 AI 动作须有实际次数，设备自由训练按有效时长及设备数据保存。保存后该场显示「已训练」，只能查看报告。未保存不计进度，当天仍可从头开练。确认过的不适独立保留。</li>
   </ul>
   <p>查验入口：<a href="#app/prep">开练与安装示意</a> · <a href="#app/loop-load">组间休息与阻力</a> · <a href="#app/loop-discomfort">不适弹层与复核</a> · <a href="#app/settle">结束与同步</a> · <a href="#app/loop-report">训练报告</a>。</p>
   <h2>交互流程</h2>
-  <p class="loop-flow">选中场次 → 开始前确认 → 手动开练 → 完成一组 → 休息与反馈 → 下一组或下一动作 → 结束并保存 → 训练报告／当日补练</p>
+  <p class="loop-flow">选中场次 → 开始前确认 → 手动开练 → 完成一组 → 休息与反馈 → 下一组或下一动作 → 结束并保存 → 训练报告</p>
   <h2>异常处理</h2>
   <ul>
     <li>设备拒绝、失联或状态未知时提示当前命令状态，保留已确认的进度。恢复时按场次及回执核对，避免重复启动或重复记录同组。</li>
@@ -685,40 +688,42 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
 <tr><td>全局暂缓</td><td>所有入口暂停开练，提示可查看不适复核。课程、计划、模板和报告仍可查看。</td></tr>
 <tr><td>自由训练</td><td>存在生效限制时暂停本场。自由训练没有动作清单，可选择仍有可练动作的编排训练。</td></tr>
 </tbody></table></div>
-<p>跳过暂缓动作只影响本场执行，原计划和模板保留。报告记录实际完成的动作。计划场次保留原所属计划和处方，跳过的动作仍待完成，续练时重新检查。</p>
-<h2>恢复后续练</h2>
+<p>跳过暂缓动作只影响本次执行。原计划和模板不变。保存后本场结束，跳过或未做完的动作不另排、不追加到下一场。</p>
+<h2>结束与恢复</h2>
 <figure class="enrollment-flow">
-  <figcaption>部分保存后回到原场次</figcaption>
-  <svg class="enrollment-flowchart" viewBox="0 0 520 389" role="img" aria-labelledby="resume-flow-title">
-    <title id="resume-flow-title">保存已练部分，复核恢复范围，回原场次续练</title>
-    <defs><marker id="resume-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#47698d"/></marker></defs>
-    <g class="flow-link" marker-end="url(#resume-arrow)">
-      <path d="M260 45V65"/><path d="M260 110V132"/><path d="M171 169H152"/><path d="M260 206V226"/>
-      <path d="M353 264H366"/><path d="M260 302V322"/>
+  <figcaption>结束训练与教练复核</figcaption>
+  <svg class="enrollment-flowchart" viewBox="0 0 520 434" role="img" aria-labelledby="end-recovery-title">
+    <title id="end-recovery-title">保存结果决定场次状态，教练复核只改变后续限制</title>
+    <defs><marker id="recovery-end-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#47698d"/></marker></defs>
+    <g class="flow-link" marker-end="url(#recovery-end-arrow)">
+      <path d="M260 44V65"/><path d="M142 105H125V160"/><path d="M378 105H395V160"/>
+      <path d="M125 214V234H260V252"/><path d="M395 214V234H260V252"/>
+      <path d="M143 295H125V355"/><path d="M377 295H395V355"/>
     </g>
-    <rect x="117" y="8" width="286" height="37" rx="15" class="flow-terminal"/><text x="260" y="32">只练可练动作，保存本场</text>
-    <rect x="108" y="65" width="304" height="45" rx="9" class="flow-step"/><text x="260" y="91">部分完成 · 保留实练和剩余组</text>
-    <polygon points="260,132 349,169 260,206 171,169" class="flow-choice"/><text x="260" y="166">教练确认</text><text x="260" y="184">解除限制？</text>
-    <rect x="7" y="145" width="145" height="48" rx="10" class="flow-terminal"/><text x="79" y="165">未回复／继续暂缓</text><text x="79" y="183">原限制继续生效</text>
-    <polygon points="260,226 353,264 260,302 167,264" class="flow-choice"/><text x="260" y="261">原场次当天</text><text x="260" y="279">仍有可补组？</text>
-    <rect x="366" y="241" width="147" height="47" rx="10" class="flow-terminal"/><text x="439" y="261">保留部分完成</text><text x="439" y="279">仍可查看记录</text>
-    <rect x="91" y="322" width="338" height="57" rx="13" class="flow-terminal"/><text x="260" y="345">只续练可执行的剩余组</text><text x="260" y="365">保存更新原报告 · 全部补齐后完成</text>
-    <text x="160" y="153" class="flow-label">否</text><text x="279" y="221" class="flow-label">是</text>
-    <text x="359" y="248" class="flow-label">否</text><text x="279" y="317" class="flow-label">是</text>
+    <rect class="flow-terminal" x="106" y="6" width="308" height="38" rx="15"/><text x="260" y="30">确认结束 · 不适事件独立留存</text>
+    <polygon class="flow-choice" points="260,65 378,105 260,145 142,105"/>
+    <text x="260" y="101">符合条件且</text><text x="260" y="119">保存成功？</text>
+    <text x="102" y="134" class="flow-label">是</text><text x="418" y="134" class="flow-label">否</text>
+    <rect x="12" y="160" width="226" height="54" rx="9" class="flow-step"/><text x="125" y="182">已训练 · 报告只记实练</text><text x="125" y="201">已保存场次只读</text>
+    <rect x="282" y="160" width="226" height="54" rx="9" class="flow-step"/><text x="395" y="182">未达条件或主动放弃</text><text x="395" y="201">无报告 · 不计进度</text>
+    <polygon class="flow-choice" points="260,252 377,295 260,338 143,295"/><text x="260" y="290">缓解后申请</text><text x="260" y="309">教练已通过？</text>
+    <text x="99" y="324" class="flow-label">是</text><text x="441" y="324" class="flow-label">否或等待</text>
+    <rect x="12" y="355" width="226" height="60" rx="13" class="flow-terminal"/><text x="125" y="379">解除本轮确认范围</text><text x="125" y="399">下次开练重新检查</text>
+    <rect x="282" y="355" width="226" height="60" rx="13" class="flow-terminal"/><text x="395" y="379">继续执行当前限制</text><text x="395" y="399">局部跳过或全局拦截</text>
   </svg>
 </figure>
 <ul>
-  <li><strong>先保存实际训练。</strong>这段训练达到保存条件时，以原场次保存实际完成的动作和组。因暂缓跳过的动作及其他未做完的组留在剩余清单，场次标记「部分完成」。未保存的训练段不计入已完成。</li>
-  <li><strong>恢复范围独立生效。</strong>会员确认缓解后发起恢复申请。等教练处理期间沿用原限制。教练通过后只更新其确认范围内的限制，其他限制、原处方和已保存进度继续有效。</li>
-  <li><strong>从原场次续练。</strong>在原场次当天，从「今天」或「我的计划」进入该场，点「继续训练」。重新检查剩余清单，只载入当前可练的动作和组。已保存的组直接保留；部分恢复按剩余生效的限制筛选。原场次日期已过或计划已归档时，只保留「部分完成」及报告。</li>
-  <li><strong>更新同一份报告。</strong>补练保存时按原计划场次、处方动作顺序和组次合并实练数据。仍有剩余组时继续标记「部分完成」，全部完成后才标记「已完成」。训练历史和夸父统计按同一场次归档和去重。</li>
+  <li><strong>暂停和结束。</strong>暂停可在同一次训练继续。设备已结束但写入失败时保留待保存状态，按原执行标识重试，不允许重复开练或重复生成报告。</li>
+  <li><strong>保存成功。</strong>今天、日历和计划详情同步为「已训练」，只能回看报告。原定 10 组完成 6 组时，会员报告展示 6 组，后台保留目标 10 组和实做 6 组。其余 4 组不新建任务。</li>
+  <li><strong>未保存。</strong>不足条件或主动放弃不产生报告、历史、统计或夸父证据。当天有效排期仍可在开练检查通过后从头开始，使用新的执行标识。过期仍未保存计未训练。</li>
+  <li><strong>独立复核。</strong>不适确认后限制生效。因不适确认结束时，教练收到反馈时的训练快照。教练解除限制只影响后续开练，不能更改历史报告或重新开放已保存的原场次。</li>
 </ul>
 <h2>查验场景</h2>
 <ul>
 <li>动作级暂缓时，从同一动作开始训练，看到暂缓提示。打开未受限动作，可以正常进入训练控制页。</li>
 <li>用同一位会员打开已加入的官方计划、自定义模板和夸父计划，混排受限和可练动作。三处均提示跳过同一受限动作，进入控制页后只练剩余动作。</li>
 <li>切到全局暂缓，从这四个入口分别点开始训练，均停在开练前。同一组页面的查看、编辑、加入和历史操作照常。</li>
-<li>「局部暂缓与续练」中跳过坐姿划船，完成并保存站姿推举。等待恢复期间点「继续训练」会拦下划船。申请通过后回到原场次，只补坐姿划船。最终原报告各记录一次划船和推举，该场变为「已完成」。</li>
+<li>「局部暂缓与恢复」中跳过坐姿划船，完成并保存站姿推举。报告只列站姿推举。等待及通过恢复后，原场始终为「已训练」。另选一场训练，按当前限制核对划船能否开练。</li>
 </ul>
 </template>
 
@@ -785,7 +790,7 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
   <li>第 2 周从原第 1 周场次的有效报告取证。已开始或已保存的场次沿用开练时的处方。常规周处方按已审核模板生成，漏练、证据不足和审核等待期间仍可按常规安排训练。</li>
   <li>单场改期只移动执行日期。原第 1 周场次改到第 2 周，若在核对窗口内按原条件完成并保存，仍作为原第 1 周证据。改到第 28 日之后的场次在四周总结中记为延期。</li>
   <li>四周结束时结算训练总结。达到计划模板的有效完成场次门槛时，向会员发一次复测建议，本轮流程在此结案。会员自行选择是否复测，复测建议、关闭提醒和报告入库均不产生教练待办。</li>
-  <li>设备确认开练后锁定该场处方。选择「不保存并退出」时释放进行中状态，不生成报告或第 2 周证据；在当日重新开练仍用原处方，该场不再进入本轮减组范围。已确认的不适独立进入原复核流程。</li>
+  <li>设备确认开练后锁定该场处方。选择「不保存并退出」时释放进行中状态，不生成报告或第 2 周证据；当天恢复待练，重新核对可调整范围和开练限制。再次开练时从头执行当时的生效处方，已关闭的调整不重开。已确认的不适独立进入原复核流程。</li>
   <li>会员随时可以主动复测。复测报告保存后继续使用原计划。只有会员在夸父主动生成、且新方案成功生效时，才替换原计划。新计划使用新的计划 ID，从自己的第 1 日开始，直接进入训练排期。旧计划的待练和延期场次及未结待办同时关闭，已保存的训练和评估报告仍归原计划，可从历史查看。</li>
 </ul>
 </template>
@@ -822,7 +827,7 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
 <h3>夸父读取的训练报告与计划数据</h3>
 <div class="tablewrap" tabindex="0"><table><thead><tr><th scope="col">数据来源</th><th scope="col">可取信息</th><th scope="col">用于什么</th></tr></thead><tbody>
 <tr><td>当前夸父计划和排期</td><td>计划实例、原周次、实际排期、场次状态、动作顺序、侧别、设备配件和逐组处方。</td><td>确认建议适用哪几场，只预览可修改的后续场次。</td></tr>
-<tr><td>本计划首周的已保存训练报告</td><td>场次或报告、完成状态、开练日期、实际完成动作、组次、实际阻力、动作模式、次数或时长。部分完成只取实际完成的组。</td><td>核对处方和执行差异。同场补练按同一场及完成组去重。</td></tr>
+<tr><td>本计划首周的已保存训练报告</td><td>场次或报告、完成状态、开练日期、实际完成动作、组次、实际阻力、动作模式、次数或时长。提前保存只取实际完成的组。</td><td>核对处方和执行差异。重复回传按场次及组去重。</td></tr>
 <tr><td>报告中的组间反馈</td><td>轻松、刚好、吃力。已记录的不适部位、程度和关联动作。无反馈留空。</td><td>重复吃力可作为减组依据。先读取当前训练限制，有冲突先走恢复流程。</td></tr>
 <tr><td>报告中的 AI 质量与动作实测</td><td>实际有值的单动作分、逐次质量、算法输出的逐次表现说明。结合有效的动作角度、稳定性、行程、左右线绳出力或左右腿用力。仅在训练模式支持且确有记录时读取。</td><td>用于说明哪侧、哪个动作、反复出现了什么。跨日比较须同口径。动画和整场分数用于回看，避免据此推断某一侧的问题。</td></tr>
 <tr><td>报告整场概况</td><td>时长、容量、输出能量、卡路里及实际完成情况。</td><td>用于交代首周完成量。具体动作的调整需要对应动作的依据。</td></tr>
@@ -830,10 +835,10 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
 </tbody></table></div>
 <h3>有效数据怎么判定</h3>
 <div class="tablewrap" tabindex="0"><table><thead><tr><th scope="col">检查项</th><th scope="col">满足才纳入</th><th scope="col">不纳入或只作参考</th></tr></thead><tbody>
-<tr><td>报告归属与时间</td><td>已保存、有场次标识和实际开练时间，属于当前已下发夸父计划的原第 1 周场次。入库时还在第 2 周核对窗口内。改期后仍按原场次归属，按实际开练日期区分训练日。</td><td>自由训练、其他计划、独立课程、仅同名、未保存、跳过或模拟数据。部分完成的报告仍可采用其中实际完成的组。</td></tr>
+<tr><td>报告归属与时间</td><td>已保存、有场次标识和实际开练时间，属于当前已下发夸父计划的原第 1 周场次。首周正常入库或第 15 日 00:00 前补传均可取证。改期后仍按原场次归属，按实际开练日期区分训练日。</td><td>自由训练、其他计划、独立课程、仅同名、未保存、跳过或模拟数据。提前保存的报告也可取符合条件的实做组。</td></tr>
 <tr><td>一组已完成的训练</td><td>报告里有实际完成组，记录动作和有效完成次数或时长。设备明确回传有效次数时至少有 1 次且在该组实做次数范围内。第 2 周减组比较要求该组达到可与计划组匹配的实际次数和阻力。</td><td>跳组、空组、有效次数为 0 或越界、只记录计划值。AI 未识别的完成组可用于体感判断，但缺失的 AI 字段不参与质量判断。</td></tr>
 <tr><td>可比条件</td><td>同动作、同侧别、设备与配件匹配，组模式和实做次数或时长一致。负重动作取有效实际阻力，有逐次阻力时检查整组一致。自重组按自重模式比较。侧别比较需要有可追溯的侧别或测量条件。</td><td>阻力变化、缺实际负荷、左右侧不同、换器械或口径不明。这些组可用于回顾，不能与目标处方配对。</td></tr>
-<tr><td>减组依据</td><td>两天、两场各至少一组符合上述条件，且两组都明确反馈「吃力」。同一场补练和同日多场只算一个训练日。保留报告和组的依据供回看。</td><td>无反馈、一组吃力、只有整场评分、单次异常、疼痛或不适。疼痛和有效限制先进入不适处理。</td></tr>
+<tr><td>减组依据</td><td>两天、两场各至少一组符合上述条件，且两组都明确反馈「吃力」。同场重复回传和同日多场只算一个训练日。保留报告和组的依据供回看。</td><td>无反馈、一组吃力、只有整场评分、单次异常、疼痛或不适。疼痛和有效限制先进入不适处理。</td></tr>
 <tr><td>AI 与设备专项指标</td><td>使用算法或设备标为有效的该次、该组或该侧数据。比较时绑定相同动作、侧别、测量协议及单位。有左右占比时两侧须同次配对且总做功大于零。</td><td>缺项、置信度未达协议、单位或算法口径不同、动画或未标来源的文字结论。不折算成减少组数的体感反馈。</td></tr>
 </tbody></table></div>
 <h3>首版证据和输出</h3>
@@ -873,7 +878,7 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
     <rect x="127" y="344" width="244" height="21" rx="16" class="flow-terminal"/><text x="249" y="359.5">第 8 日 09:00 起发出减组建议</text>
     <text x="362" y="109" class="flow-label">否</text><text x="267" y="177" class="flow-label">是</text><text x="125" y="254" class="flow-label">否</text><text x="267" y="339" class="flow-label">是</text>
   </svg>
-  <p class="enrollment-flow-note">改期补练仍按原场次取证，按实际训练日计算。第 15 日 00:00 后关闭窗口。</p>
+  <p class="enrollment-flow-note">改期后训练仍按原场次取证，按实际训练日计算。第 15 日 00:00 后关闭窗口。</p>
 </figure>
 <figure class="enrollment-flow">
   <figcaption>第 2 周建议待处理与生效</figcaption>
@@ -923,7 +928,7 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
 <h3>单场改期和跳过</h3>
 <p>夸父和已加入的官方推荐计划共用「我的计划 → 选中场次 → 更多」的单场操作。会员选的是一场训练。改期只改这场的执行日期，动作、组数、次数、阻力、场次总数都不变。跳过则保留原场次，标为「已跳过」。</p>
 <div class="tablewrap" tabindex="0"><table><thead><tr><th scope="col">场景</th><th scope="col">执行规则</th></tr></thead><tbody>
-<tr><td>什么时候能操作</td><td>已生效的计划中，排在今天或以后的场次，处于未开练、未保存、未跳过状态才显示「改期」「跳过」。正在练、部分完成、已完成或日期已过的场次保留当时安排。提交时重新核对这几个条件。</td></tr>
+<tr><td>什么时候能操作</td><td>已生效的计划中，排在今天或以后的场次，处于未开练、未保存、未跳过状态才显示「改期」「跳过」。正在练、已训练或日期已过的场次保留当时安排。提交时重新核对这几个条件。</td></tr>
 <tr><td>改到哪天</td><td>可选今天或未来日期，包括跨周及第 28 日以后。目标日已有课时提示「该日已有训练，仍可安排」。同日多场各自保留，各自开练、保存和结算。选原日期或取消时维持当前排期。</td></tr>
 <tr><td>改期后怎么找</td><td>计划详情在场次原所属周显示新日期，跨周或跨出四周时同时显示原周次。原日期的「今天」和训练日历撤下该场的待练卡，新日期出现同一场。由日历打开详情仍定位到该场。其它场次、每周固定训练日和四周周期起止日期保持原安排。</td></tr>
 <tr><td>跳过一场</td><td>确认后在计划详情保留「已跳过」，当日不再提供此场开练。计划场次总数保留，跳过不算完成，不补排、不增加下一场训练量，同日其它场次照常。跳过的场次不产生训练报告或核对证据。</td></tr>
@@ -935,7 +940,7 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
 <tr><td>原第 2 周的候选场次改期、开练或跳过</td><td>只给原属第 2 周、实际排期仍在第 2 周、尚未开练且条件匹配的场次应用本轮建议。同一场在第 2 周内改期且处方和证据相同，可沿用审核。改到窗口外、开练或跳过后从候选范围移出。仅剩余部分场次且内容不变时，原审核仍可用于这些场次。范围新增或依据、处方变化时重新送审当前版本。范围为空关闭待办。</td></tr>
 <tr><td>计划的其他周提前到第 2 周</td><td>按它所属周的现行处方执行。原第 1 周场次可提供首周证据，未来周场次保留自身处方，二者均不成为本轮第 2 周调整目标。</td></tr>
 <tr><td>调整已经生效后才改期</td><td>移动这场当前已生效的处方，包括已经接受的调整。改日期不撤销已生效内容，也不把该改动推广到其它原定场次。</td></tr>
-<tr><td>第 4 周总结与复测</td><td>四周结束时按前 28 日的有效完成量结算。延期场次仍归原计划，已超出四周的训练单独保留。后续改期、补练和报告回传不重开本轮复测建议。</td></tr>
+<tr><td>第 4 周总结与复测</td><td>四周结束时按前 28 日的有效完成量结算。延期场次仍归原计划，已超出四周的训练单独保留。后续改期和报告回传不重开本轮复测建议。</td></tr>
 </tbody></table></div>
 <p><strong>当前 Flutter</strong>已加入的推荐计划可点「改期」「跳过」。夸父页已有「问教练」等审核状态，夸父的单场改期、跳过入口和跨周联动待接入。</p>
 <h2>异常处理</h2>
@@ -945,20 +950,20 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
 <template data-loop="loop-week4" data-title="夸父第 4 周总结与复测">
 <p class="lead">第 28 日结束时结算四周总结，达标时向会员给一次复测建议。</p>
 <h2>界面布局</h2>
-<p>「今天」展示四周总结及符合条件的一次复测建议。复测建议提供「去复测」「不再提醒」。总结展示已完成、部分完成、未练、待练、改期、累计时长和已生效调整；计划详情保留主动复测入口。</p>
+<p>「今天」展示四周总结及符合条件的一次复测建议。复测建议提供「去复测」「不再提醒」。总结展示已训练、未练、待练、改期、累计时长和已生效调整；计划详情保留主动复测入口。</p>
 <h2>功能设计</h2>
 <h3>第 28 日结算四周总结</h3>
 <p>按计划所在时区，起始日记为第 1 日。第 22 日 00:00 开放「截至今天的训练总结」，当天 09:00 发一次站内总结提醒。训练统计截止到第 28 日结束，结束后显示「四周训练总结」。单场改期不改变计划起始日和统计截止日。</p>
 <div class="tablewrap" tabindex="0"><table><thead><tr><th scope="col">场次或数据</th><th scope="col">四周总结如何处理</th></tr></thead><tbody>
-<tr><td>四周内实练并保存</td><td>按本计划实际执行数据计为已完成或部分完成，累加实际训练时长。一次场次只计一次，同场补练合并。按实际完成日期归属。四周内的合格报告补传仍归原计划，沿用原统计截止日。</td></tr>
+<tr><td>四周内实练并保存</td><td>每个已保存的原场次计 1 场「已训练」，累加实际时长。统计单独保留计划组数及实做组数。按实际完成日期归属。四周内的合格报告补传仍归原计划，沿用原统计截止日。</td></tr>
 <tr><td>跳过或到期未练</td><td>计为未练，区分跳过和到期未练。总结结算前，排期到了今天但尚可执行的场次显示待练。</td></tr>
-<tr><td>第 28 日之后的改期</td><td>标为「已改期」并显示新日期。这场不计四周已完成或未练。以后练完仍归原计划及原场次，四周总结中的截止日和训练量仍取前 28 日。</td></tr>
+<tr><td>第 28 日之后的改期</td><td>标为「已改期」并显示新日期。这场不计四周已训练或未练。以后练完仍归原计划及原场次，四周总结中的截止日和训练量仍取前 28 日。</td></tr>
 <tr><td>已生效调整与空记录</td><td>总结只列本计划的已生效调整。其它计划、普通课程和自由训练不混入。没有已保存训练时显示「本计划暂无已保存训练」，仍可查看实际排期。</td></tr>
 </tbody></table></div>
 
 <h3>四周结束时的复测建议</h3>
 <p>四周结束时结算训练总结。达到计划模板的有效完成场次门槛时，向会员发一次复测建议，本轮流程在此结案。会员自行选择是否复测，复测建议、关闭提醒和报告入库均不产生教练待办。</p>
-<p>结算只看本计划前 28 日已保存、状态为已完成且有有效实做的场次，按原场次去重。最低有效完成场次数由计划模板配置。部分完成的实做进入总结，补练至完成才计一场。训练量不足或缺门槛配置时照常结案，保留主动复测入口。延期训练和迟到报告仍按原归属保存。</p>
+<p>结算只看本计划前 28 日已保存、完成全部应练组且有有效实做的场次，按原场次去重。最低有效完成场次数由计划模板配置。提前保存计入训练场数和实练时长，未完成全部应练组不计复测门槛。例如 10 组做了 6 组，显示「已训练」，实际完成率 60%，有效完整场次增加 0。训练量不足或缺门槛配置时照常结案，保留主动复测入口。延期训练和迟到报告仍按原归属保存。</p>
 <ul>
   <li>「去复测」查看复测指引。会员可在自己方便时完成，优先使用原设备与测量条件。</li>
   <li>「不再提醒」只撤下「今天」的这一条建议，四周总结和主动复测入口仍可查看。</li>
@@ -1000,7 +1005,7 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
   <figcaption>第 28 日结算与跨周改期</figcaption>
   <svg class="enrollment-flowchart" viewBox="0 0 500 327" role="img" aria-labelledby="week4-summary-title week4-summary-desc">
     <title id="week4-summary-title">四周训练总结结算流程</title>
-    <desc id="week4-summary-desc">第 22 日开放阶段总结，第 28 日结束时结算。四周内实练计完成或部分完成，延期到第 28 日后的单场显示改期，跳过和到期未练计未练。结算后可查看四周总结。</desc>
+    <desc id="week4-summary-desc">第 22 日开放阶段总结，第 28 日结束时结算。四周内保存计已训练，达标另核完整场次，延期到第 28 日后的单场显示改期，跳过和到期未练计未练。结算后可查看四周总结。</desc>
     <defs><marker id="week4-summary-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#47698d"/></marker></defs>
     <g class="flow-link" marker-end="url(#week4-summary-arrow)">
       <path d="M250 44V65"/><path d="M163 108H82V175"/><path d="M250 151V175"/><path d="M337 108H418V175"/>
@@ -1010,7 +1015,7 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
     <polygon points="250,65 337,108 250,151 163,108" class="flow-choice"/>
     <text x="250" y="105">第 28 日结算</text><text x="250" y="124">这场是什么状态？</text>
     <text x="82" y="154" class="flow-label">四周内实练</text><text x="304" y="168" class="flow-label">改到第 28 日后</text><text x="418" y="154" class="flow-label">跳过／到期未练</text>
-    <rect x="8" y="175" width="148" height="54" rx="9" class="flow-step"/><text x="82" y="198">计已完成或</text><text x="82" y="217">部分完成</text>
+    <rect x="8" y="175" width="148" height="54" rx="9" class="flow-step"/><text x="82" y="198">计已训练</text><text x="82" y="217">按实练统计</text>
     <rect x="176" y="175" width="148" height="54" rx="9" class="flow-step"/><text x="250" y="198">标为「已改期」</text><text x="250" y="217">延期实做归原计划</text>
     <rect x="344" y="175" width="148" height="54" rx="9" class="flow-step"/><text x="418" y="198">计未练</text><text x="418" y="217">保留原因</text>
     <rect x="107" y="282" width="286" height="38" rx="17" class="flow-terminal"/><text x="250" y="306">查阅本轮四周训练总结</text>
