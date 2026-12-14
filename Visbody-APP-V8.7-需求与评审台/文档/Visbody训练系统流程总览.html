@@ -150,7 +150,7 @@
         <text class="label" x="867" y="148">选择训练评估</text>
         <text class="detail" x="867" y="172">按本店设备选择体测或练前评估</text>
         <polygon class="decision" points="867,213 993,252 867,291 741,252"/>
-        <text class="label" x="867" y="259">已评估并申请？</text>
+        <text class="label" x="867" y="259">手机已申请？</text>
         <text class="edge-label" x="563" y="242">否 · 可以直接开练</text>
         <text class="edge-label" x="893" y="308">是</text>
         <rect class="node" x="651" y="314" width="432" height="66" rx="13"/>
@@ -172,7 +172,33 @@
 
   <section id="assessment" class="panel">
     <h2>评估与首份计划</h2>
-    <p>「今天」提供首次引导，直接开练并保存后收起。以后从「训练 → 我的计划」或「我的 → 健康与评估」随时进入训练评估。报告可返回，只有点击「生成我的训练计划」才提交教练。</p>
+    <p>「今天」提供首次引导，直接开练并保存后收起。以后从「训练 → 我的计划」或「我的 → 健康与评估」随时进入训练评估。原体测训练大纲继续独立运行。手机 App 只读取已授权的有效报告，会员在统一申请页点击「生成夸父训练计划」才提交教练。</p>
+    <details class="entry-flow"><summary>查看流程图 · 练前评估与健康档案</summary><figure class="enrollment-flow"><figcaption>从选择练前评估到返回手机申请页</figcaption>
+<svg class="enrollment-flowchart" viewBox="0 0 520 720" role="img" aria-label="健康档案校验、评估准备、设备连接、完成评估与申请计划">
+<defs><marker id="motion-health-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#47698d"/></marker></defs>
+<g class="flow-link" marker-end="url(#motion-health-arrow)">
+<path d="M151 47V75"/><path d="M151 155V223"/><path d="M262 115H315"/><path d="M409 140V185H200V223"/>
+<path d="M151 283V316"/><path d="M262 356H312"/><path d="M407 329V304H212V283"/>
+<path d="M151 396V438"/><path d="M151 490V525"/><path d="M262 565H311"/>
+<path d="M151 605V654"/><path d="M410 589V654"/>
+</g>
+<rect class="flow-terminal" x="36" y="5" width="230" height="42" rx="21"/><text x="151" y="32">手机选择「做练前评估」</text>
+<polygon class="flow-choice" points="151,75 262,115 151,155 40,115"/><text x="151" y="120">档案完整？</text>
+<text class="flow-label" x="286" y="110">否</text><text class="flow-label" x="133" y="184">是</text>
+<rect class="flow-step" x="315" y="90" width="188" height="50" rx="10"/><text x="409" y="120">填写健康档案</text>
+<text class="flow-label" x="303" y="190">保存成功</text>
+<rect class="flow-step" x="24" y="223" width="254" height="60" rx="10"/><text x="151" y="247">核对档案、版本和动作</text><text x="151" y="270">可修改健康档案</text>
+<polygon class="flow-choice" points="151,316 262,356 151,396 40,356"/><text x="151" y="361">设备已连接？</text>
+<text class="flow-label" x="287" y="351">否</text><text class="flow-label" x="131" y="416">是</text>
+<rect class="flow-step" x="312" y="329" width="190" height="54" rx="10"/><text x="407" y="361">连接 MotionStation</text>
+<rect class="flow-step" x="24" y="438" width="254" height="52" rx="10"/><text x="151" y="469">点击开始，逐项测量</text>
+<polygon class="flow-choice" points="151,525 262,565 151,605 40,565"/><text x="151" y="570">结果有效？</text>
+<text class="flow-label" x="287" y="560">否</text><text class="flow-label" x="131" y="630">是</text>
+<rect class="flow-step" x="311" y="541" width="198" height="48" rx="10"/><text x="410" y="570">保留实测结果</text>
+<rect class="flow-terminal" x="24" y="654" width="254" height="52" rx="23"/><text x="151" y="676">可前往手机申请页</text><text x="151" y="695">会员自行决定是否提交</text>
+<rect class="flow-terminal" x="311" y="654" width="198" height="52" rx="23"/><text x="410" y="685">本次不计入进度</text>
+</svg><p class="enrollment-flow-note">填写时返回、取消连接、退出准备页均不产生评估报告。只做体测或直接开练可跳过此流程。</p></figure></details>
+    <p>健康档案只在做练前评估时必填。体测、仅凭体测申请和直接训练均可跳过。设备上传报告不发起计划。旧训练大纲与新夸父计划可同时保留，各自审核、各自生效。</p>
     <details class="entry-flow"><summary>查看流程图 · 先评估或先训练</summary><figure class="enrollment-flow"><figcaption>从首次进入到收到第 1 周训练计划</figcaption><svg class="enrollment-flowchart" viewBox="0 0 520 810" role="img" aria-label="直接开练、稍后评估、生成计划与教练确认流程">
 <defs><marker id="member-entry-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#47698d"/></marker></defs>
 <path class="flow-link" d="M260 49V68" marker-end="url(#member-entry-arrow)"/>
@@ -211,10 +237,10 @@
 <text x="398" y="382">可直接训练</text>
 <text x="398" y="402">暂不生成计划</text>
 <rect class="flow-step" x="24" y="456" width="218" height="58" rx="9"/>
-<text x="133" y="480">显示生成计划按钮</text>
+<text x="133" y="480">手机展示申请依据</text>
 <text x="133" y="500">一项可用，两项合并</text>
 <polygon class="flow-choice" points="133,545 242,587 133,629 24,587"/>
-<text x="133" y="592">点击生成？</text>
+<text x="133" y="592">手机确认生成？</text>
 <rect class="flow-terminal" x="293" y="561" width="210" height="52" rx="26"/>
 <text x="398" y="582">保存报告，返回上页</text>
 <text x="398" y="602">不创建教练待办</text>
@@ -244,8 +270,8 @@
         <tbody>
           <tr><td>两项均无</td><td>可用日常训练功能，保留评估入口。</td><td>没有首份个性化方案或教练待办。</td></tr>
           <tr><td>仅体测</td><td>有效体成分和可用体态数据。</td><td>会员主动生成即可送审。若有 MotionStation，可选做练前评估。</td></tr>
-          <tr><td>仅 MotionStation</td><td>四个标准动作各 1 组的有效结果，单臂斜拉左右均测。</td><td>可直接生成。本店有体测仪时，提示结合体测会更精准。</td></tr>
-          <tr><td>两项均有效</td><td>两份报告合并作为基线，保留各自缺项和来源。</td><td>从任一报告生成同一份方案。提交后新增报告只归档，不重审、不改计划。</td></tr>
+          <tr><td>仅 MotionStation</td><td>按评估版本取四项有效结果。标准版各 1 组，单臂斜拉左右均测。</td><td>可直接生成。本店有体测仪时，提示结合体测会更精准。</td></tr>
+          <tr><td>两项均有效</td><td>两份报告合并作为基线，保留各自缺项和来源。</td><td>在手机统一申请页生成一份方案。提交后新增报告只归档，不重审、不改计划。</td></tr>
         </tbody>
       </table>
     </div>
@@ -291,7 +317,7 @@
     <div class="grid">
       <article class="flow-card"><h3>课程与计划训练</h3><p>按实际动作和组次记录，支持普通、AI 和混合。中途保存也只展示实练。反馈时间、动作组次和当时的已练与未练清单由教练在不适跟进中查看。</p></article>
       <article class="flow-card"><h3>自由训练与独立 AI 动作</h3><p>力量、有氧、普拉提展示适用的整场指标。独立 AI 动作按实际次数记录，复盘按「第 X 次」定位。</p></article>
-      <article class="flow-card"><h3>首次评估</h3><p>复用日常训练报告正文，顶部标「首次评估」，可从左上角返回。会员点击「生成我的训练计划」后才会提交教练。有效基线用于夸父生成方案。</p></article>
+      <article class="flow-card"><h3>首次评估</h3><p>复用日常训练报告正文，顶部标「首次评估」，可从左上角返回。「前往生成夸父计划」只打开手机申请页，会员确认后才提交。有效基线用于夸父生成方案。</p></article>
     </div>
     <p class="links"><a href="06 训练详细需求.html#app/loop-report">查看训练报告详细需求</a></p>
   </section>

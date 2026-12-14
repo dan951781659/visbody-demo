@@ -226,7 +226,7 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
 <p><a href="#app/loop-outline">查看会员端申请与下发</a></p>
 <h2>异常处理</h2>
 <ul>
-  <li>会员主动生成计划后创建一条待办。教练未确认时继续待审。会员仍可日常训练。</li>
+  <li>仅接收会员在手机统一申请页提交的夸父方案。原体测大纲独立审核，设备上传报告、保存健康档案均不创建夸父待办。教练未确认时继续待审。会员仍可日常训练。</li>
   <li>按提交时采用的报告审核。后续体测或练前评估只更新档案，不更换待审方案，不新建调整待办，不改已下发的处方。确认时仍核对最新训练限制。</li>
 </ul>
 </template>
@@ -353,7 +353,7 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
 <template data-loop="today-training" data-title="今天 · 训练卡片与激励语">
   <p class="lead">在「今天」浏览当次训练的全部动作，并通过列表刷新切换激励语。</p>
   <h2>首次引导</h2>
-  <p>未保存过训练且尚未申请夸父计划时显示「开始评估」和「直接开练」。已取得有效结果时展示「生成计划」。本店无评估设备时只提供直接开练。官方计划和健康档案不影响引导。首次训练保存后，从「训练 → 我的计划」或「我的 → 健康与评估」仍可进入。<a href="#app/loop-outline">查看入口流程</a></p>
+  <p>未保存过训练且尚未申请夸父计划时，首页只提供「开始评估」和「直接开练」。有有效报告时主按钮改为「申请夸父计划」，无评估设备时只保留「直接开练」。首次训练保存后，从「训练 → 我的计划」或「我的 → 健康与评估」仍可进入。<a href="#app/loop-outline">查看入口流程</a></p>
   <h2>今日训练卡片</h2>
   <ul><li>今日训练卡片从选中场次的处方读取全部动作，按编排顺序展示封面和动作名称。1 至 4 项直接展示，超过 4 项可左右滑动查看，尾部露出下一项。缺图用占位并保留名称；无动作时隐藏动作横条。</li><li>横滑只浏览当前场次的动作。用「切换场次」选择其他场次，切换后从第一项动作开始显示。点击标题、卡片或播放键沿用现有训练入口。</li></ul>
   <h2>激励文案</h2>
@@ -384,13 +384,13 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
 <template data-loop="loop-baseline" data-title="健康档案与动作跟练">
 <h2>界面布局</h2>
   <ul>
-    <li>健康档案包含目标、每周可练日、运动习惯、年龄段及可多选的伤病部位，底部为「保存」。首次使用可从「今天」进入，也可从「我的」打开。</li>
+    <li>「今天」不单列健康档案。「我的 → 健康与评估 → 健康档案」可随时编辑。会员选择「做练前评估」时检查档案，缺失时进入同一表单。</li>
     <li>动作跟练详情展示课程封面入口对应的课程名称、预计时间、配件、动作与逐组参数，底部「开始训练」。提供「另存为自定义课程」，预约从保存后的自定义课程详情发起。</li>
   </ul>
   <h2>功能设计</h2>
-  <p>健康档案用于记录训练目标、频率和伤病限制，保存后返回。普通课程和动作跟练可直接开始。会员可根据有效评估主动生成首份夸父计划，见 <a href="#app/loop-outline">夸父首份计划</a>。</p>
+  <p>目标、每周可练日（至少一天）、运动习惯、年龄段、伤病部位（可多选或选「没有」）由会员确认，按会员和门店保存。档案只对 MotionStation 练前评估必填。直接开练、官方计划、普通课程、体测及仅凭体测申请夸父计划不强制填档。<a href="#app/loop-motion">查看练前评估流程</a></p>
   <h2>交互流程</h2>
-  <p class="loop-flow">健康档案 → 填写并保存 → 返回。动作跟练 → 开始普通课程 → 保存训练 → 查看该场记录。</p>
+  <p class="loop-flow">从「我的」点「保存」返回上一页。从练前评估进入时点「保存并查看评估安排」，进入准备页。两者均不启动测量、不生成报告、不改变评估进度。</p>
   <h2>异常处理</h2>
   <ul>
     <li>档案保存失败保留输入，可重试。用户未填档案时可按普通入口训练。</li>
@@ -402,17 +402,42 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
 <p class="lead">练前评估由会员主动选择。它有独立的设备会话，结果用于建立动作基线。<a href="#app/loop-outline">查看夸父首份计划规则</a></p>
 <section data-assessment-tab="首评流程">
 <h2>首评流程</h2>
-<p>会员在已开通 MotionStation 的门店选择「做练前评估」，设备核验会员账号、门店和协议后开始。会员可直接训练。首次普通训练即使完成相同的四个 AI 动作，也只生成训练报告。</p>
+<p>会员主动选择「做练前评估」。按已登录会员和绑定门店读取健康档案。已保存且完整时进入准备页，缺失时先填写。可随时返回或直接训练。普通训练即使做了相同的四个 AI 动作也只产生普通训练报告。</p>
+<figure class="enrollment-flow"><figcaption>从选择练前评估到返回手机申请页</figcaption>
+<svg class="enrollment-flowchart" viewBox="0 0 520 720" role="img" aria-label="健康档案校验、评估准备、设备连接、完成评估与申请计划">
+<defs><marker id="motion-health-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#47698d"/></marker></defs>
+<g class="flow-link" marker-end="url(#motion-health-arrow)">
+<path d="M151 47V75"/><path d="M151 155V223"/><path d="M262 115H315"/><path d="M409 140V185H200V223"/>
+<path d="M151 283V316"/><path d="M262 356H312"/><path d="M407 329V304H212V283"/>
+<path d="M151 396V438"/><path d="M151 490V525"/><path d="M262 565H311"/>
+<path d="M151 605V654"/><path d="M410 589V654"/>
+</g>
+<rect class="flow-terminal" x="36" y="5" width="230" height="42" rx="21"/><text x="151" y="32">手机选择「做练前评估」</text>
+<polygon class="flow-choice" points="151,75 262,115 151,155 40,115"/><text x="151" y="120">档案完整？</text>
+<text class="flow-label" x="286" y="110">否</text><text class="flow-label" x="133" y="184">是</text>
+<rect class="flow-step" x="315" y="90" width="188" height="50" rx="10"/><text x="409" y="120">填写健康档案</text>
+<text class="flow-label" x="303" y="190">保存成功</text>
+<rect class="flow-step" x="24" y="223" width="254" height="60" rx="10"/><text x="151" y="247">核对档案、版本和动作</text><text x="151" y="270">可修改健康档案</text>
+<polygon class="flow-choice" points="151,316 262,356 151,396 40,356"/><text x="151" y="361">设备已连接？</text>
+<text class="flow-label" x="287" y="351">否</text><text class="flow-label" x="131" y="416">是</text>
+<rect class="flow-step" x="312" y="329" width="190" height="54" rx="10"/><text x="407" y="361">连接 MotionStation</text>
+<rect class="flow-step" x="24" y="438" width="254" height="52" rx="10"/><text x="151" y="469">点击开始，逐项测量</text>
+<polygon class="flow-choice" points="151,525 262,565 151,605 40,565"/><text x="151" y="570">结果有效？</text>
+<text class="flow-label" x="287" y="560">否</text><text class="flow-label" x="131" y="630">是</text>
+<rect class="flow-step" x="311" y="541" width="198" height="48" rx="10"/><text x="410" y="570">保留实测结果</text>
+<rect class="flow-terminal" x="24" y="654" width="254" height="52" rx="23"/><text x="151" y="676">可前往手机申请页</text><text x="151" y="695">会员自行决定是否提交</text>
+<rect class="flow-terminal" x="311" y="654" width="198" height="52" rx="23"/><text x="410" y="685">本次不计入进度</text>
+</svg><p class="enrollment-flow-note">填写时返回、取消连接、退出准备页均不产生评估报告。只做体测或直接开练可跳过此流程。</p></figure>
 <div class="tablewrap" tabindex="0"><table><thead><tr><th scope="col">节点</th><th scope="col">记录与用途</th></tr></thead><tbody>
   <tr><td>首次体测</td><td>首次有效体测报告，提供体成分及体态等身体基线。</td></tr>
   <tr><td>MotionStation 首次动作评估</td><td>独立评估会话，报告标题旁标「首次评估」，保存本次实际测量作为动作基线。</td></tr>
   <tr><td>每次训练后的训练评估</td><td>按场次保存有效训练数据，用于本场回顾及计划周期核对。首次普通训练归于这一类。</td></tr>
 </tbody></table></div>
-<h3>评估如何进行</h3>
+<h3>评估如何进行</h3><p>准备页展示健康档案、评估版本、动作顺序、预计用时及设备状态。修改档案后重新匹配版本。未连接时先连接 MotionStation，连接成功返回准备页。会员点「开始评估」且账号、门店、设备和协议核验通过后才创建独立评估会话并计时。取消、连接失败或档案未保存均不计已测，可重试。</p>
 <ul>
   <li>设备端开始页展示所选版本和四项顺序。标准版第 3 项单臂斜拉包含左、右两个测量单元，顺序由协议配置。跳过或采样失败时保留缺测状态。评估页面继承设备训练的站位、识别、暂停与设备状态。原型「约 8 分钟」用于预览。</li>
   <li>完成一项后展示本项已有结果，询问不适并提示下一项站位及器械。会员可主动开始下一项或跳过有关项目。报告记录实际用时、已测项目和每项数据。</li>
-  <li>评估正文沿用<a href="#app/loop-report">训练报告</a>。标题旁标「首次评估」。左上角返回训练评估页或来源页，返回后保留报告，不自动送审。有效报告底部提供「生成我的训练计划」，下方提示「教练确认后，你会收到第 1 周的训练计划。」，已有申请时显示审核进度或已下发的计划。无效报告保留实测项目，不能作为动作依据。</li>
+  <li>正文沿用<a href="#app/loop-report">训练报告</a>，标题旁标「首次评估」。有效报告底部「前往生成夸父计划」返回手机统一申请页，只显示可用依据。已有申请时显示「查看计划状态」。无效报告保留实测项，底部显示「完成」。返回、查看或关闭报告均不送审。</li>
 </ul>
 <p><strong>计时与起练</strong>。项目间倒计时和起练方式读取已发布的首评协议。只有设备达到起练条件才允许开始。MotionStation 的 30 秒和 Flutter 的 40 秒是不同原型配置。</p>
 </section>
@@ -429,14 +454,14 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
 <p><strong>次数、阻力与器械</strong>。目标次数、最低有效次数、初始阻力／弹簧、设备可执行范围、配件和床体切换条件从已发布的评估协议读取。单臂斜拉按协议指定开始侧及侧间休息，同组独立统计左右。</p>
 <p>设备以会话类型、协议版本、项目 ID 和侧别标识首评。日常训练的 AI 识别分数、训练日期和累计次数均不用于判定首评。</p>
 <h3>入门版与温和版 · App 原型参考</h3>
-<p>入门版与温和版保留为后续候选配置。下表负荷来自 App 原型，供复核版本时参考。</p>
+<p>下表供原型演示分版。正式可用版本、项目和负荷以服务端发布的协议为准。未开通的版本不作为有效基线。</p>
 <div class="tablewrap" tabindex="0"><table><thead><tr><th scope="col">版本</th><th scope="col">评估顺序</th><th scope="col">原型负荷</th></tr></thead><tbody>
-  <tr><td>入门版</td><td>坐姿夹背拉 → 站姿推胸 → 站姿夹背拉（单侧）→ 跪姿直臂下拉</td><td>每侧 4 kg、每侧 3 kg、每侧 3 kg、自重</td></tr>
-  <tr><td>温和版</td><td>坐姿夹背拉 → 坐姿肩外展 → 坐姿抬腿 → 站立平衡</td><td>每侧 2 kg、不负重、不负重、站立时扶设备（负荷未给出）</td></tr>
+  <tr><td>入门版</td><td>坐姿划船 → 站姿推胸 → 站姿划船（单侧）→ 跪姿直臂划船</td><td>每侧 4 kg、每侧 3 kg、每侧 3 kg、自重</td></tr>
+  <tr><td>温和版</td><td>坐姿划船 → 坐姿肩外展 → 坐姿抬腿 → 站立平衡</td><td>每侧 2 kg、不负重、不负重、站立时扶设备（负荷未给出）</td></tr>
 </tbody></table></div>
 <h3>版本与配置来源</h3>
-<ul><li>App 原型根据健康档案自动分版。选了伤病部位或年龄落在「50 岁以上」档，优先温和版；其他会员选「没有」运动基础为入门版，选「偶尔练」或「经常练」为标准版。</li><li>建议由服务端按已发布的首评协议分配版本。App 与 MotionStation 共用分配结果；开测时保存协议快照。每项含项目 ID、动作库 ID、顺序、侧别、模式、组数、次数／时长、阻力及单位、设备与配件、必测标记、测量项与拦截条件。</li></ul>
-<p><strong>版本与协议维护</strong>。服务端发布版本和动作库 ID 对照。版本启用范围、年龄分档、健康档案缺值时的处理和加测项条件均由发布配置决定。</p>
+<ul><li>App 原型根据健康档案自动分版。选了伤病部位或年龄落在「50 岁以上」档，优先温和版；其他会员选「没有」运动基础为入门版，选「偶尔练」或「经常练」为标准版。</li><li>由服务端按已发布的首评协议分配版本。App 与 MotionStation 共用分配结果；开测时保存协议快照。每项含项目 ID、动作库 ID、顺序、侧别、模式、组数、次数／时长、阻力及单位、设备与配件、必测标记、测量项与拦截条件。</li></ul>
+<p><strong>版本与配置来源</strong>由服务端维护版本、动作库 ID、适用年龄、设备与启用范围。健康档案缺项先补齐。按开测时选定的版本逐项核验，入门版与温和版使用各自的项目清单。版本无法匹配时不自动套用标准版。</p>
 <p class="minor">标准版以 MotionStation V9.1 的 Motion/index.html「首次评估」四项为准。其他两版参照 App v8.9 的 web/main.dart.js 首评配置。</p>
 </section>
 <section data-assessment-tab="数据口径">
@@ -459,14 +484,14 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
 <h3>上报与入库</h3>
 <p>保存评估 ID、会员 ID、门店／设备、协议与算法版本、完成时间。每项保存项目和动作 ID、组次、侧别、设定与实测参数、有效次数、每个指标的数值／单位／有效状态、缺测原因。按评估 ID 使用原记录幂等重传；左右以项目 ID＋侧别区分。同一会话内补测时保留各侧有效记录。基准档案引用原报告 ID。</p>
 <p>估算 1RM 由设备或算法提供，起始重量建议由计划服务生成。两者独立保存，并依据已有有效数据展示。示例分值和示例重量只供预览。</p>
-<p><strong>整份基线的准入</strong>。各项目独立判断有效性。首发标准版四项均通过，且单臂斜拉左右均有效，整份报告才可作为动作基线。未达到条件时保存已有结果，最低有效次数、补测期限及续测条件读取已发布协议。有效体测仍可独立参与对应计划路径。</p>
+<p><strong>整份基线的准入</strong>。各项目独立判断有效性。所选版本的必测项、必测侧和指标须全部通过。首发标准版四项均通过，且单臂斜拉左右均有效，整份报告才可作为动作基线。未达到条件时保存已有结果，最低有效次数、补测期限及续测条件读取已发布协议。有效体测仍可独立参与对应计划路径。</p>
 </section>
 </template>
 <template data-loop="loop-outline" data-title="夸父首份计划">
-<p class="lead">会员可直接训练。体测与练前评估任选一项有效后，会员点击「生成我的训练计划」才发起首份计划。教练确认后，会员收到第 1 周的训练计划。</p>
+<p class="lead">新版夸父计划仅由会员在手机 App 主动申请。体测和练前评估有一项有效即可申请，两项均有效时合并为一份方案。教练确认后只下发第 1 周。</p>
 <section data-assessment-tab="流程总览">
 <h2>先评估或先训练，由会员选择</h2>
-<p>首次进入不弹窗。「今天」给出引导，会员可直接开练。之后随时从「训练」或「我的」回到同一页，读取已保存的评估进度。</p>
+<p>首次进入不弹窗。会员可以直接开练，之后从「训练 → 我的计划」或「我的 → 健康与评估」回到统一申请页。体测仪和 MotionStation 只向新版计划提供报告，不代会员申请。</p>
 <figure class="enrollment-flow"><figcaption>从首次进入到收到第 1 周训练计划</figcaption><svg class="enrollment-flowchart" viewBox="0 0 520 810" role="img" aria-label="直接开练、稍后评估、生成计划与教练确认流程">
 <defs><marker id="member-entry-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#47698d"/></marker></defs>
 <path class="flow-link" d="M260 49V68" marker-end="url(#member-entry-arrow)"/>
@@ -505,10 +530,10 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
 <text x="398" y="382">可直接训练</text>
 <text x="398" y="402">暂不生成计划</text>
 <rect class="flow-step" x="24" y="456" width="218" height="58" rx="9"/>
-<text x="133" y="480">显示生成计划按钮</text>
+<text x="133" y="480">手机展示申请依据</text>
 <text x="133" y="500">一项可用，两项合并</text>
 <polygon class="flow-choice" points="133,545 242,587 133,629 24,587"/>
-<text x="133" y="592">点击生成？</text>
+<text x="133" y="592">手机确认生成？</text>
 <rect class="flow-terminal" x="293" y="561" width="210" height="52" rx="26"/>
 <text x="398" y="582">保存报告，返回上页</text>
 <text x="398" y="602">不创建教练待办</text>
@@ -533,19 +558,25 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
 </svg></figure>
 <h3>什么时候收起首页引导</h3>
 <p>首次普通训练保存成功后收起。只点「直接开练」、未保存就退出、填写健康档案、加入官方计划或完成评估都不算首次训练保存。先申请了夸父计划时，引导直接换成审核进度，确认后展示计划。刷新、换日和再次登录均按会员记录恢复，不重复弹窗。</p>
-<p>报告左上角可返回。返回后保留结果，不会提交计划。会员稍后仍可从训练评估页、有效报告或「训练 → 我的计划」继续。</p>
+<p>报告左上角返回只保留结果。练前评估报告提供前往申请页的入口。体测报告保留原有训练大纲，会员可返回手机「训练评估与夸父计划」页申请新版计划。</p>
 </section>
 <section data-assessment-tab="门店与入口">
 <h2>门店与入口</h2>
+<h3>手机端统一申请</h3>
+<p>三处入口打开同一份「训练评估与夸父计划」。显示可用报告和生成依据。只有在此页点「生成夸父训练计划」才提交，按钮下提示「教练确认后，你会收到第 1 周的训练计划。」没有有效报告时隐藏提交按钮。</p>
+<div class="tablewrap"><table><thead><tr><th>业务</th><th>发起与输出</th><th>相互影响</th></tr></thead><tbody>
+<tr><td>原体测训练建议／训练大纲</td><td>保留体测线既有入口、购买、生成、审核和查看流程。</td><td>不创建夸父待办、训练日历或周度任务。已有大纲不占用夸父首份计划名额。</td></tr>
+<tr><td>夸父训练计划</td><td>手机会员端主动申请。教练端仅审核。体测仪及 MotionStation 不发起新计划。</td><td>只按授权读取有效报告，不读取旧大纲处方或审批状态。新计划生成、下发、调整和换计划都不覆盖旧大纲。</td></tr>
+</tbody></table></div>
 <h3>三个入口指向同一份评估记录</h3>
 <ul>
-<li><strong>今天。</strong>未保存过训练且未申请计划时，展示「开启你的个性化训练」。点「开始评估」进入训练评估页，已有有效评估时改为「生成计划」。点「直接开练」进入训练页。已有官方计划的当日场次照常展示。</li>
+<li><strong>今天。</strong>未保存过训练且未申请计划时，展示「开启你的个性化训练」。点「开始评估」进入手机统一申请页，已有有效评估时改为「申请夸父计划」。首页不单列健康档案。点「直接开练」进入训练页。已有官方计划的当日场次照常展示。</li>
 <li><strong>训练 → 我的计划。</strong>训练首页及「查看全部」都保留夸父入口，可与官方计划共存。未申请的入口不计作已加入计划，不生成日历场次。</li>
-<li><strong>我的 → 健康与评估。</strong>健康档案、体测记录和练前评估独立于账号设置。体测记录按报告打开。点「练前评估」进入训练评估页，可查看已完成项或选择另一项。仅体测门店显示「体测」。无设备时保留历史记录，隐藏评估入口。</li>
+<li><strong>我的 → 健康与评估。</strong>健康档案、体测记录和练前评估独立于账号设置。体测记录按报告打开。点「练前评估」进入训练评估页，可查看评估报告、重新评估或选择另一项。做练前评估须先确认健康档案，保存档案不计已测。仅体测门店显示「体测」。无设备时保留历史记录，隐藏评估入口。</li>
 </ul>
 <div class="tablewrap"><table><thead><tr><th>计划或评估状态</th><th>我的计划</th><th>点击后</th></tr></thead><tbody>
 <tr><td>无有效报告</td><td>让夸父为你制定专属计划</td><td>去评估</td></tr>
-<tr><td>仅体测有效</td><td>已获取你的体测数据</td><td rowspan="3">「生成计划」先展示当前依据。会员点击「生成我的训练计划」才提交。</td></tr>
+<tr><td>仅体测有效</td><td>已获取你的体测数据</td><td rowspan="3">点「申请计划」进入手机统一申请页，核对依据后点「生成夸父训练计划」提交。</td></tr>
 <tr><td>仅练前评估有效</td><td>已了解你的动作表现</td></tr>
 <tr><td>两项有效</td><td>已获取体测和练前评估结果</td></tr>
 <tr><td>已提交</td><td>夸父计划 · 待教练确认</td><td>查看审核进度</td></tr>
@@ -554,8 +585,8 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
 <h3>门店设备决定可做项目</h3>
 <p>使用会员与当前门店的绑定关系，向 WellnessHub 读取本店已开通设备。切换门店时重新读取设备、报告授权和本店计划。姓名不作为归属依据。</p>
 <div class="tablewrap"><table><thead><tr><th>本店设备</th><th>会员可以选择</th><th>提示及进度</th></tr></thead><tbody>
-<tr><td>仅体测仪</td><td>做体测、直接开练</td><td>完成体测即可生成。隐藏练前评估和双项进度。</td></tr>
-<tr><td>仅 MotionStation</td><td>做练前评估、直接开练</td><td>完成 4 个标准动作即可按有效结果生成。隐藏本店不可用的体测入口。</td></tr>
+<tr><td>仅体测仪</td><td>做体测、直接开练</td><td>体测有效即可申请，无需健康档案。按门店可用器材生成，排除必须使用 MotionStation 的动作。隐藏练前评估和双项进度。</td></tr>
+<tr><td>仅 MotionStation</td><td>做练前评估、直接开练</td><td>先确认健康档案，完成所选版本的四项评估后可申请。隐藏本店不可用的体测入口。</td></tr>
 <tr><td>两者都有</td><td>做体测、做练前评估、直接开练</td><td>0/2 可任选一项。1/2 显示生成按钮，可选做另一项。2/2 合并两份结果生成一份计划。</td></tr>
 <tr><td>无设备或配置不可用</td><td>直接开练</td><td>隐藏不可用的评估入口，不创建计划。已保存的报告仍可按权限查看。</td></tr>
 </tbody></table></div>
@@ -596,7 +627,7 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
 <rect class="flow-step" x="342" y="309" width="148" height="50" rx="9"/>
 <text x="416" y="339">不生成计划</text>
 <polygon class="flow-choice" points="204,408 322,454 204,500 86,454"/>
-<text x="204" y="459">主动生成计划？</text>
+<text x="204" y="459">手机确认生成？</text>
 <rect class="flow-terminal" x="343" y="429" width="146" height="50" rx="25"/>
 <text x="416" y="459">仅保存报告</text>
 <rect class="flow-terminal" x="45" y="524" width="318" height="56" rx="28"/>
@@ -614,9 +645,9 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
 </section>
 <section data-assessment-tab="生成依据">
 <h2>生成依据</h2>
-<p>从训练评估页或有效报告点击「生成我的训练计划」。按当前会员和门店读取每类最新一份已入库、通过授权与协议校验的报告，固定报告 ID、版本和申请时间。有效报告有一类就采用这一类，有两类就合并。会员关闭报告只保留记录。</p>
+<p>会员在手机统一申请页点击「生成夸父训练计划」。按当前会员和门店读取每类最新一份已入库、通过授权与协议校验的报告，固定报告 ID、版本和申请时间。有效报告有一类就采用这一类，有两类就合并。会员关闭报告只保留记录。</p>
 <h3>四种场景的输入和输出</h3>
-<p>体测和首次动作评估用于夸父生成个性化计划。会员可以直接使用普通课程、自由训练、独立 AI 动作或已加入的推荐计划，训练记录按实际训练来源保存。</p>
+<p>体测只取授权报告数据。原训练大纲与夸父计划按独立业务类型、计划 ID 和审核记录保存。原大纲的购买或审核状态不参与夸父准入。仅体测且无档案时，训练频次和可练日使用已发布的模板默认值，缺失的健康信息保留为空。普通训练照常开放。</p>
 <div class="tablewrap" tabindex="0"><table><thead><tr><th scope="col">已有有效基线</th><th scope="col">实际使用的数据和缺项</th><th scope="col">触发和输出</th></tr></thead><tbody>
 <tr><td>两项均无</td><td>未做、只有功能筛查、动作评估未达标或有效报告尚未入库，都归此路径。可用门店器材和会员偏好用于展示可练入口。当前训练限制继续执行。</td><td>本轮没有首份方案或教练待办。可做普通课程、自由训练、独立 AI 动作或加入推荐计划。保存日常训练单独出报告。有评估设备时保留对应评估入口，无设备时可直接训练。</td></tr>
 <tr><td>仅有效体测</td><td>取体重、有效体成分与可用体态。动作能力、单侧表现、逐次分和 1RM 留空。仅体测仪门店走默认动作库。双设备门店可选符合器材和限制的 Motion 动作，起始负荷来自已审核的无动作基线处方。</td><td>从体测报告或训练评估页主动生成。方案注明「依据体测」。</td></tr>
@@ -657,7 +688,7 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
 <div class="tablewrap" tabindex="0"><table><thead><tr><th scope="col">来源</th><th scope="col">准入和缺项处理</th></tr></thead><tbody>
 <tr><td>会员档案、门店与器材配置</td><td>会员及所属门店沿用体测端既有绑定规则，门店已开通设备类型和可用器材取 WellnessHub 配置。报告须归同一会员、来自允许使用的设备并已入库。访客、演示数据、待同步和无效报告不作基线。门店或器材配置缺失时先补配置，保留直接训练入口。</td></tr>
 <tr><td>体测仪体成分报告</td><td>体重须为设备有效值，以 kg 记录，数值有限且大于 0。体脂率以 % 记录且大于 0、小于 100，骨骼肌量以 kg 记录且有限、大于 0，这两项至少有一项通过设备有效性校验。设备标记缺测或无效的值不纳入。腰围、头前引、肩部活动度按字段的有效性纳入。记录原报告 ID、时间、门店与设备。旧报告不满足当前协议时标明原因，提示重新体测。可独立使用仍有效的动作基线。</td></tr>
-<tr><td>MotionStation 独立首次动作评估</td><td>按开测时的首评协议、项目 ID、侧别及阈值校验。首发四项各 1 组，四项必读指标均有效，单臂斜拉左右各自通过。单侧缺测保留另一侧。该项目和整份 Motion 基线仍未通过，补齐后再判定。日常训练中同名动作及其 AI 分数不能替代首评。各动作来源及有效条件见<a href="#app/loop-motion">首次评估</a>。</td></tr>
+<tr><td>MotionStation 独立首次动作评估</td><td>按开测时的首评协议、项目 ID、侧别及阈值校验。按所选版本核对四项必读指标。标准版每项 1 组，单臂斜拉左右各自通过。单侧缺测保留另一侧。该项目和整份 Motion 基线仍未通过，补齐后再判定。日常训练中同名动作及其 AI 分数不能替代首评。各动作来源及有效条件见<a href="#app/loop-motion">首次评估</a>。</td></tr>
 <tr><td>健康档案与当前训练限制</td><td>可选输入包括训练目标、经验、可练日和单场时长。缺项留空，由已发布模板提供明确默认值并在草案上标明。原型示例排期不作为正式默认。当前生效的不适限制、动作与器材限制优先。两份报告结论冲突时，按已发布的限制和模板匹配规则生成一份可执行方案。无法形成可执行处方时显示「暂无可用方案」，保留已入库的报告和日常训练入口。</td></tr>
 </tbody></table></div>
 
@@ -687,7 +718,7 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
 <path class="flow-link" d="M287 290H321" marker-end="url(#first-plan-review-direction)"/>
 <path class="flow-link" d="M160 332V360" marker-end="url(#first-plan-review-direction)"/>
 <rect class="flow-terminal" x="32" y="5" width="256" height="44" rx="22"/>
-<text x="160" y="32">会员点击生成计划</text>
+<text x="160" y="32">会员在手机确认生成</text>
 <polygon class="flow-choice" points="160,66 294,105 160,144 26,105"/>
 <text x="160" y="110">方案可执行？</text>
 <rect class="flow-terminal" x="322" y="75" width="188" height="60" rx="30"/>
@@ -730,6 +761,9 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
 <div class="tablewrap" tabindex="0"><table><thead><tr><th scope="col">场景</th><th scope="col">建议处理及验收点</th></tr></thead><tbody>
   <tr><td>两项都不做</td><td>从「今天」或评估页直接开练。单个 AI 动作只计实际次数并生成普通训练报告。即使同日完成四个标准动作也不建立首评记录。</td></tr>
   <tr><td>查看后返回</td><td>从评估报告返回时仍可见 1/2 或 2/2，查看另一项或直接开练都不提交计划。返回已提交的报告也不取消申请。</td></tr>
+<tr><td>只保存健康档案</td><td>不生成报告、待办或场次，双设备门店进度不增加。再次进入练前评估可直接查看准备页。</td></tr>
+<tr><td>体测大纲已生成或已审核</td><td>手机仍可凭有效体测报告申请夸父计划。两个业务的教练待办按类型分开，任何一方的确认都不替代另一方。</td></tr>
+<tr><td>设备上传新报告</td><td>只归档。未申请时更新可用依据，已申请时保持原申请快照，不另发待办。</td></tr>
   <tr><td>先练后评</td><td>保存一次独立 AI 动作训练，首页引导收起。「我的计划」仍有去评估入口，「健康与评估」仍可主动进入，评估进度保持 0/2。</td></tr>
   <tr><td>访客试练</td><td>访客体验不入会员基准档案。</td></tr>
   <tr><td>首评缺项或中断</td><td>只保留实测结果。无有效动作基线时不计入进度。有有效体测仍可依据体测生成。</td></tr>

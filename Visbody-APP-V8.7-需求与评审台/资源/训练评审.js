@@ -2536,8 +2536,8 @@ const reportDetails={
  },
  'report-assessment':{
    title:'首次评估',scene:'reportAssessment',
-   intent:'正文与日常训练报告共用布局、顺序和字段。顶部「训练报告」旁显示「首次评估」标签，底部显示训练评估对应的计划操作。',
-   rules:['标准版依次为站姿夹背拉、站姿推举、单臂斜拉、仰卧脚踏，各 1 组。单臂斜拉在第 1 组分别记录左右结果，两侧都有效才计该项完成。','组次、AI 评分、复盘、设备指标和缺项均按日常报告规则显示。四项均通过且单臂斜拉两侧有效才计入动作基线。由会员点击底部按钮生成首份夸父计划并发给教练确认。有效报告底部显示「生成我的训练计划」，下方提示「教练确认后，你会收到第 1 周的训练计划。」左上角可返回训练评估页或报告来源页。返回保留报告，不生成计划。'],
+   intent:'正文与日常训练报告共用布局、顺序和字段。顶部「训练报告」旁显示「首次评估」标签，底部可前往手机申请页或查看计划状态。',
+   rules:['标准版依次为站姿夹背拉、站姿推举、单臂斜拉、仰卧脚踏，各 1 组。单臂斜拉在第 1 组分别记录左右结果，两侧都有效才计该项完成。','组次、AI 评分、复盘、设备指标和缺项均按日常报告规则显示。四项均通过且单臂斜拉两侧有效才计入动作基线。有效报告点「前往生成夸父计划」只返回申请页。会员核对依据后点「生成夸父训练计划」才送审。已有申请时可查看状态。返回不创建申请。'],
    errors:['动作或某一侧缺测时保留已有值并显示缺测状态。组内只有一次可比、同分或缺实录时，应用通用复盘回退规则。'],
    related:['loop-motion','首次评估的动作配置、数据与有效条件']
  },
@@ -2943,7 +2943,7 @@ const enrollmentScenes=[
 ];
 const directScenes={
  'loop-outline':enrollmentScenes,
- 'loop-motion':[['标准版 · 首次评估报告','reportAssessment'],['练前评估先完成','enrollmentMotionFirst']],
+ 'loop-motion':[['练前评估 · 填档与准备','enrollmentMotionOnlyVenue'],['标准版 · 首次评估报告','reportAssessment'],['练前评估先完成','enrollmentMotionFirst']],
  'loop-report':[['训练报告','reportCustom']],
  ...Object.fromEntries(Object.entries(reportDetails).map(([id,{title,scene,examples=[]}])=>[id,[[title,scene],...examples]]))
 };
