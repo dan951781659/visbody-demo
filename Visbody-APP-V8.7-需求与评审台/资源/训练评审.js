@@ -2204,198 +2204,203 @@ const moduleSpecs = {
     ]
   },
   "profiledata": {
-    "story": "作为会员，我想在「我的」快速看最近 7 天练了几次、练了多久，并与上一个 7 天比较。",
+    "story": "从「我的」进入训练统计。从「训练」快速找到刚练完的场次。",
     "rules": [
-      "「用户数据」沿用旧版最近 7 天训练统计口径。四项依次为近7日训练、累计时长、训练容量、消耗热量。",
-      "本期含今天和前 6 个本地自然日，上期为紧邻的前 7 天。按本地开练日期归档；同日多场逐场计数。时长、容量、热量取对应单场已保存结果。",
-      "累计时长不足 1 小时按分钟，达到 1 小时按小时，最多一位小数。容量按当前项目单位 kg 显示，最多一位小数；热量按整数 kcal 显示。",
-      "次数环比展示场次差；时长差不足 1 分钟显示持平，不足 1 小时按四舍五入的整数分钟，达到 1 小时按小时。容量和热量与上期比较百分比，最多一位小数。上期为零、本期大于零显示新增，两期相等显示持平。",
-      "「最近训练」沿用旧版记录卡。左侧图标旁第一行显示训练名称，例如「自由训练 · 普拉提」；第二行显示本地开练时间 YYYY/MM/DD HH:mm 和训练时长 HH:mm:ss。旧记录沿用已有时间。右侧显示该场报告的消耗热量（kcal）与详情箭头。标题统一为「类别 · 名称」。计划训练取计划名称，跟练训练取跟练课程名称。自定义课程直接开练或预约后开练均显示「自定义课程 · 课程名」。",
-      "最近训练按记录时间倒序最多展示 3 场，独立于 7 天统计窗口。点整张记录卡打开本场报告，点「全部记录」进入训练历史。"
+      "「我的」按顺序显示会员信息、体测记录、健康与评估、账号与设置。体测记录最多展示最近 4 份，点击查看该份报告。「健康与评估」保留健康档案和门店支持的评估入口。",
+      "「账号与设置」首项为「训练统计」，右侧标注「周 / 月」。点击默认打开本周。「我的」首页不展示滚动 7 天统计或最近训练，设置页不重复放训练记录入口。",
+      "「训练」首页底部显示「最近训练」，取全部训练记录按开练时间倒序的前 3 条，含首次评估、动作复测。少于 3 条按实际数量展示。点「全部记录」直接查历史。",
+      "「今天」身体年表、最近训练、统计明细、全部记录共用同一次保存的报告。打开历史报告只读，不提交夸父申请。体测报告不混入训练列表。"
     ],
     "flow": [
       {
-        "title": "查看最近 7 天数据",
-        "entry": "底部导航 · 我的",
-        "action": "查看用户数据及与上一周期的比较。",
-        "result": "展示四项既有指标及环比。日期仍按最近 7 个自然日计算。"
+        "title": "看统计",
+        "entry": "我的 → 账号与设置",
+        "action": "点「训练统计」。",
+        "result": "显示本周汇总、趋势及本期记录，可切月或查全部记录。"
       },
       {
-        "title": "打开最近一场报告",
-        "entry": "我的 · 最近训练",
-        "action": "点击一张记录卡。",
-        "result": "进入这一场报告。卡片仍按名称、记录时间、时长和消耗热量排列。"
-      },
-      {
-        "title": "查阅更早的训练",
-        "entry": "最近训练 · 全部记录",
-        "action": "点「全部记录」打开「全部训练记录」。",
-        "result": "跳到历史页面，首页仍按原最近 7 天口径显示。"
+        "title": "回看单场",
+        "entry": "训练 → 最近训练",
+        "action": "点一条记录，查看后返回。",
+        "result": "打开该次保存的报告。返回保留原列表位置。"
       }
-    ],
-    "errors": [
-      [
-        "缺少上一周期数据",
-        "本期数值可用时照常显示。上期缺失则隐藏环比，明确返回 0 时按零基数规则显示。",
-        "仅展示本期指标"
-      ]
     ],
     "tests": [
       [
-        "跨周窗口",
-        "今天周一，上周日保存了两场",
-        "打开我的",
-        "两场均计入最近 7 天。切换历史页周期不影响该统计。"
+        "入口唯一",
+        "已有训练和体测记录",
+        "打开「我的」并查看设置",
+        "体测与训练分开。账号与设置只有一个训练统计入口。"
       ],
       [
-        "容量与热量的零基数",
-        "上期容量、热量均为 0，本期两者大于 0",
-        "查看环比",
-        "两项均显示上升及新增。"
-      ],
-      [
-        "旧版显示精度",
-        "仅一场，时长 177 秒、容量 157.1 kg、热量 9 kcal；上期无训练",
-        "打开我的",
-        "显示 1 次、3 分钟、157.1 kg、9 kcal。"
-      ],
-      [
-        "起止边界",
-        "今天之前第 6 天和第 7 天各一场",
-        "查看本期与环比",
-        "前者属于本期，后者属于上期。"
-      ],
-      [
-        "恢复旧版记录卡",
-        "有一条自由普拉提记录，记录时间为 2026/12/04 18:16，时长 177 秒，热量 9 kcal",
-        "打开「我的」",
-        "显示「自由训练 · 普拉提」，下方「2026/12/04 18:16 · 00:02:57」，右侧「9 kcal」；点击可看该场报告。"
-      ],
-      [
-        "上期数据缺失",
-        "本期有已知数据，接口没有返回上期",
-        "打开「我的」用户数据",
-        "展示本期四项数值，隐藏环比；上期返回零时仍按零基数处理。"
-      ],
-      [
-        "自定义课程标题",
-        "直接和通过课程预约各训练一次「肩背力量」",
-        "打开「我的」查看最近训练",
-        "两场标题均为「自定义课程 · 肩背力量」，点开对应各自的报告。"
+        "最近训练",
+        "同日保存 4 场",
+        "查看训练首页底部并点全部记录",
+        "首页展示最近 3 条，全部记录可见 4 条。"
       ]
     ],
     "normalStates": [
       [
-        "当前周期没有训练",
-        "本期四项显示零，仍按已有上一期统计显示比较。"
-      ],
-      [
-        "报告未提供时长或热量",
-        "记录卡对应一项显示「—」。实际为 0 kcal 时显示 0 kcal。"
+        "没有训练记录",
+        "「最近训练」显示「暂无训练记录」。统计和全部记录入口可用。"
       ]
     ],
     "related": [
       [
         "history",
-        "全部训练记录"
-      ]
-    ]
-  },
-  "history": {
-    "story": "从「我的 → 最近训练 → 全部记录」查看历史训练、周期统计和单场报告。",
-    "rules": [
-      "默认显示「周」。周查看连续 7 个本地自然日并和前 7 日对比，月查看自然月并与前一自然月对比。「周」「月」展示训练次数、累计时长、容量与消耗热量以及可用趋势。",
-      "「全部」按实际开练日期分组，日期和同日记录均倒序。类型筛选依次为「全部训练」「计划训练」「自由训练」「跟练训练」「自定义课程」。类型栏可横滑，日期按钮保留在右侧。选中类型后可同时按日期筛选。",
-      "「最近训练」与「全部训练记录」使用相同的「类别 · 名称」标题。计划场次以外的记录按本场的开练来源归类，取开练时保存的名称，后续改名不回写历史。各场只归一个类型。",
-      "训练类型用于筛选来源。周／月图表和月历颜色继续按力量、普拉提、有氧等训练内容区分。",
-      "按开练当地日期归档，跨午夜保存仍归开练当天。点记录进入本场训练报告。每场已保存的训练只展示一次。",
-      "月历每天最多显示最近 3 场的颜色圆点，颜色按主要训练内容区分。点击有记录的日期查看当天卡片。同日倒序显示。",
-      "容量和热量按有有效值的训练逐场累加。容量柱按日期和主要训练场景堆叠。每日折线取当天有容量各场的算术平均。当天有训练但容量全部缺失时断开折线，没训练时为 0。AI 趋势按天平均有效 AI 动作分，缺评分的日期留空，整个周期无分时显示「暂无 AI 动作评分」。"
-    ],
-    "classification": [
-      [
-        "计划训练",
-        "从计划场次开练。取本场保存的计划名称。旧记录没有计划名称时保留历史训练名。",
-        "计划训练 · 背部与肩胛稳定"
-      ],
-      [
-        "自由训练",
-        "从自由训练入口开练。取本场自由训练模式名称。",
-        "自由训练 · 普拉提"
-      ],
-      [
-        "跟练训练",
-        "从动作跟练开练时取保存的跟练课程名称。从动作库直接跟练单个动作时取动作名称。",
-        "跟练训练 · 有氧燃脂"
-      ],
-      [
-        "自定义课程",
-        "直接开练和预约后开练都取本场保存的自定义课程名称。",
-        "自定义课程 · 肩背力量"
-      ]
-    ],
-    "flow": [
-      {
-        "title": "看周期统计",
-        "entry": "全部训练记录 · 周／月",
-        "action": "切换周期。月视图可点日历日期看当天记录。",
-        "result": "查看当期统计和趋势。"
-      },
-      {
-        "title": "按类型和日期查看报告",
-        "entry": "全部训练记录 · 全部",
-        "action": "选择类型，按需选日期，再点一条记录。",
-        "result": "列出满足条件的训练，打开对应的本场报告。"
-      }
-    ],
-    "normalStates": [
-      [
-        "官方跟练另存为个人课程",
-        "从官方课程开练记为跟练训练，从另存后的个人课程开练记为自定义课程。"
-      ],
-      [
-        "预约与计划同日同名",
-        "课程预约与计划各按实际开练来源归类，分别保留记录。"
-      ],
-      [
-        "旧记录来源不明确",
-        "「全部训练」保留原名称及报告。能确认旧类型的记录归入对应筛选。"
+        "训练统计与记录"
       ]
     ],
     "errors": [
       [
-        "所选周期或筛选没有记录",
-        "保留当前筛选，可调整类型或日期。",
+        "训练记录加载失败",
+        "保留上次可用列表和统计入口，重试时只查询当前会员。",
+        "训练记录暂未加载，请重试"
+      ]
+    ]
+  },
+  "history": {
+    "story": "按周或月看训练量、AI 本节均分和左右力量。向下浏览本期记录，或直接查找任意一场的报告。",
+    "rules": [
+      "周期按开练当地日期划分。本周为周一至周日，本月为 1 日至月末。跨午夜归开练日。左右箭头逐期翻看，最早一期和当前期分别禁用向前、向后。点击本周或本月回到当前周期。未来场次不计。",
+      "统计范围为当前会员已保存的日常训练，同一训练会话只算一次。同日多场分别计数。提前结束且成功保存也计 1 次，只累计实练。未保存、保存失败、未达到保存条件、仅预约、跳过和漏练不计。首次评估和动作复测只列记录，不参与次数、汇总、评分或趋势。体测只进体测记录。",
+      "本期记录按日期分组，日期和同日记录均倒序。行内显示「类别 · 名称」、开练时间、有效时长和热量，有缺项就省略该字段。以开练时保存的来源和名称为准，后续改名不回写。点记录打开原报告，返回保留周期、筛选和滚动位置。",
+      "统计页右上角和训练首页「最近训练」的「全部记录」均打开同一列表，默认全部日期和类型。横滑类型栏筛选，右侧日历可叠加单日条件。清除日期保留类型，选「全部」保留日期。列表不重复展示统计。"
+    ],
+    "classification": [
+      [
+        "计划训练",
+        "官方计划或夸父计划的实际场次，取计划名称。",
+        "计划训练 · 背部与肩胛稳定"
+      ],
+      [
+        "自由训练",
+        "力量、有氧、普拉提取模式名。独立 AI 动作显示动作名。",
+        "自由训练 · AI 动作 · 单臂斜拉"
+      ],
+      [
+        "跟练训练",
+        "取本场跟练课程或直接跟练的动作名称。",
+        "跟练训练 · 有氧燃脂"
+      ],
+      [
+        "自定义课程",
+        "模板直接开练或预约后开练，均取当次课程名。",
+        "自定义课程 · 肩背力量"
+      ],
+      [
+        "评估",
+        "取 MotionStation 评估会话类型，仅列出已生成报告的首次评估或动作复测。普通 AI 训练不作为评估。",
+        "评估 · 动作复测"
+      ]
+    ],
+    "flow": [
+      {
+        "title": "按周期查单场",
+        "entry": "我的 → 训练统计",
+        "action": "选择周期，点有训练的柱，点一条记录。",
+        "result": "定位对应日期并打开单场报告。"
+      },
+      {
+        "title": "按类型和日期查找",
+        "entry": "训练 → 最近训练 → 全部记录",
+        "action": "选择「自定义课程」，再选日期。",
+        "result": "仅列该日保存的自定义课程。清除日期可回看所有自定义课程。"
+      }
+    ],
+    "normalStates": [
+      [
+        "只有评估",
+        "训练 0 次，其他汇总显示「—」，评估保留在本期记录。"
+      ],
+      [
+        "无评分或无双侧数据",
+        "对应显示「本期暂无 AI 评分」或「本期暂无双侧力量数据」。"
+      ],
+      [
+        "旧记录缺字段",
+        "未知类型只进入全部，缺开练时间使用已存记录日期。日期也缺失则排在全部末尾，不入周期统计。"
+      ]
+    ],
+    "errors": [
+      [
+        "没有匹配记录",
+        "保留筛选，允许清除日期或切换类型。",
         "暂无训练记录"
       ],
       [
-        "历史查询失败",
-        "保留上次可用结果，可重试。",
+        "查询失败",
+        "保留原结果和筛选，允许重试。",
         "训练记录暂未加载，请重试"
       ]
     ],
     "tests": [
       [
-        "来源分类",
-        "准备一场计划训练、一场普拉提自由训练、一场官方跟练，以及直接和预约的两场自定义课程",
-        "依次看最近训练与全部训练记录，切换类型",
-        "两场自定义课程都显示「自定义课程 · 课程名」，计划和跟练各自归类。"
+        "次数与跨日",
+        "周日跨午夜保存 1 场，周一另存 1 场、放弃 1 场、完成评估 1 次",
+        "查看周一所在周",
+        "训练 1 次。本期记录含训练和评估各 1 条，跨午夜场次归上周。"
       ],
       [
-        "旧记录与跨日",
-        "有一条无法识别来源的旧记录，另一场训练跨午夜保存",
-        "查看全部训练并按日期查询",
-        "旧记录显示原名称。跨日训练只在开练当天出现一次。"
+        "月末",
+        "31 日保存训练，另有 29 日的记录",
+        "点月末一柱",
+        "29–31 日共计 2 次，定位 31 日。"
+      ],
+      [
+        "均分",
+        "四场本节分数为 90、缺失、85、86，上周均分 85",
+        "查看本节分数 · 平均",
+        "本周 87，3 / 4 次，比上周 +2。"
+      ],
+      [
+        "左右力量",
+        "同日两场双侧做功分别为 60 / 40 J 与 120 / 180 J",
+        "查看当日趋势",
+        "左侧 180 ÷ 400 = 45%，右侧 55%。"
+      ],
+      [
+        "记录去重",
+        "同一报告重复同步并从不同入口查看",
+        "打开本期记录和全部记录",
+        "每个列表各出现一次，均打开同一报告。"
       ]
     ],
     "related": [
       [
         "profiledata",
-        "我的 · 训练数据"
+        "我的 · 训练统计入口"
       ],
       [
         "loop-report",
         "训练报告"
+      ]
+    ],
+    "ruleTables": [
+      [
+        "汇总与趋势",
+        [
+          "指标",
+          "取数与展示"
+        ],
+        [
+          [
+            "汇总",
+            "四项依次为训练次数、时长（h）、容量（t）、卡路里（kcal）。取每场报告的有效实际时长、容量和消耗，先分别累加再换算。秒除以 3600，kg 除以 1000，热量保持 kcal。最多显示一位小数，正数小于 0.1 显示「<0.1」。缺失、负数、非有限值逐项排除，整项缺失显示「—」，实测为 0 保留 0。部分缺项时说明仅汇总已记录数据。"
+          ],
+          [
+            "次数",
+            "训练次数柱状图按本地开练日计。周视图一天一柱，月视图按 1–7、8–14、15–21、22–28、29 日至月末分段，平年 2 月无末段。空段不显示数值。点击有训练的柱定位该段最近一个训练日的记录。"
+          ],
+          [
+            "本节均分",
+            "本节分数 · 平均取报告页首 0 至 100 的有效整场分。每场权重相等，按有分场次求平均并四舍五入取整，同时显示有分场数 / 本期训练数。混合课程和独立 AI 动作有本节分数才计入。缺分不计零，不跨场混合动作分。比上周或上月为两期展示均分之差，任一期无分时隐藏差值。"
+          ],
+          [
+            "左右力量",
+            "左右力量 · 趋势与次数图同一时间分段，蓝左橙右。编排训练累计有效组的两侧线绳拉出做功，设备自由训练取同批有效区间的双侧做功。分段内先求左右各自总做功，再算左侧百分比并四舍五入，右侧取 100 减左侧。单侧、缺一侧、双侧合计为零、仅有旧比例时跳过该样本。没有有效数据的分段省略。不得平均各场百分比或补成 50∶50。"
+          ]
+        ]
       ]
     ]
   },
@@ -2479,8 +2484,8 @@ const moduleSpecs = {
   }
 };
 const overviews = {"app":{"title":"APP 训练需求概述","goal":"会员选择课程后，可在已连接的设备上训练。结束时由用户决定保存或放弃，日历、个人记录与肌群统计遵从同一结算结果。","roles":"会员使用手机；本人专属设备执行指令并保留设备记录；运营发布官方课程和推荐计划，会员也可维护自定义课程。首份计划及首次评估见「夸父相关」。","scope":"本轮覆盖训练 Banner、动作跟练、肌肉、自定义课程、推荐计划、加入计划、动作库及训练日历。","contracts":["开始一份课程即建立独立场次。离开手机仍可接回设备上正在进行的同一场。","训练保存后只记实练，本场显示「已训练」，仅可回看。未保存不计进度，当天可重新开练。已确认的不适独立保留。","保存的记录保留实际训练结果和原定目标。汇总以已保存场次为准。"],"handoff":"运营发布课程版本 → APP 获取已发布快照 → 开始时固定本场内容 → 设备记录训练结果 → 按保存决定进入报告和统计。"},"admin":{"title":"后台管理需求概述","goal":"管理员编排公共课程并发布，会员从 App 动作跟练查看同一份内容并开始。","roles":"管理员编辑、发布与下架公共课程。会员浏览和执行已发布课程。","scope":"管理员在「动作跟练」编排公共训练课程，配置运营专用动作，管理 APP 跟练卡片的顺序、发布和下架。","contracts":["同一份课程直接决定 App 卡片和详情。","普通会员可在已发布课程和对应训练记录中查看运营专用动作，个人课程不能新增这些动作。","已进入训练确认的场次使用当时的课程快照。"],"handoff":"创建课程 → 编排动作与逐组参数 → 发布到 App → 会员查看详情并开始"}};
-const pages=[{"id":"home","group":"训练总览","title":"训练首页","intent":"选择今天要做的训练，区分安排、独立开练和跟练内容。"},{"id":"follow","group":"训练总览","title":"动作跟练详情","intent":"直接使用管理员发布的训练课程，查看动作和组数后开练。"},{"id":"library","group":"训练总览","title":"动作库","intent":"用户可从类别找到动作，判断所需器材与记录方式，再独立开练。"},{"id":"templates","group":"安排与准备","title":"自定义课程","intent":"以一份课程启动一次训练；课程可以复用，每次开练都有新的场次。"},{"id":"plans","group":"安排与准备","title":"我的计划","intent":"查看计划来源、加入时间和排期，管理已采纳的夸父计划与已加入的推荐计划。"},{"id":"schedule","group":"安排与准备","title":"训练日历","intent":"按日期查看计划、课程预约和实际训练记录。"},{"id":"confirm","group":"安排与准备","title":"计划执行","intent":"在开练前查看所属计划、场次状态和当次课程。"},{"id":"prep","title":"开练与安装示意","group":"安排与准备","intent":"先进控制页设置负荷，手动播放开练。后续安装示意变化时提供提醒。"},{"id":"free","group":"训练执行","title":"自由训练设置","intent":"本人上机后选择自由训练模式，设置设备能力范围内的参数再开练。"},{"id":"device","group":"训练执行","title":"设备训练","intent":"一人一机。手机发送控制指令，用户可以在设备上继续训练，设备保留训练事实。"},{"id":"settle","group":"训练执行","title":"结束与同步","intent":"明确区分离开遥控器、结束保存和结束不保存。"},{"id":"loop-report","group":"训练结果","title":"训练报告","intent":"查看本场训练概况、动作和逐组数据。"},{"id":"profiledata","group":"训练结果","title":"我的 · 训练数据","intent":"沿用旧版 7 天统计与「最近训练」记录卡，支持查看课程与计划产生的训练记录。"},{"id":"history","group":"训练结果","title":"训练记录","intent":"按实际训练日期回看单次报告、来源、完成情况及可用指标。"},{"id":"muscle","group":"训练总览","title":"肌肉模块","intent":"回顾选定周期内，哪些肌群在已保存的训练中出现，以及出现得有多频繁。"},{"id":"loop-load","group":"训练流程","title":"组间负重建议","intent":"按本组反馈显示实际的下一组阻力，会员确认后再同步设备。"},{"id":"loop-discomfort","group":"训练流程","title":"不适反馈与恢复核对","intent":"组间反馈支持多选部位，查看受影响动作与会员、教练双确认流程。"}];
-const variants={'loop-load':['同一动作下一组','即将换动作'],'loop-discomfort':['组间反馈 · 有点疼','组间反馈 · 明显疼','组间反馈 · 疼 · 肿','不足 1 分钟 · 结束确认','可以保存 · 结束确认','中途结束并保存 · 训练报告','首次申请恢复','等教练确认','继续暂缓 · 再次申请','开练分流 · Flutter','退出不保存 · 不适复核'],prep:['首个动作待开始','换动作提醒'],home:['训练首页','切换今日场次','没有训练安排','今天 · 计划 Banner'],recommended:['推荐计划入口','推荐计划详情','加入计划 · 选择训练日','全部训练 · 计划'],follow:['动作跟练详情','动作详情弹窗','编辑官方课程副本'],library:['首页预览','全部动作','我的收藏','动作详情','首页 AI 入口'],templates:['自定义课程','个人课程详情','训练日历 · 预约／取消'],plans:['我的计划','已加入推荐计划','夸父生成计划'],schedule:['训练日历','同日多来源 · 跳转'],confirm:['今日计划执行','独立课程详情','过期未训练'],free:['力量','普拉提','有氧'],device:['训练控制','连接的设备','扫码连接'],settle:['训练不足 1 分钟','已保存报告'],profiledata:['我的 · 训练数据'],history:['周 · 训练统计','单次报告','坐姿划船 · 逐组明细','月 · 训练日历','全部训练记录','自定义课程筛选'],muscle:['本周','30 天','90 天','全部','部位详情 · 30 天'],publish:['入口管理','课程管理','发布记录']};
+const pages=[{"id":"home","group":"训练总览","title":"训练首页","intent":"选择今天要做的训练，区分安排、独立开练和跟练内容。"},{"id":"follow","group":"训练总览","title":"动作跟练详情","intent":"直接使用管理员发布的训练课程，查看动作和组数后开练。"},{"id":"library","group":"训练总览","title":"动作库","intent":"用户可从类别找到动作，判断所需器材与记录方式，再独立开练。"},{"id":"templates","group":"安排与准备","title":"自定义课程","intent":"以一份课程启动一次训练；课程可以复用，每次开练都有新的场次。"},{"id":"plans","group":"安排与准备","title":"我的计划","intent":"查看计划来源、加入时间和排期，管理已采纳的夸父计划与已加入的推荐计划。"},{"id":"schedule","group":"安排与准备","title":"训练日历","intent":"按日期查看计划、课程预约和实际训练记录。"},{"id":"confirm","group":"安排与准备","title":"计划执行","intent":"在开练前查看所属计划、场次状态和当次课程。"},{"id":"prep","title":"开练与安装示意","group":"安排与准备","intent":"先进控制页设置负荷，手动播放开练。后续安装示意变化时提供提醒。"},{"id":"free","group":"训练执行","title":"自由训练设置","intent":"本人上机后选择自由训练模式，设置设备能力范围内的参数再开练。"},{"id":"device","group":"训练执行","title":"设备训练","intent":"一人一机。手机发送控制指令，用户可以在设备上继续训练，设备保留训练事实。"},{"id":"settle","group":"训练执行","title":"结束与同步","intent":"明确区分离开遥控器、结束保存和结束不保存。"},{"id":"loop-report","group":"训练结果","title":"训练报告","intent":"查看本场训练概况、动作和逐组数据。"},{"id":"profiledata","group":"训练结果","title":"我的 · 训练统计入口","intent":"从账号与设置进入统计，从训练首页查看最近训练。"},{"id":"history","group":"训练结果","title":"训练统计与记录","intent":"按周或月查看训练量、平均本节分数和左右力量，从记录打开单场报告。"},{"id":"muscle","group":"训练总览","title":"肌肉模块","intent":"回顾选定周期内，哪些肌群在已保存的训练中出现，以及出现得有多频繁。"},{"id":"loop-load","group":"训练流程","title":"组间负重建议","intent":"按本组反馈显示实际的下一组阻力，会员确认后再同步设备。"},{"id":"loop-discomfort","group":"训练流程","title":"不适反馈与恢复核对","intent":"组间反馈支持多选部位，查看受影响动作与会员、教练双确认流程。"}];
+const variants={'loop-load':['同一动作下一组','即将换动作'],'loop-discomfort':['组间反馈 · 有点疼','组间反馈 · 明显疼','组间反馈 · 疼 · 肿','不足 1 分钟 · 结束确认','可以保存 · 结束确认','中途结束并保存 · 训练报告','首次申请恢复','等教练确认','继续暂缓 · 再次申请','开练分流 · Flutter','退出不保存 · 不适复核'],prep:['首个动作待开始','换动作提醒'],home:['训练首页','切换今日场次','没有训练安排','今天 · 计划 Banner'],recommended:['推荐计划入口','推荐计划详情','加入计划 · 选择训练日','全部训练 · 计划'],follow:['动作跟练详情','动作详情弹窗','编辑官方课程副本'],library:['首页预览','全部动作','我的收藏','动作详情','首页 AI 入口'],templates:['自定义课程','个人课程详情','训练日历 · 预约／取消'],plans:['我的计划','已加入推荐计划','夸父生成计划'],schedule:['训练日历','同日多来源 · 跳转'],confirm:['今日计划执行','独立课程详情','过期未训练'],free:['力量','普拉提','有氧'],device:['训练控制','连接的设备','扫码连接'],settle:['训练不足 1 分钟','已保存报告'],profiledata:['我的 · 训练统计入口'],history:['周 · 训练统计','单次报告','坐姿划船 · 逐组明细','月 · 训练统计','全部训练记录','自定义课程筛选'],muscle:['本周','30 天','90 天','全部','部位详情 · 30 天'],publish:['入口管理','课程管理','发布记录']};
 const $=id=>getElement(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const loopPages=new Map(Array.from(templates.querySelectorAll('template[data-loop]'),item=>[item.dataset.loop,item]));
 const rulePanels=new Map(Array.from(templates.querySelectorAll('template[data-rule-panel]'),item=>[item.dataset.rulePanel,item]));
@@ -2580,8 +2585,8 @@ const kuafuLinks=[
 ];
 const liveRuleViews={
  'loop-training-start':{module:'training-start',states:['动作级暂缓','全局暂缓','无生效限制','局部暂缓与恢复']},
- 'loop-kuafu-cycle':{module:'kuafu-cycle',states:['四周联动','首周复测换计划','确认后新增训练限制']},
- 'loop-week2':{module:'kuafu-week-two',states:['今天 · 新建议','教练已确认 · 会员未接受','证据不足','会员已查看 · 尚未处理','等待教练确认','到期自动关闭','接受建议 · 仅改未开练场次']},
+ 'loop-kuafu-cycle':{module:'kuafu-cycle',states:['四周联动','首周复测换计划','委托后新增训练限制']},
+ 'loop-week2':{module:'kuafu-week-two',states:['今天 · 新建议','教练确认 · 已生效','证据不足','会员已查看 · 尚未处理','等待教练确认','到期自动关闭','教练确认 · 已开练场次不变','调整详情 · 选择处理方式','教练暂不通过','已过第 2 周','已无适用场次','会员暂不调整','会员直接接受']},
  'loop-week4':{module:'kuafu-week-four',states:['结案 · 复测建议','详情 · 去复测或不再提醒','第 4 周阶段总结','暂无训练记录','今天 · 已关闭提醒']},
 };
 const groupOverviewIds={'训练总览':'training-checklist','安排与准备':'setup-overview','训练执行':'execution-overview','训练结果':'results-overview'};
@@ -2602,22 +2607,21 @@ const screenLayouts={
  free:'从训练首页选择力量、普拉提或有氧后进入设置页。中间布局显示相应阻力、弹簧或档位，底部提供开始操作。',
  device:'设备页显示连接对象和状态。训练控制顶部是设备状态和当前动作，中央控制阻力等参数，底部处理开始、暂停和结束。',
  settle:'结束确认面板显示训练时长与保存、放弃、继续的选项。保存成功后进入本场报告，展示已保存的结果。',
- profiledata:'头像与概况在上，之后是最近七天的训练统计、最近训练和体测记录。',
- history:'顶部沿用「周／月／全部」。周、月保留训练次数、时长、容量、消耗和趋势，月视图保留训练日历。「全部」在类型和日期筛选下按天展示卡片。卡片标题为「类别 · 名称」，下方是开练时间和时长，右侧显示消耗热量。',
+ profiledata:'会员信息、体测记录、健康与评估、账号与设置依次排列。账号与设置首项为「训练统计」。',
+ history:'训练统计按周、月展示四项汇总、训练次数、本节均分、左右力量趋势与本期记录。右上角进入全部记录，可按类型和日期筛选。',
  muscle:'肌肉模块上方是周期筛选与训练汇总，左侧人体热图，右侧九个部位列表。详情顶部可切换部位、周期与起止日期，下方显示计数和对应训练。',
  entries:'顶部显示课程管理与新增入口，下面是筛选、课程表和上架／展示操作。',
  builder:'上方为课程基本信息，下方为动作编排与逐组参数，底部放保存和发布操作。',
  versions:'版本列表显示发布记录和状态，选中版本可核对版本详情。',
 };
 const online=location.protocol==='http:'||location.protocol==='https:';
-const localHost=['127.0.0.1','localhost','[::1]'].includes(location.hostname);
-const hosted=online&&!localHost;
+const hosted=online;
 const publishedPreview='https://wangkellen.github.io/visbody-training-review/';
 let active='muscle',variant=0,tab=0,rulePage=active,timer=null,readyMark=null;
-const localFlutter='http://127.0.0.1:8811/';
-const memberPreview=new URL(hosted?'training-web/index.html':localFlutter,publishedPreview);
-const coachPreview=new URL('coach/index.html',hosted?publishedPreview:localFlutter);
-const appStates=id=>id==='history'?['周 · 训练统计','月 · 训练日历','全部训练记录','自定义课程筛选']:variants[id];
+const previewRoot=online?new URL('../预览/',documentURL):new URL(publishedPreview);
+const memberPreview=new URL('training-web/index.html',previewRoot);
+const coachPreview=new URL('coach/index.html',previewRoot);
+const appStates=id=>id==='history'?['周 · 训练统计','月 · 训练统计','全部训练记录','自定义课程筛选']:variants[id];
 const previewVariant=(id,v)=>id==='history'?[0,3,4,5][v]:v;
 const flutterUrl=(module,variant=0)=>{
  const href=new URL(memberPreview);
@@ -2625,14 +2629,14 @@ const flutterUrl=(module,variant=0)=>{
  return href.href;
 };
 const url=(id,v)=>side==='admin'?new URL('动作跟练后台演示.html#/'+moduleSpecs[id].paths[v],documentURL).href:flutterUrl(id,previewVariant(id,v));
-if($('appPreviewLink'))$('appPreviewLink').href=hosted?new URL('?module=app-preview&static=1',memberPreview):localFlutter;
+if($('appPreviewLink'))$('appPreviewLink').href=new URL('?module=app-preview&static=1',memberPreview);
 const appPages=pages.filter(p=>p.id!=='publish');
 const adminPages=Object.entries(moduleSpecs).filter(([,m])=>m.paths).map(([id,m])=>({id,title:m.title,intent:m.desc,group:'内容运营'}));
 const coachScenes={
  workbench:[['健身房工作台','gym'],['无待办','empty']],
  members:[['会员档案','member']],
- 'first-plan':[['同名会员待办','enrollment'],['会员 VB1042','enrollment',{member:'member-1042'}],['会员 VB2076','enrollment',{member:'member-2076'}]],
- 'week-two-review':[['等待教练确认','weekTwo',{v:'4'}],['到期自动关闭','weekTwo',{v:'5'}]],
+ 'first-plan':[['同名会员待办','enrollment'],['会员 VB1042','enrollment',{member:'member-1042'}],['会员 VB2076','enrollment',{member:'member-2076'}],['报告归属异常','enrollment',{member:'member-1042',mismatch:'1'}],['双评估 · 待审','enrollment',{member:'member-1042',basis:'both'}]],
+ 'week-two-review':[['等待教练确认','weekTwo',{v:'4'}],['已确认并生效','weekTwo',{v:'1'}],['到期自动关闭','weekTwo',{v:'5'}],['教练暂不通过','weekTwo',{v:'8'}],['已过第 2 周','weekTwo',{v:'9'}],['已无适用场次','weekTwo',{v:'10'}],['已开练场次不变','weekTwo',{v:'6'}]],
  recovery:[['恢复申请','recovery'],['不适跟进','recovery',{resume:'609'}]]
 };
 const lists={app:appPages,admin:adminPages};
@@ -2664,7 +2668,7 @@ function resultLinks(){
      :'<details class="navfolder report-nav" data-group="'+esc(name)+'" '+(collapsedGroups.has(name)?'':'open')+'>'+
        '<summary>'+esc(name)+'</summary><div class="folderlinks">'+(parent?navlink(parent,'报告一览'):'')+
       ids.map(id=>navlink(id,reportDetails[id].title)).join('')+'</div></details>'),
-   navlink('profiledata','我的 · 训练数据'),navlink('history','训练记录')
+   navlink('profiledata','我的 · 训练统计入口'),navlink('history','训练统计与记录')
  ];
 }
 function moduleLinks(){
@@ -2790,7 +2794,7 @@ function rules(){
  const m=specFor(p.id);
  $('group').textContent=names[side]+' / 功能详细设计';$('title').textContent=p.title;
  $('purpose').textContent=p.intent;
- const labels=p.id==='loop-report'?['界面布局','通用规则','交互流程','异常处理','查验场景']:['界面布局','功能设计','交互流程','异常处理'];query('.tabs').innerHTML=labels.map((t,i)=>`<button class="${tab===i?'on':''}" aria-pressed="${tab===i}" data-tab="${i}">${t}</button>`).join('');
+ const labels=p.id==='loop-report'?['界面布局','通用规则','交互流程','异常处理','查验场景']:['界面布局','功能设计','交互流程','异常处理',...(['profiledata','history'].includes(p.id)?['查验场景']:[])];query('.tabs').innerHTML=labels.map((t,i)=>`<button class="${tab===i?'on':''}" aria-pressed="${tab===i}" data-tab="${i}">${t}</button>`).join('');
  let html;
  if(tab===0){
   html='<h3>界面布局</h3><p>'+esc(m.layout||screenLayouts[p.id]||p.intent)+'</p>';
@@ -2816,7 +2820,7 @@ function rules(){
   html='<h3>异常处理</h3>'+table(['触发条件','系统处理与用户可执行操作','用户提示'],m.errors);
  }
  if(m.related?.length)html+='<div class="modulelinks">'+m.related.map(([id,label])=>navlink(id,label)).join('')+'</div>';
- if(p.id==='loop-discomfort'&&tab===2)html+='<p><a href="#coach/recovery">查看教练端的恢复复核</a> · <a href="#coach/recovery/1">查看教练端的不适跟进</a></p>';
+ if(p.id==='loop-discomfort'&&tab===2)html+='<p><a href="'+routeHref("coach/recovery")+'">查看教练端的恢复复核</a> · <a href="'+routeHref("coach/recovery/1")+'">查看教练端的不适跟进</a></p>';
  $('rules').innerHTML=html;
 }
 function mountAssessmentTabs(content){
@@ -2886,7 +2890,7 @@ function docPage(){
  if(active==='results-overview'){
   body='<p class="lead">课程与计划训练按动作的 AI 识别能力分为 AI、普通、混合。自由训练区域下的力量、有氧、普拉提按整场数据展示，AI 动作支持单动作直接训练及复盘。报告仍按开练来源显示名称。</p>'+
     '<div class="modulelinks">'+navlink('loop-report','训练报告 · 通用规则')+'</div>'+reportCatalog()+
-    '<h2>历史与汇总</h2><div class="modulelinks">'+navlink('profiledata','我的 · 训练数据')+navlink('history','训练记录')+'</div>';
+    '<h2>历史与汇总</h2><div class="modulelinks">'+navlink('profiledata','我的 · 训练统计入口')+navlink('history','训练统计与记录')+'</div>';
  }else if(overviewGroups[active]){
   const [group]=overviewGroups[active];
   const entries=lists.app.filter(item=>item.group===group);
@@ -2939,7 +2943,8 @@ const enrollmentScenes=[
  ['两项均有效 · 2/2','enrollmentReady'],
  ['等待教练确认','enrollmentWaiting'],
  ['第 1 周已下发','enrollmentIssued'],
- ['会员与教练 · 待审','enrollmentCoach'],
+ ['会员 VB1042 · 待审','enrollmentCoach'],
+ ['会员 VB2076 · 待审','enrollmentCoach'],
 ];
 const directScenes={
  'loop-outline':enrollmentScenes,
@@ -2987,12 +2992,73 @@ function previewAddress(){
  }
  return flutterUrl(module,index);
 }
+// These controls live outside the Flutter product viewport. One run per pair.
+function reviewPair(href){
+ if(!href||side==='admin')return null;
+ const current=new URL(href,location.href),p=current.searchParams;
+ const module=p.get('module'),scene=p.get('scene'),v=p.get('v')||'0';
+ const coach=side==='coach';
+ const run=Date.now().toString()+Math.floor(Math.random()*1e5).toString().padStart(5,'0');
+ const buttons=[],links=[];
+ const member=(params,label='打开会员端')=>{const u=new URL(memberPreview);u.search=new URLSearchParams({static:'1',...params,run});links.push([label,u.href])};
+ const staff=params=>{const u=new URL(coachPreview);u.search=new URLSearchParams({static:'1',...params,run});links.push(['打开教练端',u.href])};
+ if(module==='kuafu-week-two'||scene==='weekTwo'){
+   if(coach)member({module:'kuafu-week-two',v});
+   else{
+     if(!['2','11','12'].includes(v))staff({scene:'weekTwo',v});
+     buttons.push(['核对处方','rx']);
+   }
+ }else if(scene==='enrollmentCoach'||scene==='enrollment'){
+   if(coach){
+     if(!p.has('mismatch')){
+       for(const id of p.has('member')?[p.get('member')]:['member-1042','member-2076'])
+         member({module:'app-preview',scene:'enrollmentCoach',member:id,...(p.get('basis')?{basis:'both'}:{})},'会员端 VB'+id.slice(-4));
+     }
+   }else{
+     const id=variant===enrollmentScenes.length-1?'member-2076':'member-1042';
+     p.set('member',id);staff({scene:'enrollment',member:id});
+     if(id==='member-1042')buttons.push(['收到本人评估','mine'],['收到同名会员评估','other']);
+   }
+ }else if(module==='kuafu-cycle'){
+   staff({scene:'kuafuCycle',v});
+   if(v==='0')buttons.push(['收到首评','assess']);
+   buttons.push(['下个训练日','next'],['第 8 日','day8'],['第 15 日','day15'],['第 22 日','day22'],['四周结束','day29'],['收到复测','retest']);
+   if(v==='2')buttons.push(['局部暂缓','local'],['全局暂缓','all'],['解除限制','clear']);
+ }else if(module==='training-start'&&v==='3'){
+   p.set('resume',run);staff({scene:'recovery',resume:run});
+ }else if(!coach)return null;
+ p.set('run',run);
+ return {href:current.href,origin:current.origin,run,links,buttons,deadline:v==='5'&&(scene==='weekTwo'||module==='kuafu-week-two')};
+}
+function reviewTools(pair,frame,screen){
+ const bar=document.createElement('div');bar.dataset.reviewTools='true';
+ bar.style.cssText='display:flex;align-items:center;flex-wrap:wrap;gap:5px;max-width:390px;margin:0 auto 9px;font-size:12px';
+ for(const [label,href] of pair.links){
+   const a=document.createElement('a');a.href=href;a.textContent=label+' ↗';a.target='_blank';a.rel='noopener';a.style.marginRight='6px';bar.append(a);
+ }
+ if(!online && pair.buttons.length)bar.append("请运行启动评审台.cmd 使用联动控制");
+ for(const [label,cmd] of [...(online?pair.buttons:[]),['重置场景','reset']]){
+   const b=document.createElement('button');b.type='button';b.textContent=label;b.style.cssText='font-size:12px;padding:4px 7px';
+   b.onclick=()=>cmd==='reset'?startFrame():frame.contentWindow?.postMessage('visbody:'+pair.run+':'+cmd,pair.origin);
+   bar.append(b);
+ }
+ if(pair.deadline)bar.append('演示时钟约 15 秒后到期');
+ screen.before(bar);
+ const fit=()=>{
+   if(!screen.isConnected||!bar.isConnected)return;
+   const top=screen.getBoundingClientRect().top;
+   screen.style.height=Math.max(565,Math.min(810,window.innerHeight-top-14))+'px';
+ };
+ requestAnimationFrame(fit);
+}
 function startFrame(){
  clearInterval(timer);readyMark=null;
  const admin=side==='admin',screen=$('screen'),external=$('external'),help=$('help');
  screen.className='screen'+(admin?' admin':'');
  screen.replaceChildren();help.textContent='';
- const href=previewAddress();
+ screen.style.removeProperty('height');
+ screen.parentElement.querySelector('[data-review-tools]')?.remove();
+ const base=previewAddress(),pair=reviewPair(base),href=pair?.href||base;
  external.hidden=!href;
  if(!href){
    const note=document.createElement('p');
@@ -3002,11 +3068,12 @@ function startFrame(){
    return;
  }
  external.href=href;
- external.textContent=admin?'独立打开后台 ↗':side==='coach'?'独立打开教练端 ↗':'独立打开 Flutter ↗';
+ external.textContent=admin?'独立打开后台 ↗':pair?'独立预览 ↗':side==='coach'?'独立打开教练端 ↗':'独立打开 Flutter ↗';
  const frame=document.createElement('iframe');
  frame.title=admin?'内容运营后台':side==='coach'?'Visbody 教练端 Flutter 原型':'Visbody Flutter 实际原型';
  frame.src=href;
  screen.append(frame);
+ if(pair)reviewTools(pair,frame,screen);
  if(side!=='app'||active==='loop-discomfort'||new URL(href,location.href).origin!==location.origin)return;
  const expected=new URL(href,location.href).searchParams.get('module');
  timer=setInterval(()=>{

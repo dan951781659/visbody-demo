@@ -288,22 +288,15 @@
   "name": "阶段核对",
   "doc": "02 今天页面规则.md",
   "head": "各阶段的内容和结果",
-  "scene": "today-week2",
+  "scene": "training",
   "view": "today",
-  "path": "",
+  "path": "今天 → 第 2 周核对",
   "src": "",
   "parent": "p-b5a7df85c",
-  "steps": [
-   "第 2 周核对"
-  ],
-  "marker": "调整计划",
+  "steps": [],
+  "marker": "阶段核对",
   "kind": "页面",
-  "fixture": {
-   "state": "week2",
-   "source": "both",
-   "reports": "many",
-   "motion": "many"
-  }
+  "trainingRoute": "app/loop-week2"
  },
  {
   "id": "p-2e90af141",
@@ -967,33 +960,33 @@
  },
  {
   "id": "p-70ca7bd16",
-  "name": "运动记录",
+  "name": "训练统计与记录",
   "doc": "04 我的页面规则.md",
   "head": "② 体测／运动、历史与趋势",
-  "scene": "today-current",
+  "scene": "training",
   "view": "me",
-  "path": "我的 → 相应记录 → 查看全部",
+  "path": "我的 → 账号与设置 → 训练统计",
   "src": "",
   "parent": "p-151591b60",
-  "steps": [
-   "训练记录"
-  ],
-  "marker": "训练记录",
-  "kind": "页面"
+  "steps": [],
+  "marker": "训练统计与记录",
+  "kind": "页面",
+  "trainingRoute": "app/history"
  },
  {
   "id": "p-11ca1e792",
   "name": "训练报告",
   "doc": "04 我的页面规则.md",
   "head": "② 体测／运动、历史与趋势",
-  "scene": "today-current",
+  "scene": "training",
   "view": "me",
-  "path": "我的 → 相应记录 → 查看全部",
+  "path": "全部记录 → 单场训练报告",
   "src": "",
   "parent": "p-70ca7bd16",
   "steps": [],
-  "marker": "训练完成",
-  "kind": "页面"
+  "marker": "训练报告",
+  "kind": "页面",
+  "trainingRoute": "app/loop-report"
  },
  {
   "id": "p-94c4fd81e",
@@ -1304,12 +1297,16 @@
    "p-42bbfcb2a": "app/loop-report",
    "p-1b5adf314": "app/follow",
    "p-f14934e72": "app/follow",
-   "p-d0e9efd68": "app/library/2"
+   "p-d0e9efd68": "app/library/2",
+   "p-8032f1539": "coach/week-two-review"
   },
   "detailRoutes": {
    "history": "app/history",
    "loop-report": "app/loop-report",
-   "loop-discomfort-coach": "coach/recovery"
+   "loop-discomfort-coach": "coach/recovery",
+   "loop-week2": "app/loop-week2",
+   "profiledata": "app/profiledata",
+   "week-two-review": "coach/week-two-review"
   }
  },
  {
@@ -1370,17 +1367,18 @@
  },
  {
   "id": "p-0941f5c5c",
-  "name": "计划调整审核",
+  "name": "第 2 周委托审核",
   "doc": "05 专业端页面规则与跨端流程.md",
   "head": "4. 审核大纲与计划调整",
-  "scene": "pro-adjust",
+  "scene": "training",
   "view": "",
-  "path": "",
+  "path": "会员委托 → 教练审核",
   "src": "",
   "parent": "p-f1f134b6d",
   "steps": [],
-  "marker": "选择本次保留的调整",
-  "kind": "页面"
+  "marker": "第 2 周委托审核",
+  "kind": "页面",
+  "trainingRoute": "coach/week-two-review"
  },
  {
   "id": "p-5384861e5",
@@ -1788,20 +1786,6 @@
   "parent": "p-d529e3045",
   "steps": [],
   "marker": "通过并下发",
-  "kind": "操作定位"
- },
- {
-  "id": "p-8032f1539",
-  "name": "计划建议取舍",
-  "doc": "05 专业端页面规则与跨端流程.md",
-  "head": "审核和服务结果回看",
-  "scene": "pro-adjust",
-  "view": "",
-  "path": "专业工作台 → 选择对应待办或会员反馈",
-  "src": "",
-  "parent": "p-0941f5c5c",
-  "steps": [],
-  "marker": "选择本次保留的调整",
   "kind": "操作定位"
  },
  {

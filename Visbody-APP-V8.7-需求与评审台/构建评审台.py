@@ -34,3 +34,7 @@ for p in sorted((root/'文档').glob('*.md')):
  docs[p.name]=out
 payload=json.dumps({'docs':docs,'rows':rows},ensure_ascii=False).replace('<','\\u003c')
 (root/'资源/正文.js').write_text('window.PRD='+payload)
+
+# file:// blocks fetch(). Keep a local, non-executable snapshot of the template.
+training=(root/'文档'/'06 训练详细需求.html').read_text(encoding='utf-8')
+(root/'资源'/'训练正文.js').write_text('window.visbodyTrainingDocument='+json.dumps(training,ensure_ascii=False).replace('<','\\u003c')+';',encoding='utf-8')

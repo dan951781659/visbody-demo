@@ -6,3 +6,7 @@
 body.training-review #demo,body.training-review #right{display:none}
 #training-workspace{grid-column:2/-1;min-width:0;min-height:0}
 #training-nav{margin:4px 0 8px 10px}
+
+#local-help{padding:8px 16px;color:#153966;background:#e5f1ff;font-size:14px}
+#local-help a{color:#075cb7;font-weight:600}
+#local-help:not([hidden]) ~ main{height:calc(100dvh - 110px)}
