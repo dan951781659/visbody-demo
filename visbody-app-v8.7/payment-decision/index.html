@@ -1,162 +1,31 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Visbody APP V8.7｜会员付费与服务交付决策稿</title>
-<style>*{box-sizing:border-box}body{margin:0;background:#eef3f6;color:#19344a;font:16px/1.7 system-ui,sans-serif}main{max-width:980px;margin:auto;background:white;padding:clamp(20px,5vw,64px)}header{border-bottom:3px solid #197a78}small,th{color:#136566}h1{font-size:clamp(26px,4vw,42px);line-height:1.2;margin:.4em 0}h2{font-size:23px;margin:1.8em 0 .4em}p{margin:.6em 0 1em}table{width:100%;border-collapse:collapse;font-size:.94em}th,td{text-align:left;vertical-align:top;padding:12px;border-bottom:1px solid #cfdcde}th{background:#edf6f5}aside{background:#edf6f5;padding:14px 20px;border-left:4px solid #197a78;margin:18px 0}li{margin:.5em 0}a{color:#09656e}footer{margin-top:32px;border-top:1px solid #ccdada} @media(max-width:600px){td,th{padding:7px}main{padding:16px}} @media print{body{background:white}main{max-width:none;padding:0}tr,aside,h2{break-inside:avoid}h2{break-after:avoid}}</style>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Visbody APP｜C 端收费与限免决策稿</title>
 <style>
-main{max-width:1160px}.states{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.state{padding:16px;border:1px solid #c4d7d9;border-radius:12px;background:#f4f8f8}.state h3{margin:0 0 10px}.mock{background:white;border-radius:10px;padding:12px;font-size:14px}.mock p{margin:0 0 8px}.mock p:last-child{margin:0}.mock strong{color:#136566}.evidence img{display:block;width:min(100%,240px);height:auto;margin:12px auto}.flow{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}.flow li{padding:6px 10px;border:1px solid #c4d7d9;border-radius:6px}.rules{padding-left:1.4em}.rules li{margin:.3em 0}@media(max-width:700px){.states{grid-template-columns:1fr}}
-</style>
-<main>
-<header><small>VISBODY APP　/　V8.7 产品决策稿</small>
-<h1>体测报告免费，会员付费后能看到什么？</h1>
-<p>AI 报告解读和训练大纲按生效收费配置与会员权益逐项判断。会员付款后取得所购服务的生成权益，结果在生成成功或审核发布后交付。</p></header>
-<section aria-labelledby="states">
-<h2 id="states">同一份体测报告的三种页面状态</h2>
-<p>以滨江训练馆会员 11 月 18 日的 M60 报告为例。下方为 8817 同一场景的三种状态，点击截图可查看原图。价格仅用于演示。三种状态均可阅读同一份基础体测报告。</p>
-<div class="states">
-<article class="state"><h3>未付费</h3><div class="mock">
-<p>11 月 18 日 · M60 体测报告<br>基础报告和实测指标可查看</p>
-<p><strong>AI 报告解读</strong><br>本次测量的指标分析 · USD 9<br>「购买 AI 报告解读」</p>
-<p><strong>训练大纲</strong><br>本店训练与饮食安排 · USD 15<br>「购买训练大纲」</p></div>
-<p>会员能看到服务内容、适用范围和门店报价。服务区显示购买入口。</p>
-<a class="screenshot" href="assets/decision-buy.png" target="_blank" rel="noopener" aria-label="打开原图：未付费的完整身体总览，展示体测指标及两项服务报价和购买入口"><img src="assets/decision-buy.png" width="412" height="915" alt="未付费的完整身体总览，展示体测指标及两项服务报价和购买入口"></a></article>
-<article class="state"><h3>已付费，待生成</h3><div class="mock">
-<p>11 月 18 日 · M60 体测报告<br>基础报告和实测指标可查看</p>
-<p><strong>AI 报告解读</strong><br>已购 · 「继续生成」</p>
-<p><strong>训练大纲</strong><br>已购 · 「继续生成」<br>按需补齐目标、器械及训练限制</p></div>
-<p>两项都已购买。单买时仅所购服务变为「继续生成」。</p>
-<a class="screenshot" href="assets/decision-paid.png" target="_blank" rel="noopener" aria-label="打开原图：已付款待生成的完整身体总览，两项服务均显示继续生成"><img src="assets/decision-paid.png" width="412" height="915" alt="已付款待生成的完整身体总览，两项服务均显示继续生成"></a></article>
-<article class="state"><h3>已交付</h3><div class="mock">
-<p>11 月 18 日 · M60 体测报告<br>基础报告和实测指标可查看</p>
-<p><strong>AI 报告解读</strong><br>夸父摘要 · 「查看完整 AI 解读」 · 追问</p>
-<p><strong>本店训练大纲</strong><br>已发布 · 「查看训练大纲」</p></div>
-<p>解读可看本次测量的摘要和全文。大纲可看本店当前发布版的训练与饮食安排。</p>
-<a class="screenshot" href="assets/decision-ready.png" target="_blank" rel="noopener" aria-label="打开原图：已交付的完整身体总览，展示解读摘要、全文和训练大纲入口"><img src="assets/decision-ready.png" width="412" height="915" alt="已交付的完整身体总览，展示解读摘要、全文和训练大纲入口"></a></article>
-</div>
-<p><strong>解读按次测量，大纲按会员和门店。</strong> 下次复测重新判断新报告的解读权益，同店仍可查看已发布的大纲。换店后按新门店判断。</p>
-</section>
-<style>
-.diagram-scroll{overflow-x:auto;border:1px solid #c4d7d9;border-radius:12px;padding:8px}
-.business-diagram{display:block;width:100%;min-width:900px;height:auto;font-family:system-ui,sans-serif}
-.transfer{border-left:3px solid #197a78;padding:8px 12px;background:#ebf4f3}
-#decisions h3{margin:1.25em 0 .25em}
-.screenshot{display:block;margin:12px 0 0}
-.screenshot img{display:block;width:100%;height:auto;border-radius:8px}
-</style>
-<section aria-labelledby="flow">
-<h2 id="flow">三端流程｜从收费配置到会员收到结果</h2>
-<p>当前按单购买方案。会员基础体测报告免费。</p>
-<div class="diagram-scroll" tabindex="0" role="region" aria-label="三端泳道图，窄屏可横向滚动">
-<svg class="business-diagram" viewBox="0 0 1050 1160" role="img" aria-labelledby="diagram-title diagram-desc" xmlns="http://www.w3.org/2000/svg">
-<title id="diagram-title">三端收费及交付泳道图</title>
-<desc id="diagram-desc">大中台选择收费模式，客户或平台下发收费配置。APP 判断每项权益，自费用户确认订单付款后生成并查看，状态回传客户端和大中台。</desc>
-<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#197a78"/></marker></defs>
-<rect x="10" y="10" width="275" height="1140" rx="12" fill="#f3f7f7"/>
-<rect x="10" y="10" width="275" height="45" rx="8" fill="#136566" stroke="#b5cdd0"/>
-<text x="147.5" y="37.5" text-anchor="middle" font-size="16" fill="white">WellnessHub 大中台管理</text>
-<rect x="295" y="10" width="275" height="1140" rx="12" fill="#f3f7f7"/>
-<rect x="295" y="10" width="275" height="45" rx="8" fill="#136566" stroke="#b5cdd0"/>
-<text x="432.5" y="37.5" text-anchor="middle" font-size="16" fill="white">WellnessHub 客户端</text>
-<rect x="580" y="10" width="460" height="1140" rx="12" fill="#f3f7f7"/>
-<rect x="580" y="10" width="460" height="45" rx="8" fill="#136566" stroke="#b5cdd0"/>
-<text x="810.0" y="37.5" text-anchor="middle" font-size="16" fill="white">Visbody APP 用户端</text>
-<polygon points="44,82 250,82 262,109.0 250,136 44,136 32,109.0" fill="#e2f2ee" stroke="#197a78"/>
-<text x="147.0" y="114.0" text-anchor="middle" font-size="16" fill="#19344a">选择收费模式</text>
-<rect x="32" y="165" width="230" height="55" rx="8" fill="#fff" stroke="#b5cdd0"/>
-<text x="147.0" y="186.5" text-anchor="middle" font-size="16" fill="#19344a">关闭</text>
-<text x="147.0" y="208.5" text-anchor="middle" font-size="16" fill="#19344a">保留机构承担路径</text>
-<rect x="32" y="250" width="230" height="55" rx="8" fill="#fff" stroke="#b5cdd0"/>
-<text x="147.0" y="271.5" text-anchor="middle" font-size="16" fill="#19344a">客户开启</text>
-<text x="147.0" y="293.5" text-anchor="middle" font-size="16" fill="#19344a">由客户配置并收款</text>
-<rect x="32" y="338" width="230" height="63" rx="8" fill="#fff" stroke="#b5cdd0"/>
-<text x="147.0" y="363.5" text-anchor="middle" font-size="16" fill="#19344a">维塑统一开启</text>
-<text x="147.0" y="385.5" text-anchor="middle" font-size="16" fill="#19344a">平台定价并收款</text>
-<path d="M147 136V165" fill="none" stroke="#197a78" stroke-width="1.8" marker-end="url(#arrow)"/>
-<path d="M32 109H20V278H32" fill="none" stroke="#197a78" stroke-width="1.8" marker-end="url(#arrow)"/>
-<path d="M20 278V370H32" fill="none" stroke="#197a78" stroke-width="1.8" marker-end="url(#arrow)"/>
-<rect x="313" y="246" width="239" height="64" rx="8" fill="#fff" stroke="#b5cdd0"/>
-<text x="432.5" y="272.0" text-anchor="middle" font-size="16" fill="#19344a">核验有效 Pro</text>
-<text x="432.5" y="294.0" text-anchor="middle" font-size="16" fill="#19344a">配置单项／组合、报价与主体</text>
-<path d="M262 278H313" fill="none" stroke="#197a78" stroke-width="1.8" marker-end="url(#arrow)"/>
-<rect x="710" y="155" width="200" height="54" rx="8" fill="#fff" stroke="#b5cdd0"/>
-<text x="810.0" y="187.0" text-anchor="middle" font-size="16" fill="#19344a">打开免费基础报告</text>
-<polygon points="722,340 898,340 910,372.0 898,404 722,404 710,372.0" fill="#e2f2ee" stroke="#197a78"/>
-<text x="810.0" y="366.0" text-anchor="middle" font-size="16" fill="#19344a">逐项判断权益</text>
-<text x="810.0" y="388.0" text-anchor="middle" font-size="16" fill="#19344a">AI 解读／训练大纲</text>
-<path d="M810 209V340" fill="none" stroke="#197a78" stroke-width="1.8" marker-end="url(#arrow)"/>
-<path d="M262 191H277V225H766V340" fill="none" stroke="#197a78" stroke-width="1.8" marker-end="url(#arrow)"/>
-<text x="650" y="219" text-anchor="middle" font-size="13" fill="#19344a">机构承担规则</text>
-<path d="M552 278H790V340" fill="none" stroke="#197a78" stroke-width="1.8" marker-end="url(#arrow)"/>
-<text x="660" y="272" text-anchor="middle" font-size="13" fill="#19344a">客户报价下发</text>
-<path d="M262 369H277V320H866V340" fill="none" stroke="#197a78" stroke-width="1.8" marker-end="url(#arrow)"/>
-<text x="656" y="314" text-anchor="middle" font-size="13" fill="#19344a">平台报价下发</text>
-<rect x="595" y="450" width="100" height="54" rx="8" fill="#eaf3fb" stroke="#b5cdd0"/>
-<text x="645.0" y="471.0" text-anchor="middle" font-size="16" fill="#19344a">查看</text>
-<text x="645.0" y="493.0" text-anchor="middle" font-size="16" fill="#19344a">已有结果</text>
-<rect x="705" y="450" width="100" height="54" rx="8" fill="#fff" stroke="#b5cdd0"/>
-<text x="755.0" y="471.0" text-anchor="middle" font-size="16" fill="#19344a">机构承担</text>
-<text x="755.0" y="493.0" text-anchor="middle" font-size="16" fill="#19344a">直接生成</text>
-<rect x="815" y="450" width="100" height="54" rx="8" fill="#fff" stroke="#b5cdd0"/>
-<text x="865.0" y="471.0" text-anchor="middle" font-size="16" fill="#19344a">会员自费</text>
-<text x="865.0" y="493.0" text-anchor="middle" font-size="16" fill="#19344a">进入购买</text>
-<rect x="925" y="450" width="100" height="54" rx="8" fill="#eaf3fb" stroke="#b5cdd0"/>
-<text x="975.0" y="471.0" text-anchor="middle" font-size="16" fill="#19344a">未开放</text>
-<text x="975.0" y="493.0" text-anchor="middle" font-size="16" fill="#19344a">收起入口</text>
-<path d="M810 404V425H645V450" fill="none" stroke="#197a78" stroke-width="1.8" marker-end="url(#arrow)"/>
-<path d="M810 404V425H755V450" fill="none" stroke="#197a78" stroke-width="1.8" marker-end="url(#arrow)"/>
-<path d="M810 404V425H865V450" fill="none" stroke="#197a78" stroke-width="1.8" marker-end="url(#arrow)"/>
-<path d="M810 404V425H975V450" fill="none" stroke="#197a78" stroke-width="1.8" marker-end="url(#arrow)"/>
-<rect x="805" y="544" width="210" height="48" rx="8" fill="#fff" stroke="#b5cdd0"/>
-<text x="910.0" y="573.0" text-anchor="middle" font-size="16" fill="#19344a">查看报价 → 确认订单</text>
-<polygon points="817,624 1003,624 1015,648.0 1003,672 817,672 805,648.0" fill="#e2f2ee" stroke="#197a78"/>
-<text x="910.0" y="653.0" text-anchor="middle" font-size="16" fill="#19344a">确认支付是否成功</text>
-<rect x="805" y="704" width="210" height="48" rx="8" fill="#fff" stroke="#b5cdd0"/>
-<text x="910.0" y="733.0" text-anchor="middle" font-size="16" fill="#19344a">取得所购服务生成权益</text>
-<rect x="805" y="784" width="210" height="48" rx="8" fill="#fff" stroke="#b5cdd0"/>
-<text x="910.0" y="813.0" text-anchor="middle" font-size="16" fill="#19344a">逐项生成</text>
-<rect x="605" y="881" width="185" height="54" rx="8" fill="#fff" stroke="#b5cdd0"/>
-<text x="697.5" y="902.0" text-anchor="middle" font-size="16" fill="#19344a">大纲需审核</text>
-<text x="697.5" y="924.0" text-anchor="middle" font-size="16" fill="#19344a">教练审核通过并发布</text>
-<rect x="805" y="881" width="210" height="54" rx="8" fill="#eaf3fb" stroke="#b5cdd0"/>
-<text x="910.0" y="902.0" text-anchor="middle" font-size="16" fill="#19344a">交付已完成项</text>
-<text x="910.0" y="924.0" text-anchor="middle" font-size="16" fill="#19344a">会员查看结果</text>
-<rect x="605" y="624" width="170" height="48" rx="8" fill="#fff" stroke="#b5cdd0"/>
-<text x="690.0" y="653.0" text-anchor="middle" font-size="16" fill="#19344a">失败／取消，返回重试</text>
-<rect x="605" y="784" width="170" height="48" rx="8" fill="#fff" stroke="#b5cdd0"/>
-<text x="690.0" y="813.0" text-anchor="middle" font-size="16" fill="#19344a">失败，免费重试</text>
-<path d="M865 504V544" fill="none" stroke="#197a78" stroke-width="1.8" marker-end="url(#arrow)"/>
-<path d="M910 592V624" fill="none" stroke="#197a78" stroke-width="1.8" marker-end="url(#arrow)"/>
-<path d="M910 672V704" fill="none" stroke="#197a78" stroke-width="1.8" marker-end="url(#arrow)"/>
-<path d="M910 752V784" fill="none" stroke="#197a78" stroke-width="1.8" marker-end="url(#arrow)"/>
-<path d="M805 648H775" fill="none" stroke="#197a78" stroke-width="1.8" marker-end="url(#arrow)"/>
-<path d="M690 624V568H805" fill="none" stroke="#197a78" stroke-width="1.8" marker-end="url(#arrow)"/>
-<path d="M805 808H775" fill="none" stroke="#197a78" stroke-width="1.8" marker-end="url(#arrow)"/>
-<path d="M690 832V852H795V815H805" fill="none" stroke="#197a78" stroke-width="1.8" marker-end="url(#arrow)"/>
-<path d="M755 504V520H785V768H840V784" fill="none" stroke="#197a78" stroke-width="1.8" marker-end="url(#arrow)"/>
-<path d="M910 832V881" fill="none" stroke="#197a78" stroke-width="1.8" marker-end="url(#arrow)"/>
-<path d="M855 832V858H697V881" fill="none" stroke="#197a78" stroke-width="1.8" marker-end="url(#arrow)"/>
-<path d="M790 908H805" fill="none" stroke="#197a78" stroke-width="1.8" marker-end="url(#arrow)"/>
-<rect x="805" y="1030" width="210" height="62" rx="8" fill="#fff" stroke="#b5cdd0"/>
-<text x="910.0" y="1055.0" text-anchor="middle" font-size="16" fill="#19344a">记录订单、支付状态</text>
-<text x="910.0" y="1077.0" text-anchor="middle" font-size="16" fill="#19344a">与逐项交付状态</text>
-<rect x="313" y="1030" width="239" height="62" rx="8" fill="#fff" stroke="#b5cdd0"/>
-<text x="432.5" y="1066.0" text-anchor="middle" font-size="16" fill="#19344a">按权限查看本客户记录</text>
-<rect x="32" y="1030" width="230" height="62" rx="8" fill="#fff" stroke="#b5cdd0"/>
-<text x="147.0" y="1066.0" text-anchor="middle" font-size="16" fill="#19344a">按权限查看客户记录</text>
-<path d="M910 935V1030" fill="none" stroke="#197a78" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
-<path d="M805 1061H552" fill="none" stroke="#197a78" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
-<path d="M313 1061H262" fill="none" stroke="#197a78" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
-<text x="695" y="1052" text-anchor="middle" font-size="13" fill="#19344a">状态回传</text>
-</svg>
-</div>
-<p class="transfer">组合订单逐项交付。成功项按适用规则扣减机构积分或平台额度，失败项可免费重试。订单、支付及逐项交付状态在相应后台按权限可查。</p>
-</section>
-<section id="decisions" aria-labelledby="decision-title">
-<h2 id="decision-title">请老板确认的两项决策</h2>
-<h3>1. 是否采用当前的三端收费与交付逻辑？</h3>
-<p>确认是否按上图推进，包括大中台授权、客户或平台配置并收款、基础报告免费、两项服务独立判断权益，以及付款后逐项生成和交付。</p>
-<h3>2. C 端自费采用按单购买，还是采用积分制？</h3>
-<div class="states" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))">
-<article class="state"><h3>按单购买服务</h3><p>会员需要某项服务时付款，订单绑定具体服务。解读绑定本次测量，大纲绑定会员和门店，支持单项或组合。每笔付款都对应清楚的交付内容。</p></article>
-<article class="state"><h3>先获得积分，再按服务扣分</h3><p>按原积分方案，账户可通过套餐赠分或按量购买获得积分。发起 AI 服务前显示余额和本次用分，余额不足时引导补充，服务成功才扣分并更新流水。</p><p>若将该机制用于 C 端会员自费，需确认个人积分归属、购分和有效期、各服务扣分以及退款规则。</p></article>
-</div>
-<p>当前完整积分 PRD 中，自费用户仍按单付款。生成成功时扣客户积分或平台额度。个人积分钱包作为本次备选，待老板拍板。</p>
-</section>
-</main></html>
+*{box-sizing:border-box}body{margin:0;color:#163548;background:#fff;font:17px/1.65 system-ui,"PingFang SC",sans-serif}main{max-width:1120px;margin:auto;padding:36px 40px 80px}header{border-top:5px solid #116861;padding-top:20px}small,b,a,summary{color:#116861}h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(26px,4vw,40px);letter-spacing:-.03em;margin:5px 0}section,details{border-top:1px solid #c6d9d8;margin-top:32px;padding-top:22px}h2{font-size:24px;margin-bottom:15px}h2 b{margin-right:15px;font-size:18px}h3{font-size:20px;margin:24px 0 12px}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:12px 15px;border-bottom:1px solid #dce6e6}th{background:#eaf5f3;color:#155f5d}td:first-child{font-weight:600;width:32%}.modes{table-layout:fixed}.modes :is(th,td):first-child{width:18%}aside{border-left:4px solid #158072;background:#f0f8f6;padding:13px 17px;margin:15px 0}figure a,img{display:block;width:100%;cursor:zoom-in}figure{min-width:0}figcaption,footer{font-size:15px;color:#43616d;margin:9px 0 12px}article{break-inside:avoid}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:16px 0}.phones{grid-template-columns:repeat(4,1fr)}img{border-radius:10px;border:1px solid #d4e2e3}summary{cursor:pointer;font-weight:bold;font-size:19px}footer{margin-top:32px}footer a{display:inline-block;margin-right:16px}nav{margin-top:15px}nav a{margin-right:18px;font-size:15px}
+@media(max-width:740px){main{padding:20px 14px}body{font-size:15px}h2{font-size:20px}h3{font-size:17px}th,td{padding:9px 6px}.modes{font-size:13px;overflow-wrap:anywhere}.modes :is(td,th):first-child{width:19%}.grid{grid-template-columns:1fr}.phones figure{max-width:360px;margin:auto}article figure a:after{content:"点击放大流程图 ↗";font-size:14px}nav a{margin-right:10px}}
+.config{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 22px;margin:20px 0 36px;align-items:start}.config b{display:block;font-size:16px}.config figcaption{margin:0 0 8px}.config img{border-radius:6px}.config figure:first-child{grid-column:1/-1}.config figure:first-child img{max-width:850px}.config figure a:after{display:none}article+article{border-top:1px solid #dce6e6}article{break-inside:auto}figure{break-inside:avoid}
+@media(max-width:740px){.config{grid-template-columns:1fr}.config figure a:after{display:none}}
+</style><main><header><small>VISBODY APP　 /　 产品决策稿</small><h1>C 端收费与限免活动</h1><p>基础体测报告免费。AI 报告解读和训练大纲可按次购买。限免生效后，符合条件的会员点「免费解锁」即可使用，无需领券或付款。</p></header>
+<section><h2><b>01</b>请确认三项决策</h2>
+<table><tr><th>待老板确认</th><th>当前建议</th></tr>
+<tr><td>1. 是否认可当前收费模式？</td><td>支持关闭收费、客户自行收费和维塑统一收费。会员按次付费。</td></tr>
+<tr><td>2. 是否同时开放维塑和客户自主限免？</td><td>维塑统一收费时由维塑运营发起，客户自行收费时由总门店管理员发起。</td></tr>
+<tr><td>3. 如何限制限免范围和次数？</td><td>设置活动时间、适用商品、报告范围、每人次数和每家机构的总名额。</td></tr></table>
+<nav><a href="#modes">收费对比</a><a href="#flows">三端流程</a><a href="#app">会员页面</a><a href="#more">补充规则</a></nav></section>
+<section id="modes"><h2><b>02</b>谁来定价、收款和配置限免？</h2>
+<table class="modes"><tr><th>业务项</th><th>关闭收费</th><th>客户自行收费</th><th>维塑统一收费</th></tr>
+<tr><td>客户 Pro</td><td>须有效</td><td>须有效</td><td>无需购买</td></tr>
+<tr><td>定价与收款</td><td>无</td><td>B 端客户</td><td>维塑</td></tr>
+<tr><td>限免配置</td><td>不支持</td><td>总门店管理员</td><td>维塑运营</td></tr>
+
+<tr><td>会员操作</td><td>查看教练生成的内容</td><td>购买或免费解锁</td><td>购买或免费解锁</td></tr></table>
+<aside>客户 Pro 失效时，前两种模式暂停新购、免费解锁和新生成，保留基础报告和历史结果。维塑统一收费不受影响。</aside></section>
+<section id="flows"><h2><b>03</b>从后台配置到会员收到服务</h2><article><h3>客户自行收费｜门店决定是否收费</h3><figure><a target="_blank" rel="noopener" href="payment-guide/hub-sale.svg"><img src="payment-guide/hub-sale.svg" alt="大中台直接关闭收费时，同样由有效 Pro 客户的教练生成。门店选择收费后，必填配置生效才显示购买入口。"></a><figcaption>大中台直接关闭收费时，同样由有效 Pro 客户的教练生成。门店选择收费后，必填配置生效才显示购买入口。</figcaption></figure><div class="config"><figure><figcaption><b>大中台 · 客户其他配置</b>选择「客户开启」，核对 B 端 Pro 状态。</figcaption><a href="payment-guide/cfg-customer.png" target="_blank" rel="noopener"><img src="payment-guide/cfg-customer.png" alt="大中台 · 客户其他配置"></a></figure><figure><figcaption><b>客户端 · 总门店平台配置</b>开启 C 端付费，选择分别收费或组合收费。</figcaption><a href="payment-guide/cfg-switch.png" target="_blank" rel="noopener"><img src="payment-guide/cfg-switch.png" alt="客户端 · 总门店平台配置"></a></figure><figure><figcaption><b>客户端 · 收费配置</b>填写币种、商品价格和收款主体信息。</figcaption><a href="payment-guide/cfg-subject.png" target="_blank" rel="noopener"><img src="payment-guide/cfg-subject.png" alt="客户端 · 收费配置"></a></figure></div></article><article><h3>维塑统一收费｜客户无需购买 Pro</h3><figure><a target="_blank" rel="noopener" href="payment-guide/platform-sale.svg"><img src="payment-guide/platform-sale.svg" alt="平台价格直接下发 APP。两种收款方式共用同一套会员页面，报价、币种和收款主体按配置显示。"></a><figcaption>平台价格直接下发 APP。两种收款方式共用同一套会员页面，报价、币种和收款主体按配置显示。</figcaption></figure><div class="config"><figure><figcaption><b>大中台 · 客户其他配置</b>选择「维塑统一开启」，由维塑收款。</figcaption><a href="payment-guide/cfg-platform.png" target="_blank" rel="noopener"><img src="payment-guide/cfg-platform.png" alt="大中台 · 客户其他配置"></a></figure><figure><figcaption><b>大中台 · C 端服务定价</b>统一设置售卖方式、币种和各项服务售价。</figcaption><a href="payment-guide/cfg-prices.png" target="_blank" rel="noopener"><img src="payment-guide/cfg-prices.png" alt="大中台 · C 端服务定价"></a></figure><figure><figcaption><b>客户端 · 平台配置</b>门店保留 AI 内容展示设置，无需配置收费。</figcaption><a href="payment-guide/cfg-hidden.png" target="_blank" rel="noopener"><img src="payment-guide/cfg-hidden.png" alt="客户端 · 平台配置"></a></figure></div></article><article><h3>限免活动｜两个配置入口，同一个免费入口</h3><figure><a target="_blank" rel="noopener" href="payment-guide/promo-lanes.svg"><img src="payment-guide/promo-lanes.svg" alt="活动结束或名额领完，恢复常规报价，重新确认后才能付款。不会自动收费。已有权益继续有效。"></a><figcaption>活动结束或名额领完，恢复常规报价，重新确认后才能付款。不会自动收费。已有权益继续有效。</figcaption></figure><div class="config"><figure><figcaption><b>大中台 · C 端限免活动</b>在优惠券管理中新建活动，查看活动状态。</figcaption><a href="payment-guide/cfg-list.png" target="_blank" rel="noopener"><img src="payment-guide/cfg-list.png" alt="大中台 · C 端限免活动"></a></figure><figure><figcaption><b>大中台 · 新建限免活动</b>选定机构和商品，设置时间与次数后提交审核。</figcaption><a href="payment-guide/cfg-activity.png" target="_blank" rel="noopener"><img src="payment-guide/cfg-activity.png" alt="大中台 · 新建限免活动"></a></figure><figure><figcaption><b>客户端 · 限时免费设置</b>总门店选择服务、活动时间、报告范围及次数。</figcaption><a href="payment-guide/cfg-store.png" target="_blank" rel="noopener"><img src="payment-guide/cfg-store.png" alt="客户端 · 限时免费设置"></a></figure></div></article></section><section id="app"><h2><b>04</b>会员在 APP 中看到什么？</h2>
+<table><tr><th>场景</th><th>会员操作</th></tr>
+<tr><td>常规收费</td><td>免费预览 → 核对商品、次数、收款方和实付金额 → 支付后自动生成。</td></tr>
+<tr><td>限免活动</td><td>同一预览入口显示「限时免费」→ 点「免费解锁」→ 直接生成，跳过订单确认和收银台。</td></tr>
+<tr><td>已有权益</td><td>直接查看完整解读或已发布的训练大纲。生成期间可回看进度，无需再次购买。</td></tr></table>
+<aside>未付费、已付费是常规购买的两种付款状态。限免由后台记零元单。含训练大纲时，先补齐必填资料再解锁。</aside>
+<p>下图取自 Visbody APP V8.9。限免与常规收费共用第一张图的入口，当前原型仅展示常规报价。限免操作见上表。</p><div class="grid phones"><figure><a target="_blank" rel="noopener" href="payment-guide/8827-0b0f1df1d.png"><img src="payment-guide/8827-0b0f1df1d.png" alt="付费预览 · 会员查看摘要和报价"></a><figcaption>付费预览 · 会员查看摘要和报价</figcaption></figure><figure><a target="_blank" rel="noopener" href="payment-guide/8827-cd6227018.png"><img src="payment-guide/8827-cd6227018.png" alt="确认订单 · 仅常规付费经过此页"></a><figcaption>确认订单 · 仅常规付费经过此页</figcaption></figure><figure><a target="_blank" rel="noopener" href="payment-guide/8827-3764e7427.png"><img src="payment-guide/8827-3764e7427.png" alt="完整解读 · 查看本次报告分析"></a><figcaption>完整解读 · 查看本次报告分析</figcaption></figure><figure><a target="_blank" rel="noopener" href="payment-guide/8827-84ace730b.png"><img src="payment-guide/8827-84ace730b.png" alt="训练大纲 · 查看本店训练与饮食安排"></a><figcaption>训练大纲 · 查看本店训练与饮食安排</figcaption></figure></div></section><details id="more"><summary>补充规则　活动范围与服务交付</summary>
+<h3>限免适用于哪些报告？</h3><p>默认仅适用于活动期间新增的测量报告，每人一次，也可选择全部有效报告并调整次数。各机构按当地时间生效，名额独立计算。活动停止后，已解锁的服务仍可使用。</p>
+<h3>未能交付时如何处理？</h3><p>支付取消或失败时不交付，重试需重新确认。组合服务按项交付，生成失败的项目可免费重试。需要教练审核的大纲在发布后可查看。</p></details>
+<footer>需求依据　WellnessHub 付费模式完整需求文档 · Visbody APP V8.9 需求工作台</footer></main></html>
