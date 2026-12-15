@@ -248,7 +248,7 @@ function openTarget(row,explicit){
   $('open').href=url;$('arrival').textContent='正在定位「'+row.name+'」…';
   // Replace the browsing context so a slow acknowledgement from the previous selection is discarded.
   const frame=$('frame').cloneNode(false);frame.src=url;$('frame').replaceWith(frame);
-  if(q.has('demo') && q.has('reviewTarget'))waitTimer=setTimeout(()=>showFailure('未收到预览页 的到达确认'),45000);
+  if(q.has('demo') && q.has('reviewTarget'))waitTimer=setTimeout(()=>showFailure('未收到预览页 的到达确认'),80000);
   else {
     const path=(row.steps||[]).map(s=>typeof s==='string'?s:(s.label||s.text||s.value||'')).filter(Boolean).join(' → ');
     $('arrival').textContent=path?'页面内操作 · '+path:'当前场景 · '+(row.marker||row.name);

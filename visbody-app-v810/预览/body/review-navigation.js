@@ -16,7 +16,8 @@ export async function locate(frame, target, notify) {
   const scene=new URL(frame.src).searchParams.get('scene');
   const rule=scene==='empty' && target==='专业工作台'?{steps:[],marker:'今天没有待确认事项'}:(await catalog)[target];
   if (!rule) return notify('failed','没有对应的页面定位规则');
-  let i=0, limit=Date.now()+14000;
+  let i=0, limit=Date.now()+60000;
+  let ready=false;
   const labels=[...rule.steps,rule.marker];
   let misses=0;
   while (frame.isConnected && Date.now()<limit) {
@@ -24,6 +25,10 @@ export async function locate(frame, target, notify) {
       notify('arrived',frame.dataset.visibleTitle);return;
     }
     const doc=frame.contentDocument;
+    if(!ready && doc?.querySelector('flt-semantics')) {
+      ready=true;
+      limit=Date.now()+14000;
+    }
     if(doc) {
       for(const root of roots(doc)) root.querySelector('flt-semantics-placeholder')?.click();
       const node=visibleNode(doc,labels[i]);
