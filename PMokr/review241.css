@@ -1,0 +1,18 @@
+.review-switches{display:grid;gap:6px;font-size:13px;padding:8px 0 14px;margin-bottom:10px;border-bottom:1px solid #e2e9f3}
+.review-switches label{cursor:pointer}input[type=checkbox]{accent-color:#2364c6;vertical-align:middle}
+span.change{font:600 11px/19px system-ui;border-radius:4px;white-space:nowrap;margin-left:6px;display:inline-block;vertical-align:middle;padding:0 5px;color:#08714a;background:#dcf7e9}
+span.change.edit{background:#ffeedb;color:#a64c08}nav a{display:flex;align-items:center;justify-content:space-between;font-size:14px}
+article{padding:0 14px 20px;scroll-padding-top:60px}
+.flow-tabs{display:flex;position:sticky;top:0;z-index:2;background:white;box-shadow:0 1px #dae5f1;margin-bottom:16px}
+.flow-tabs button{cursor:pointer;font:600 14px/46px system-ui;flex:1;padding:0;border:none;background:white;color:#687e99;border-bottom:3px solid transparent}
+.flow-tabs [aria-pressed=true]{color:#1758bb;border-color:#2567cf}
+article.overview section,article:not(.overview) .overview-pane{display:none}
+article h2{font-size:18px}article .diagram{margin:10px 0;padding:8px;font-size:13px}.diagram:hover{border-color:#689ada}
+article .diff-rule{font-size:13px;margin-top:10px;border-left:2px solid #aedbc6;padding:0 0 0 9px}
+.diff-rule.edit{border-color:#ffca87}.diff-rule b{display:block}
+.diagram-modal{padding:16px 3vw;overflow:auto}.diagram-modal svg{width:min(94vw,600px);max-height:none}.diagram-modal.wide svg{width:min(94vw,1150px);min-width:840px}
+.diagram-modal button{position:sticky;top:6px;background:#fff;border:1px solid #dae5f1;border-radius:6px;color:#215ca8}
+.diagram-modal h2{font-size:20px}
+.no-tags .change{display:none}
+article .route-note{font-size:13px;color:#566d89}
+@media(max-width:650px){nav a{width:100%}}

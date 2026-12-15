@@ -7,5 +7,5 @@ shutil.copytree(src,dst)
 # Deployment-only relocation, leaving protected mobile runtime source untouched.
 for p in dst.rglob('*'):
  if p.suffix in ('.html','.js','.css'):
-  s=p.read_text();s=s.replace('"/assets/','"./assets/').replace("'/assets/","'./assets/").replace('`/assets/','`./assets/').replace('url(/assets/','url(../assets/');p.write_text(s)
+  s=p.read_text().replace('`/cpay.js?', '`./cpay.js?');s=s.replace('"/assets/','"./assets/').replace("'/assets/","'./assets/").replace('`/assets/','`./assets/').replace('url(/assets/','url(../assets/');p.write_text(s)
 print(dst)

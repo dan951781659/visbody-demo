@@ -1,0 +1,226 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>积分计费机制-产品需求文档-v2.4.1</title><style>*{box-sizing:border-box}body{margin:auto;background:#f4f7fc;color:#203650;font:16px/1.85 system-ui;max-width:1240px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px}aside{position:sticky;top:0;height:100vh;overflow:auto;padding:36px 12px}aside a{display:block;font-size:14px;margin:8px 0}a{color:#245ec1;text-decoration:none}a:hover{text-decoration:underline}main{padding:4vw;background:white;overflow-wrap:anywhere}h1,h2{line-height:1.4}h2{margin-top:2em;border-top:1px solid #e3ebf5;padding-top:1em}img{display:block;max-width:100%;max-height:720px;margin:20px auto;border:1px solid #dae4ef;border-radius:10px}img[src$='.svg']{width:100%;max-width:500px;padding:18px}table{border-collapse:collapse;font-size:14px;width:100%}td,th{border:1px solid #dae4ef;text-align:left;padding:8px}th{background:#eff5ff}blockquote{font-size:13px;color:#667891;margin:8px 0}@media(max-width:780px){body{display:block}aside{position:static;height:auto;padding:18px}aside a{display:inline-block;margin:4px 10px}table{display:block;overflow:auto}}</style><aside><a href="#overview">本次变更与三端业务流程</a><strong>WellnessHub · v2.4.1</strong><a href="#限免订单与积分核对">限免订单与积分核对</a><a href="#业务流程">业务流程</a><a href="#上线初始化">上线初始化</a><a href="#后台配置">后台配置</a><a href="#下单、用券与积分到账">下单、用券与积分到账</a><a href="#使用、补购与活动发放">使用、补购与活动发放</a><a href="#验收场景">验收场景</a><a href="#三端使用同一积分机制">三端使用同一积分机制</a><a href="#操作流程与验收补充">操作流程与验收补充</a><a href="./积分计费机制-产品需求文档-v2.4.1.md" download>下载 Markdown</a></aside><main><h1 id="WellnessHub-Pro-积分计费">WellnessHub Pro 积分计费</h1>
+<p><strong>v2.4.1</strong>　2026-12-15　·　<a href="./付费模式-完整需求文档.html#free-list">打开三端评审台</a></p>
+<p><a href="./WellnessHub-C端按次服务收费-PRD-v2.4.1.html">查看 C 端服务规则</a></p>
+<h2 id="overview">本次变更与三端业务流程</h2><p><strong>新增</strong>　大中台限免活动、新建限免活动、限免记录、总门店限时免费设置及 H5 免费解锁。</p><p><strong>修改</strong>　常规价格与积分规则支持限免，三端订单同步记录优惠与交付，客户积分流水按成功项核对。对比基线为 v2.3.0，本次 v2.4.1 更新评审展示，沿用 v2.4.0 的收费规则。</p><p>A、B、C 是三种互斥模式。B 和 C 在会员端汇合。符合条件的用户走 D 免费解锁，其余走 E 确认支付。点击图可查看原尺寸。</p><a href="./payment-241-assets/overview.svg" target="_blank" rel="noopener"><img alt="三端收费与交付泳道图" style="max-height:none;max-width:100%;padding:0;cursor:zoom-in" src="./payment-241-assets/overview.svg"></a><h2 id="限免订单与积分核对">限免订单与积分核对</h2>
+<p>限免免除用户应付金额。机构无需给用户发券，用户无需提前领券。<strong>活动积分发放</strong>增加客户积分，<strong>C 端限免</strong>由服务承担方消耗积分，代金券和体验券继续按原规则使用。</p>
+<table>
+<thead>
+<tr>
+<th>环节</th>
+<th>用户订单</th>
+<th>积分及名额</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>预览</td>
+<td>无订单</td>
+<td>不占名额，不扣分</td>
+</tr>
+<tr>
+<td>免费解锁</td>
+<td>冻结活动、商品、原价、优惠、币种和承担方，实付为零</td>
+<td>占一份，预留所含全部服务积分</td>
+</tr>
+<tr>
+<td>生成失败</td>
+<td>原订单免费重试</td>
+<td>保留预留，不实际扣分</td>
+</tr>
+<tr>
+<td>生成成功</td>
+<td>按交付项更新</td>
+<td>每个订单的每项服务只扣一次</td>
+</tr>
+<tr>
+<td>活动结束或停用</td>
+<td>新用户重新确认原价。已领取的继续使用</td>
+<td>不追收，不重复占用</td>
+</tr>
+</tbody>
+</table>
+<p>维塑统一模式使用平台额度，零元单不参与分佣。客户自主收费使用本机构积分池。预留降低可用额度，实际扣分时同步解除对应预留。额度不足时拦截领取或购买，禁止自动转收费。历史退款仅供查询。</p>
+<p>按当前默认值，10 份组合预计最多消耗 800 分。用户领取一份先预留 80 分。解读完成扣 10 分，大纲保留 70 分待交付。大纲重试成功后再扣 70 分，合计只占一个名额。</p>
+<p><img alt="业务流程图 · C 端限免记录" src="./payment-241-assets/free-records.svg" /></p>
+<p><img alt="限免记录按订单显示承担方和交付积分" src="./payment-240-assets/free-records.jpg" /></p>
+<h2 id="业务流程">业务流程</h2>
+<p><img alt="业务流程图 · 套餐赠送积分" src="./payment-241-assets/module-3.svg" /></p>
+<p><img alt="业务流程图 · 套餐购买与代金券" src="./payment-241-assets/module-4.svg" /></p>
+<p>客户总门店使用一个积分池，有权限的子门店共用余额。客户在「我的套餐」查看余额与有效期，在「积分使用记录」查看使用和到账记录，在「缴费记录」查看订单明细。</p>
+<h2 id="上线初始化">上线初始化</h2>
+<p>以下为迁移方案。折算取整、历史永久档初始额度和有效期须在执行迁移前确认。</p>
+<table>
+<thead>
+<tr>
+<th>上线时的设备权益</th>
+<th>初始化处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>有效月付／年付</td>
+<td>按设备计算「该档每台赠分 × 当前付费周期剩余时长 ÷ 该周期总时长」，再汇总到所属客户。Demo 按设备向下取整，月付剩 15 / 30 天发 250 分。</td>
+</tr>
+<tr>
+<td>已到期／Basic</td>
+<td>不发套餐积分。</td>
+</tr>
+<tr>
+<td>仍在免费体验期</td>
+<td>按剩余体验天数核算独立体验额度，随体验期结束失效。</td>
+</tr>
+<tr>
+<td>历史永久 Pro</td>
+<td>单列待确认。新购永久档的暂定赠分为 20,000 分／台，历史初始化额度另行确定。</td>
+</tr>
+</tbody>
+</table>
+<p>以上线时点为界，预览客户、设备、权益周期和预计发放量，核对后入账。已生效的存量周期走初始化，跨上线时点尚未生效的订单在生效后走订单发放。每个设备权益周期只归属一种发放路径。初始化以客户、设备及权益周期去重，重跑仅补写漏项。入账记录「上线初始化」及对应权益来源。</p>
+<blockquote>
+<p>历史页面参考图，当前交互以最终 Demo 为准。</p>
+</blockquote>
+<p><img alt="后台积分账户与初始化" src="./积分计费机制-产品需求文档-assets/后台积分账户.png" /></p>
+<h2 id="后台配置">后台配置</h2>
+<ul>
+<li><strong>付费模式 → 编辑。</strong> 按周期配置套餐赠分。月付默认 500 分／台，年付 5,000 分／台，永久暂定 20,000 分／台，购买时一次性发放。相同档位采用统一赠分规则，付费价格沿用现有国家、币种与阶梯折扣规则。</li>
+<li><strong>积分模式配置 → 编辑。</strong> 默认只读。有积分配置权限的运营人员可以编辑、保存或取消。这里统一维护 AI 扣分与积分包价格。AI 默认报告解读 10 分、训练大纲 70 分、自由对话 1 分。积分包按档位和币种配置价格，并可配置自定义额度校验范围。客户端 Demo 演示固定档位购买。</li>
+<li>保存后新订单和新发起的 AI 请求使用新规则。已确认订单保存价格、优惠及赠分快照，按快照入账。取消编辑恢复已保存的值。</li>
+</ul>
+<blockquote>
+<p>历史页面参考图，当前交互以最终 Demo 为准。</p>
+</blockquote>
+<p><img alt="套餐赠送积分配置" src="./积分计费机制-产品需求文档-assets/后台付费模式.png" /></p>
+<p><img alt="通用扣分规则与积分包定价" src="./payment-240-assets/admin-points.jpg" /></p>
+<h2 id="下单、用券与积分到账">下单、用券与积分到账</h2>
+<ol>
+<li>客户在「我的套餐」选设备、周期和优惠券，确认页并列展示优惠额、实付与预计到账。<strong>代金券减价不减分</strong>。赠分按「该档每台赠分 × 对应设备数」计算。两台月付使用代金券后仍获 1,000 分。</li>
+<li>支付成功且订单生效后，积分入账一次。失败或待生效时不入账，重复支付回调不重复发放。全额抵扣订单以现有订单系统确认结算成功并生效为触发条件，该分支需接入后验收。</li>
+<li>订单详情展示优惠券、优惠额、实付和实际到账积分。余额同步更新。</li>
+<li>免费体验券按固定天数、以 2,000 分／月折算独立体验额度，体验期只扣这笔额度。折算取整待确认。时间券延长对应权益期限，赠分仍按所购档位计算。</li>
+</ol>
+<blockquote>
+<p>历史页面参考图，当前交互以最终 Demo 为准。</p>
+</blockquote>
+<p><img alt="我的套餐" src="./积分计费机制-产品需求文档-assets/客户端我的套餐.png" /></p>
+<blockquote>
+<p>历史页面参考图，当前交互以最终 Demo 为准。</p>
+</blockquote>
+<p><img alt="永久档赠分" src="./积分计费机制-产品需求文档-assets/客户端永久档.png" /></p>
+<blockquote>
+<p>历史页面参考图，当前交互以最终 Demo 为准。</p>
+</blockquote>
+<p><img alt="代金券结算预览" src="./积分计费机制-产品需求文档-assets/客户端代金券.png" /></p>
+<blockquote>
+<p>历史页面参考图，当前交互以最终 Demo 为准。</p>
+</blockquote>
+<p><img alt="订单详情与到账" src="./积分计费机制-产品需求文档-assets/客户端订单到账.png" /></p>
+<h2 id="使用、补购与活动发放">使用、补购与活动发放</h2>
+<ul>
+<li><strong>AI 扣分。</strong> 发起前校验权益与余额，成功后扣减并记流水，失败可重试。余额不足展示当前余额、所需积分和购买入口。有效 Pro 客户可主动购买积分包，支付成功即到账，Pro 到期时间沿用原权益。</li>
+<li><strong>活动发放。</strong> 优惠券管理 → 新建积分发放 → 审核通过 → 独立发放页选客户 → 确认 → 后台记录与客户端到账。仅有效 Pro 客户可发，成功立即进入统一积分池，不需要领取、不延长 Pro、不生成支付订单。</li>
+</ul>
+<h3 id="优惠券管理：积分发放类型">优惠券管理：积分发放类型</h3>
+<p>新建沿用现有居中弹窗，客户选择移到独立发放页面。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>规则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>优惠券名称</td>
+<td>必填。到账记录显示该活动名称。</td>
+</tr>
+<tr>
+<td>适用类型</td>
+<td>固定 Pro。</td>
+</tr>
+<tr>
+<td>优惠券类型</td>
+<td>新增积分发放。保留代金券与免费体验券。</td>
+</tr>
+<tr>
+<td>有效期</td>
+<td>起止时间必填，开始不得晚于结束。限制运营发放时间，到账后积分沿用积分池有效期。</td>
+</tr>
+<tr>
+<td>每位客户发放积分</td>
+<td>正整数，替换优惠价格，不显示币种。首次成功发放后锁定类型与额度。</td>
+</tr>
+<tr>
+<td>数量</td>
+<td>正整数，一份对应一位客户。总数量不可小于已成功发放份数。</td>
+</tr>
+</tbody>
+</table>
+<p>独立发放页沿用批次、客户 ID／名称／账户名搜索、国家筛选和客户表格。积分类型每客户固定一份，展示每人积分、剩余份数、Pro 状态与不可发原因。确认前展示目标人数、已发人数和预计新增积分总量。</p>
+<ul>
+<li>提交复核审核状态、活动期限、禁用状态、Pro 资格及剩余份数。</li>
+<li>同一活动与客户只入账一次。处理中预占份数，成功占用、失败释放。生产系统原子更新份数和积分账本，不能仅用前端禁用按钮防重。</li>
+<li>发放结果属于独立的「优惠券使用记录」页，不属于「优惠券管理」列表。进入后侧栏与顶部页签选中「优惠券使用记录」。管理页只负责活动配置、编辑和发放入口。记录页支持按活动名称、客户 ID／名称搜索，展示批次／活动、客户 ID、客户名称、额度／积分、操作人、时间、结果和操作。</li>
+<li>预置成功、资格不符、失败待重试、重复发放拦截，以及代金券已使用和体验券已领取记录。仅失败积分记录可重试，执行时重新校验。成功记录不提供重复发放操作，不能重复增加余额或占用份数。</li>
+<li>“重置活动示例”需再次确认，仅恢复预置活动、记录与对应流水，不删除手工新建活动。</li>
+<li>Demo 仅模拟审核、编辑后回待审核。真实审核权限与重审机制须沿用现有系统，尚未完成细则核对。</li>
+<li>客户付费管理只维护 Basic／Pro 权益状态。套餐赠分仍由订单结算且生效触发，上线初始化保留在评审文档独立模块。</li>
+</ul>
+<p>客户端保留现有 WellnessHub 品牌栏、导航与套餐设备列表，仅增加余额及到账表格。活动到账显示来源、活动名、到账时间、积分。代金券减价不减分，体验券独立额度规则不变。</p>
+<ul>
+<li><strong>到期。</strong> 有任一有效 Pro 时账户积分可用。全部到期后清零，停用耗分 AI 和购买积分包，续费生效后重新发分。Demo 暂按永久 Pro 可维持积分池演示，正式有效期规则待确认。</li>
+</ul>
+<blockquote>
+<p>历史页面参考图，当前交互以最终 Demo 为准。</p>
+</blockquote>
+<p><img alt="后台优惠券活动配置" src="./积分计费机制-产品需求文档-assets/后台活动积分发放.png" /></p>
+<blockquote>
+<p>历史页面参考图，当前交互以最终 Demo 为准。</p>
+</blockquote>
+<p><img alt="客户端到账记录" src="./积分计费机制-产品需求文档-assets/客户端发放流水.png" /></p>
+<h2 id="验收场景">验收场景</h2>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>编辑扣分规则后取消，再次打开</td>
+<td>显示原配置。保存后新操作读取新值。</td>
+</tr>
+<tr>
+<td>月付剩一半，初始化重复执行</td>
+<td>同一权益周期只入账 250 分。跨上线待生效订单由订单路径发放一次。</td>
+</tr>
+<tr>
+<td>活动发放 100 分</td>
+<td>有效 Pro 客户到账 100 分，后台可查发放记录，客户端可查活动名称与到账时间。重复提交保持余额，失败可重试。</td>
+</tr>
+<tr>
+<td>单台月付 ¥129，使用 ¥50 代金券</td>
+<td>实付 ¥79，订单生效后到账 500 分，预览、订单与余额一致。</td>
+</tr>
+<tr>
+<td>AI 失败、积分不足、全部 Pro 到期</td>
+<td>分别验证失败不扣、余额不足拦截并可补购、到期清零后可续费恢复。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="三端使用同一积分机制">三端使用同一积分机制</h2>
+<ul>
+<li>B 端套餐赠分、积分包和活动发放进入客户统一积分池。C 端支付订单不会给客户充值积分。</li>
+<li>客户收费模式下，C 端完整服务生成成功仍扣所属 B 客户的积分。免费摘要不扣分、不消耗服务次数、不算交付。失败重试不重复购买，成功结果不重复扣分。</li>
+<li>维塑模式采用通用能力扣分规则，但使用独立模拟额度，不扣 B 客户池。正式额度来源和有效期待确认。C 端仅含 AI 报告解读及训练大纲，AI 咨询本期仅 B 端提供。</li>
+<li>当前三端不支持在线申请退款。历史订单的退款记录可以查询，不新增申请、审批或执行入口。</li>
+</ul>
+<h2 id="操作流程与验收补充">操作流程与验收补充</h2>
+<p><img alt="业务流程图 · 活动积分发放" src="./payment-241-assets/admin-grant.svg" /></p>
+<p><img alt="业务流程图 · 发放结果与记录" src="./payment-241-assets/coupon-records.svg" /></p>
+<p><img alt="优惠券使用记录中的积分发放" src="./payment-240-assets/coupon-records.jpg" /></p>
+<ul>
+<li>从“优惠券管理”进入活动列表，从“优惠券使用记录”进入发放结果，切换后两处选中状态及页面标题对应。</li>
+<li>有效 Pro 客户领取活动 100 分后，后台成功记录、客户端余额和活动到账流水一致。重复提交及刷新不重复入账。</li>
+<li>新增 C 端免费摘要不影响积分余额。完整生成成功才出现能力消费流水。客户模式与维塑模式分别核对扣分账户。</li>
+</ul></main></html>

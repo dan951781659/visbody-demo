@@ -1222,7 +1222,7 @@
       }
     }
   </style>
-<link rel="stylesheet" href="./platform.css"><link rel="stylesheet" href="../shared/cpay-desktop.css?v=2.2.0-release"></head>
+<link rel="stylesheet" href="./platform.css"><link rel="stylesheet" href="../shared/cpay-desktop.css?v=2.4.0-release"></head>
 <body>
   <div class="app">
     <aside class="sidebar">
@@ -1314,7 +1314,7 @@
     </div>
   </div>
 
-  <script src="./rollout.js"></script><script src="../shared/cpay.js?v=2.3.0-release"></script><script src="../shared/cpay-desktop.js?v=2.2.0-release"></script>
+  <script src="./rollout.js"></script><script src="../shared/cpay.js?v=2.4.0-release"></script><script src="../shared/offers.js"></script><script src="../shared/cpay-desktop.js?v=2.4.0-release"></script>
   <script>
     const plan = {
       monthPrice: 129,
@@ -3070,6 +3070,7 @@
     });
 
     function showReviewPage(page) {
+      if(page==='free-store'){window.cpNavigate('cpay-store');requestAnimationFrame(()=>document.querySelector('#of-hub')?.scrollIntoView({block:'center'}));return;}
       if(page?.startsWith("cpay-")) window.cpNavigate(page);
       state.modal = null;
       if (page === 'renew') goRenew();

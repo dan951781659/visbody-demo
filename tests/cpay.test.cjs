@@ -28,3 +28,47 @@ test('bundle does not sell an already purchased other service again',()=>{const 
 test('completed training remains readable when profile is missing and Pro expired',()=>{const c=env();setup(c);const i=reportInput(),p=c.getSummary(i,'training'),o=c.createFromSummary(p.key,c.getQuote(i,'training'));c.pay(o.id);c.generateFull(o.id,'training');setup(c,{pro:false,healthReady:false,previewOutcome:'failed'});assert.equal(c.readFull(o.id,'training').chapters.length,6);assert.equal(c.orderSummary(o.id,'training').key,p.key);assert.throws(()=>c.getSummary(reportInput('new'),'training'));});
 test('a pending order quote uses its immutable amount, not today display price',()=>{const c=env();setup(c);c.seedExamples();const o=c.state().orders.find(o=>o.id==='EX22-0');assert.equal(c.getQuote(o.inputSnapshot,'ai').amount,o.amount);});
 test('all four locales have matching UI keys',()=>{const c=env();const keys=Object.keys(c.publicCopy('zh')).sort();for(const l of ['en','de','ar'])assert.equal(JSON.stringify(Object.keys(c.publicCopy(l)).sort()),JSON.stringify(keys));});
+function prepare(c,id,type='ai'){
+ const i=reportInput(id),p=c.getSummary(i,type),q=c.getQuote(i,type);
+ return {q,claim:()=>c.createFromSummary(p.key,q)};
+}
+for(const mode of ['customer','platform'])test(mode+' free preview, double click, retry and single debit',()=>{
+ const c=env();c.scene(mode);const before=c.balance(mode),a=prepare(c,'r');
+ assert.equal(a.q.free,true);assert.equal(c.reserved(mode),0);
+ const o=a.claim();assert.equal(o.id,a.claim().id);assert.equal(o.amount,0);assert.equal(o.discount,a.q.original);
+ assert.equal(c.reserved(mode),10);assert.equal(prepare(c,'another').q.reason,'used');
+ c.generateFull(o.id,'ai',false);assert.equal(c.balance(mode),before);
+ c.activity(c.state().activities[0],'stop');c.generateFull(o.id,'ai');c.generateFull(o.id,'ai');
+ assert.equal(c.balance(mode),before-10);assert.equal(c.reserved(mode),0);
+ c.resetExamples();assert.ok(c.queryPayment(o.id));assert.equal(c.state().orders.filter(o=>o.activityId==='EX24').length,1);
+});
+test('last token, stale quote, original price requires new confirmation',()=>{
+ const c=env();c.scene('platform');const s=c.state();s.activities[0].limit=1;c.save(s);
+ const x=prepare(c,'one'),y=prepare(c,'two');x.claim();assert.throws(y.claim,/priceChanged/);
+ const z=prepare(c,'two');assert.equal(z.q.reason,'soldOut');assert.equal(z.claim().status,'pending');
+});
+test('customer free bundle reserves both, delivers separately even after campaign stop',()=>{
+ const c=env();c.scene('customer');const s=c.state();s.customer.sale=s.activities[0].product='bundle';c.save(s);
+ const o=prepare(c,'r').claim();assert.equal(c.reserved('customer'),80);c.generateFull(o.id,'ai');
+ assert.equal(c.reserved('customer'),70);c.activity(s.activities[0],'stop');assert.equal(prepare(c,'r','training').q.orderId,o.id);
+ c.generateFull(o.id,'training');assert.equal(c.balance('customer'),340);
+});
+test('review, overlap, measurement window and stop',()=>{
+ const c=env();c.scene('platform');c.clearScene();
+ const a={name:'Test',mode:'platform',orgs:['10086','10089'],product:'ai',start:c.localMinute('10086'),end:'2099-11-12T00:00',limit:10,per:1,scope:'new'};
+ const v=c.activity(a);assert.equal(c.phase(v),'待审核');assert.throws(()=>c.activity(a),/重叠/);
+ c.activity(v,'approve');assert.equal(prepare(c,'old').q.reason,'report');
+ const i={...reportInput('current'),date:a.start};const p=c.getSummary(i,'ai'),q=c.getQuote(i,'ai');assert.ok(q.free);
+ c.activity(v,'stop');assert.throws(()=>c.createFromSummary(p.key,q),/priceChanged/);
+});
+test('inactive and exhausted scenarios never silently unlock',()=>{
+ const c=env();for(const kind of ['ended','soldOut','used']){c.scene(kind);assert.ok(prepare(c,'x').q.amount>0)}
+ for(const kind of ['quota','expired']){c.scene(kind);assert.throws(()=>prepare(c,'y'))}
+ c.scene('partial');const o=c.orders('user')[0];c.generateFull(o.id,'training');assert.equal(c.balance('platform'),1920);
+});
+test('manual activity replaces fixture, survives reset and owns new reports',()=>{
+ const c=env();c.scene('customer');
+ const a=c.activity({name:'手动活动',mode:'customer',orgs:['10086'],product:'ai',scope:'all',start:c.localMinute('10086'),end:'2099-12-31T23:59',per:1,limit:2});
+ const x=prepare(c,'manual');assert.equal(x.q.activityId,a.id);const o=x.claim();
+ c.resetExamples();assert.ok(c.state().activities.some(t=>t.id===a.id));assert.equal(c.queryPayment(o.id).amount,0);
+});

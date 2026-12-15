@@ -208,7 +208,7 @@
     #campaignConfirm {border:1px solid #e1e4e9;border-radius:6px;padding:20px;max-width:90vw}
     #campaignConfirm::backdrop {background:#18233755}
 </style>
-<link rel="stylesheet" href="./platform.css"><link rel="stylesheet" href="../shared/cpay-desktop.css?v=2.2.0-release"></head>
+<link rel="stylesheet" href="./platform.css"><link rel="stylesheet" href="../shared/cpay-desktop.css?v=2.4.0-release"></head>
 <body>
   <div class="admin-root">
     <header class="admin-header">
@@ -264,7 +264,7 @@
                 <p id="rolloutResult" role="status"></p>
               </div>
             </section>
-<section class="page" id="page-coupons">
+<section class="page" id="page-free"></section><section class="page" id="page-coupons"><div class="cp-tabs"><button class="active" id="standard-tab"></button><button id="limited-tab"></button></div>
 <div id="couponList"><div class="coupon-toolbar"><button class="btn primary" id="newCampaign">＋ 新建</button><div><input id="campaignSearch" placeholder="请输入优惠券批次/名称查询"><select id="campaignFilter"><option value="">全部类型</option><option>积分发放</option><option>代金券</option><option>免费体验券</option></select><button class="btn primary" id="searchCampaign">查询</button></div></div>
 <div class="status-tabs"><button data-status="已通过" class="active">已通过</button><button data-status="待审核">待审核</button><button data-status="已禁用/拒绝/过期">已禁用/拒绝/过期</button></div>
 <div class="table-scroll"><table class="data-table"><thead><tr><th>序号</th><th>优惠券批次</th><th>优惠券名称</th><th>适用类型</th><th>优惠券类型</th><th>每客户积分 / 优惠</th><th>有效期</th><th>生成数量/份</th><th>剩余数量/份</th><th>创建时间</th><th>状态</th><th>操作</th></tr></thead><tbody id="campaignRows"></tbody></table></div><p id="campaignCount"></p></div>
@@ -594,7 +594,7 @@
   <div class="toast" id="toast" role="status"></div>
 
   <script src="../pro-points/rollout.js"></script>
-  <script src="./campaigns.js?v=2.2.0-release"></script><script src="../shared/cpay.js?v=2.3.0-release"></script><script src="../shared/cpay-desktop.js?v=2.2.0-release"></script>
+  <script src="./campaigns.js?v=2.4.0-release"></script><script src="../shared/cpay.js?v=2.4.0-release"></script><script src="../shared/offers.js"></script><script src="../shared/cpay-desktop.js?v=2.4.0-release"></script>
   <script>
 (function () {
   /** 与 demo2-pro-upgrade-page.html buildPaymentRows('normal') 同源示例数据 */
@@ -653,6 +653,13 @@
 
   function setView(id) {
     state.view = id;
+    const free=id.startsWith('free-');
+    if(free)Offers.admin(document.getElementById('page-free'),id);
+    const log=id==='free-records'||id==='coupon-records';
+    document.getElementById('standard-tab').textContent=log?'优惠券使用记录':'优惠券管理';
+    const limited=document.getElementById('limited-tab');limited.textContent=log?'C 端限免记录':'C 端限免活动';
+    limited.onclick=()=>setView(log?'free-records':'free-list');
+    if(free)id=log?'coupon-records':'coupons';
     const records = id === 'coupon-records';
     document.getElementById('couponRecordsNav').classList.toggle('active', records);
     if(id.startsWith('cpay-')) CPDesktop.render(document.getElementById('page-'+id),id.slice(5));
@@ -665,7 +672,7 @@
       b.classList.toggle('active', b.dataset.view === id);
     });
     document.querySelectorAll('.page').forEach((p) => {
-      p.classList.toggle('active', p.id === 'page-' + (records ? 'coupons' : id));
+      p.classList.toggle('active', p.id === 'page-' + (free?'free':records ? 'coupons' : id));
     });
     if (id === 'customer-payment') {
       const list = document.getElementById('panel-customer-list');
@@ -966,6 +973,7 @@
   function showReviewPage(page) {
     if (page?.startsWith("cpay-")) setView(page);
     document.querySelectorAll('dialog[open]').forEach(d => d.close());
+    if(page?.startsWith('free-'))setView(page);
     if (page === 'mode-form') openModeForm(true);
     if (page === 'points-mode') setView('points-mode');
     if (page === 'coupons' || page === 'rollout') { setView(page); if (page === 'coupons') campaignPanel('couponList'); }
