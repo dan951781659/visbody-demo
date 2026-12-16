@@ -1,0 +1,630 @@
+{
+  "revision": 0,
+  "templates": [
+    {
+      "id": "cardio",
+      "title": "有氧燃脂",
+      "cover": "ms-w-front.jpg",
+      "actions": [
+        {
+          "exercise": "rowing_warmup",
+          "usesKg": false,
+          "sets": [
+            {
+              "mode": "standard",
+              "rm": null,
+              "weightKg": null,
+              "reps": 12,
+              "rest": 30
+            },
+            {
+              "mode": "standard",
+              "rm": null,
+              "weightKg": null,
+              "reps": 12,
+              "rest": 30
+            }
+          ]
+        },
+        {
+          "exercise": "rowing_interval",
+          "usesKg": false,
+          "sets": [
+            {
+              "mode": "standard",
+              "rm": null,
+              "weightKg": null,
+              "reps": 16,
+              "rest": 45
+            },
+            {
+              "mode": "standard",
+              "rm": null,
+              "weightKg": null,
+              "reps": 16,
+              "rest": 45
+            },
+            {
+              "mode": "standard",
+              "rm": null,
+              "weightKg": null,
+              "reps": 16,
+              "rest": 45
+            },
+            {
+              "mode": "standard",
+              "rm": null,
+              "weightKg": null,
+              "reps": 16,
+              "rest": 45
+            }
+          ]
+        },
+        {
+          "exercise": "cardio",
+          "usesKg": false,
+          "sets": [
+            {
+              "mode": "standard",
+              "rm": null,
+              "weightKg": null,
+              "reps": 12,
+              "rest": 30
+            },
+            {
+              "mode": "standard",
+              "rm": null,
+              "weightKg": null,
+              "reps": 12,
+              "rest": 30
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stretch",
+      "title": "拉伸康复",
+      "cover": "ms-p-side.jpg",
+      "actions": [
+        {
+          "exercise": "thoracic_rotation",
+          "usesKg": false,
+          "sets": [
+            {
+              "mode": "bodyweight",
+              "rm": null,
+              "weightKg": null,
+              "reps": 10,
+              "rest": 20
+            },
+            {
+              "mode": "bodyweight",
+              "rm": null,
+              "weightKg": null,
+              "reps": 10,
+              "rest": 20
+            }
+          ]
+        },
+        {
+          "exercise": "band_pull_apart",
+          "usesKg": false,
+          "sets": [
+            {
+              "mode": "standard",
+              "rm": null,
+              "weightKg": null,
+              "reps": 12,
+              "rest": 20
+            },
+            {
+              "mode": "standard",
+              "rm": null,
+              "weightKg": null,
+              "reps": 12,
+              "rest": 20
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shoulder-back-basics",
+      "title": "肩背基础",
+      "cover": "ms-s-row.jpg",
+      "description": "练习肩胛控制和上背部发力。",
+      "actions": [
+        {
+          "exercise": "row",
+          "usesKg": true,
+          "sets": [
+            {
+              "mode": "standard",
+              "weightKg": 5,
+              "reps": 10,
+              "rest": 45
+            },
+            {
+              "mode": "standard",
+              "weightKg": 5,
+              "reps": 10,
+              "rest": 45
+            }
+          ]
+        },
+        {
+          "exercise": "lat",
+          "usesKg": true,
+          "sets": [
+            {
+              "mode": "standard",
+              "weightKg": 5,
+              "reps": 10,
+              "rest": 45
+            },
+            {
+              "mode": "standard",
+              "weightKg": 5,
+              "reps": 10,
+              "rest": 45
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "row",
+      "muscleGroups": ["背部", "手臂"],
+      "name": "坐姿划船",
+      "equipment": "双手柄",
+      "category": "力量",
+      "image": "ms-s-row.jpg",
+      "reps": 12,
+      "restricted": false,
+      "status": "active"
+    },
+    {
+      "id": "lat",
+      "muscleGroups": ["背部", "手臂"],
+      "name": "高位下拉",
+      "equipment": "长杆",
+      "category": "力量",
+      "image": "ms-s-lat.jpg",
+      "reps": 12,
+      "restricted": false,
+      "status": "active"
+    },
+    {
+      "id": "chop",
+      "muscleGroups": ["腹部", "腰部"],
+      "name": "单臂斜拉",
+      "equipment": "单手柄",
+      "category": "力量",
+      "image": "ms-s-chop.jpg",
+      "reps": 10,
+      "restricted": false,
+      "status": "active"
+    },
+    {
+      "id": "curl",
+      "muscleGroups": ["手臂"],
+      "name": "弯举",
+      "equipment": "双手柄",
+      "category": "力量",
+      "image": "ms-s-curl.jpg",
+      "reps": 12,
+      "restricted": false,
+      "status": "active"
+    },
+    {
+      "id": "press",
+      "muscleGroups": ["肩部", "手臂"],
+      "name": "站姿推举",
+      "equipment": "双手柄",
+      "category": "力量",
+      "image": "ms-s-stand.jpg",
+      "reps": 12,
+      "restricted": false,
+      "status": "active"
+    },
+    {
+      "id": "kneel",
+      "muscleGroups": ["腹部", "背部", "肩部"],
+      "name": "跪姿直臂划船",
+      "equipment": "脚踏板 + 软垫",
+      "category": "普拉提",
+      "image": "ms-p-kneel.jpg",
+      "reps": 10,
+      "restricted": false,
+      "status": "active"
+    },
+    {
+      "id": "side",
+      "muscleGroups": ["臀部", "大腿"],
+      "name": "侧卧开合",
+      "equipment": "脚环",
+      "category": "普拉提",
+      "image": "ms-p-side.jpg",
+      "reps": 12,
+      "restricted": false,
+      "status": "active"
+    },
+    {
+      "id": "plank",
+      "muscleGroups": ["腹部", "腰部", "肩部"],
+      "name": "平板支撑拉",
+      "equipment": "软垫",
+      "category": "普拉提",
+      "image": "ms-p-plank.jpg",
+      "reps": 12,
+      "restricted": false,
+      "status": "active"
+    },
+    {
+      "id": "cardio",
+      "muscleGroups": ["背部", "手臂", "臀部", "大腿"],
+      "name": "阻力划船",
+      "equipment": "划船座",
+      "category": "有氧",
+      "image": "ms-w-front.jpg",
+      "reps": 12,
+      "restricted": false,
+      "status": "active"
+    },
+    {
+      "id": "db_bent_row",
+      "muscleGroups": ["背部", "腰部", "手臂"],
+      "name": "哑铃俯身划船",
+      "equipment": "哑铃",
+      "category": "力量",
+      "image": "ex/db_bent_row.webp",
+      "reps": 12,
+      "restricted": false,
+      "status": "active"
+    },
+    {
+      "id": "db_one_arm_row",
+      "muscleGroups": ["背部", "手臂"],
+      "name": "单臂哑铃划船",
+      "equipment": "哑铃 · 训练凳",
+      "category": "力量",
+      "image": "ex/db_one_arm_row.webp",
+      "reps": 12,
+      "restricted": false,
+      "status": "active"
+    },
+    {
+      "id": "band_kneel_pulldown",
+      "muscleGroups": ["背部", "手臂"],
+      "name": "跪姿弹力带下拉",
+      "equipment": "弹力带",
+      "category": "力量",
+      "image": "ex/band_kneel_pulldown.webp",
+      "reps": 12,
+      "restricted": false,
+      "status": "active"
+    },
+    {
+      "id": "db_seated_press",
+      "muscleGroups": ["肩部", "手臂"],
+      "name": "哑铃坐姿推举",
+      "equipment": "哑铃 · 训练凳",
+      "category": "力量",
+      "image": "ex/db_seated_press.webp",
+      "reps": 12,
+      "restricted": false,
+      "status": "active"
+    },
+    {
+      "id": "db_lateral_raise",
+      "muscleGroups": ["肩部"],
+      "name": "哑铃侧平举",
+      "equipment": "哑铃",
+      "category": "力量",
+      "image": "ex/db_lateral_raise.webp",
+      "reps": 12,
+      "restricted": false,
+      "status": "active"
+    },
+    {
+      "id": "goblet_squat",
+      "muscleGroups": ["臀部", "大腿"],
+      "name": "哑铃高脚杯深蹲",
+      "equipment": "哑铃",
+      "category": "力量",
+      "image": "ex/goblet_squat.webp",
+      "reps": 12,
+      "restricted": false,
+      "status": "active"
+    },
+    {
+      "id": "bird_dog",
+      "muscleGroups": ["腹部", "腰部", "臀部"],
+      "name": "鸟狗式",
+      "equipment": "瑜伽垫",
+      "category": "普拉提",
+      "image": "ex/bird_dog.webp",
+      "reps": 10,
+      "restricted": false,
+      "status": "active"
+    },
+    {
+      "id": "band_ext_rotation",
+      "muscleGroups": ["肩部"],
+      "name": "弹力带肩外旋",
+      "equipment": "弹力带",
+      "category": "拉伸康复",
+      "image": "ex/band_ext_rotation.webp",
+      "reps": 12,
+      "restricted": false,
+      "status": "active"
+    },
+    {
+      "id": "band_pull_apart",
+      "muscleGroups": ["肩部", "背部"],
+      "name": "弹力带拉开",
+      "equipment": "弹力带",
+      "category": "拉伸康复",
+      "image": "ex/band_pull_apart.webp",
+      "reps": 12,
+      "restricted": false,
+      "status": "active"
+    },
+    {
+      "id": "thoracic_rotation",
+      "muscleGroups": ["背部", "胸部"],
+      "name": "跪姿胸椎旋转",
+      "equipment": "瑜伽垫",
+      "category": "拉伸康复",
+      "image": "ex/thoracic_rotation.webp",
+      "reps": 10,
+      "restricted": false,
+      "status": "active"
+    },
+    {
+      "id": "jumping_jack",
+      "muscleGroups": ["肩部", "大腿", "小腿"],
+      "name": "开合跳",
+      "equipment": "自重",
+      "category": "有氧",
+      "image": "ex/jumping_jack.webp",
+      "reps": 12,
+      "restricted": false,
+      "status": "active"
+    },
+    {
+      "id": "air_bike",
+      "muscleGroups": ["手臂", "肩部", "大腿", "小腿"],
+      "name": "风阻单车",
+      "equipment": "风阻单车",
+      "category": "有氧",
+      "image": "ex/air_bike.webp",
+      "reps": 12,
+      "restricted": false,
+      "status": "active"
+    },
+    {
+      "id": "row_close",
+      "muscleGroups": ["背部", "手臂"],
+      "name": "双手近距划船",
+      "equipment": "双手柄",
+      "category": "力量",
+      "image": "ms-s-row.jpg",
+      "reps": 12,
+      "restricted": false,
+      "status": "active"
+    },
+    {
+      "id": "lat_reverse",
+      "muscleGroups": ["背部", "手臂"],
+      "name": "反手高位下拉",
+      "equipment": "长杆",
+      "category": "力量",
+      "image": "ms-s-lat.jpg",
+      "reps": 12,
+      "restricted": false,
+      "status": "active"
+    },
+    {
+      "id": "chop_high",
+      "muscleGroups": ["腹部", "腰部", "肩部"],
+      "name": "高位单臂斜拉",
+      "equipment": "单手柄",
+      "category": "力量",
+      "image": "ms-s-chop.jpg",
+      "reps": 10,
+      "restricted": false,
+      "status": "active"
+    },
+    {
+      "id": "curl_single",
+      "muscleGroups": ["手臂"],
+      "name": "单臂弯举",
+      "equipment": "单手柄",
+      "category": "力量",
+      "image": "ms-s-curl.jpg",
+      "reps": 12,
+      "restricted": false,
+      "status": "active"
+    },
+    {
+      "id": "kneel_single",
+      "muscleGroups": ["腹部", "背部", "肩部"],
+      "name": "单臂跪姿划船",
+      "equipment": "脚踏板 + 软垫",
+      "category": "普拉提",
+      "image": "ms-p-kneel.jpg",
+      "reps": 10,
+      "restricted": false,
+      "status": "active"
+    },
+    {
+      "id": "rowing_warmup",
+      "muscleGroups": ["背部", "手臂", "大腿"],
+      "name": "划船热身",
+      "equipment": "划船座",
+      "category": "有氧",
+      "image": "ms-w-front.jpg",
+      "reps": 12,
+      "restricted": false,
+      "status": "active"
+    },
+    {
+      "id": "rowing_interval",
+      "muscleGroups": ["背部", "手臂", "臀部", "大腿"],
+      "name": "间歇划船",
+      "equipment": "划船座",
+      "category": "有氧",
+      "image": "ms-w-front.jpg",
+      "reps": 12,
+      "restricted": false,
+      "status": "active"
+    }
+  ],
+  "assessments": {
+    "standard": {
+      "label": "标准版",
+      "checks": [
+        {
+          "name": "坐姿划船",
+          "purpose": "双侧 · 测左右力量",
+          "load": "每侧 10 kg"
+        },
+        {
+          "name": "单臂斜拉 · 左",
+          "purpose": "测动作幅度",
+          "load": "每侧 6 kg"
+        },
+        {
+          "name": "单臂斜拉 · 右",
+          "purpose": "测动作幅度",
+          "load": "每侧 6 kg"
+        },
+        {
+          "name": "跪姿直臂划船",
+          "purpose": "测核心控制",
+          "load": "自重"
+        }
+      ]
+    },
+    "beginner": {
+      "label": "入门版",
+      "checks": [
+        {
+          "name": "坐姿划船",
+          "purpose": "双侧 · 测左右力量",
+          "load": "每侧 4 kg"
+        },
+        {
+          "name": "站姿推胸",
+          "purpose": "测动作控制",
+          "load": "每侧 3 kg"
+        },
+        {
+          "name": "站姿划船 · 单侧",
+          "purpose": "测左右幅度",
+          "load": "每侧 3 kg"
+        },
+        {
+          "name": "跪姿直臂划船",
+          "purpose": "测核心控制",
+          "load": "自重"
+        }
+      ]
+    },
+    "gentle": {
+      "label": "温和版",
+      "checks": [
+        {
+          "name": "坐姿划船",
+          "purpose": "双侧 · 测左右力量（轻负荷）",
+          "load": "每侧 2 kg"
+        },
+        {
+          "name": "坐姿肩外展",
+          "purpose": "只测活动度，不负重",
+          "load": "不负重"
+        },
+        {
+          "name": "坐姿抬腿",
+          "purpose": "测下肢控制",
+          "load": "不负重"
+        },
+        {
+          "name": "站立平衡",
+          "purpose": "测平衡，扶着设备",
+          "load": "自重"
+        }
+      ]
+    }
+  },
+  "installationGuides": {
+    "row": {
+      "id": "收起/双手柄",
+      "image": "ms-s-row.jpg"
+    },
+    "lat": {
+      "id": "收起/长杆",
+      "image": "ms-s-lat.jpg"
+    },
+    "chop": {
+      "id": "收起/单手柄",
+      "image": "ms-s-chop.jpg"
+    },
+    "curl": {
+      "id": "收起/双手柄",
+      "image": "ms-s-row.jpg"
+    },
+    "press": {
+      "id": "收起/双手柄",
+      "image": "ms-s-row.jpg"
+    },
+    "kneel": {
+      "id": "展开并锁定/脚踏板 + 软垫",
+      "image": "ms-p-kneel.jpg"
+    },
+    "side": {
+      "id": "展开并锁定/脚环",
+      "image": "ms-p-side.jpg"
+    },
+    "plank": {
+      "id": "展开并锁定/软垫",
+      "image": "ms-p-plank.jpg"
+    },
+    "cardio": {
+      "id": "/划船座",
+      "image": "training-cardio-row.webp"
+    },
+    "row_close": {
+      "id": "收起/双手柄",
+      "image": "ms-s-row.jpg"
+    },
+    "lat_reverse": {
+      "id": "收起/长杆",
+      "image": "ms-s-lat.jpg"
+    },
+    "chop_high": {
+      "id": "收起/单手柄",
+      "image": "ms-s-chop.jpg"
+    },
+    "curl_single": {
+      "id": "收起/单手柄",
+      "image": "ms-s-chop.jpg"
+    },
+    "kneel_single": {
+      "id": "展开并锁定/脚踏板 + 软垫",
+      "image": "ms-p-kneel.jpg"
+    },
+    "rowing_warmup": {
+      "id": "/划船座",
+      "image": "training-cardio-row.webp"
+    },
+    "rowing_interval": {
+      "id": "/划船座",
+      "image": "training-cardio-row.webp"
+    }
+  }
+}

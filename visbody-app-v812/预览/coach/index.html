@@ -1,0 +1,9 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Visbody 演示模式</title><body><script>
+const url = new URL(location.href);
+if (url.searchParams.has('module') || url.searchParams.has('report') || url.searchParams.has('scene') || url.searchParams.has('fixtureScene') || url.searchParams.has('tab')) {
+  location.replace('app.html'+location.search+location.hash);
+} else if (!url.searchParams.has('demo') && !url.searchParams.has('client')) {
+  url.searchParams.set('demo','pro-worker');
+  history.replaceState(null,'',url);
+}
+</script><script type="module" src="demo-shell.js"></script></body></html>

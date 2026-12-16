@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Visbody 训练系统流程总览</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #112440;
+      --muted: #455b77;
+      --line: #dbe4ef;
+      --paper: #f2f6fb;
+      --blue: #16478b;
+      --blue-bg: #edf5ff;
+      --green: #1b654f;
+      --green-bg: #eaf7f2;
+      --amber: #784716;
+      --amber-bg: #fff5e5;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font: 16px/1.65 "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; }
+    main { width: min(1240px, calc(100% - 48px)); margin: 0 auto 56px; }
+    header { color: #f7f9ff; background: #112b4c; padding: 42px 0 48px; }
+    header > div { width: min(1190px, calc(100% - 48px)); margin: auto; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { margin: 6px 0 10px; font-size: clamp(30px, 4.8vw, 54px); line-height: 1.25; letter-spacing: -.04em; }
+    h2 { font-size: clamp(22px, 3vw, 30px); line-height: 1.3; margin-bottom: 8px; }
+    h3 { font-size: 17px; line-height: 1.4; margin-bottom: 6px; }
+    header p { max-width: 780px; color: #d4e1f4; }
+    .brand { font-size: 13px; letter-spacing: .15em; font-weight: 700; }
+    nav { display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 16px 2px; border-bottom: 1px solid var(--line); }
+    a { color: #124e9b; text-underline-offset: .22em; }
+    nav a { font-weight: 650; }
+    :focus-visible { outline: 2px solid #346ac8; outline-offset: 4px; }
+    section { margin-top: 26px; scroll-margin-top: 18px; }
+    .subtitle, .panel p, .flow-card p { color: var(--muted); }
+    .panel { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: clamp(15px, 2.6vw, 30px); }
+    .diagram { margin: 14px 0 0; overflow-x: auto; padding-bottom: 4px; }
+    .diagram svg { width: 100%; min-width: 790px; display: block; }
+    .diagram text { text-anchor: middle; fill: var(--ink); font-family: inherit; }
+    .diagram .label { font-weight: 750; font-size: 21px; }
+    .diagram .detail { fill: var(--muted); font-size: 15px; }
+    .diagram .edge-label { font-size: 14px; fill: #604323; paint-order: stroke; stroke: #fff; stroke-width: 7; }
+    .diagram .edge { fill: none; stroke: #59718e; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+    .node { fill: var(--blue-bg); stroke: #a6c4e8; stroke-width: 1.5; }
+    .result { fill: var(--green-bg); stroke: #8cc3b0; stroke-width: 1.5; }
+    .decision { fill: var(--amber-bg); stroke: #cba378; stroke-width: 1.5; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+    .timeline { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .flow-card { padding: 17px; border: 1px solid var(--line); border-radius: 12px; background: #fcfdff; }
+    .flow-card span { display: block; color: var(--blue); font-size: 13px; font-weight: 750; margin-bottom: 5px; }
+    .timeline .flow-card { position: relative; border-top: 3px solid #4573b0; }
+    .timeline .flow-card:last-child { border-top-color: #348269; }
+    .timeline .flow-card:not(:last-child)::after {
+      content: "→"; position: absolute; right: -15px; top: 20px; z-index: 1;
+      width: 16px; text-align: center; color: var(--blue); background: #fff; font-weight: 750;
+    }
+    .row-flows { display: grid; gap: 13px; margin: 16px 0; }
+    .row-flows > div { display: grid; grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr) 24px minmax(0, 1fr); gap: 7px; align-items: stretch; }
+    .arrow { color: var(--blue); text-align: center; align-self: center; font-size: 20px; }
+    .row-flows .flow-card:last-child { background: var(--green-bg); }
+    .callout { margin-top: 15px; padding: 13px 16px; border-left: 3px solid #40846d; background: var(--green-bg); color: #285343; border-radius: 0 8px 8px 0; }
+    .table-wrap { overflow-x: auto; margin-top: 16px; }
+    table { width: 100%; min-width: 560px; border-collapse: collapse; }
+    th, td { padding: 12px 13px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { background: var(--blue-bg); color: var(--blue); }
+    td:first-child { white-space: nowrap; font-weight: 700; }
+    .links { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 16px; font-size: 14px; }
+    @media (max-width: 800px) {
+      main, header > div { width: calc(100% - 28px); }
+      header { padding: 32px 0; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .timeline .flow-card::after { display: none; }
+    }
+    @media (max-width: 520px) {
+      .grid, .row-flows > div { grid-template-columns: minmax(0, 1fr); }
+      .arrow { transform: rotate(90deg); line-height: 1; }
+    }
+    @media print {
+      body { background: #fff; font-size: 10pt; }
+      main, header > div { width: 100%; }
+      header { background: #fff; color: #112440; padding: 0 0 12px; }
+      header p { color: var(--muted); }
+      nav, .links { display: none; }
+      .panel { padding: 12px; break-inside: avoid; }
+      .diagram svg, table { min-width: 0; }
+    }
+  .entry-flow{margin:16px 0;padding:12px 16px;background:#f8fbff;border:1px solid var(--line);border-radius:12px}
+    .entry-flow summary{cursor:pointer;color:#124e9b;font-weight:650}
+    .entry-flow figure{margin:16px auto 0;width:100%;max-width:560px}
+    .entry-flow figcaption{text-align:center;margin-bottom:10px;font-weight:600}
+    .entry-flow svg{display:block;width:100%;height:auto}
+    .enrollment-flowchart text{font:600 15px system-ui,"Microsoft YaHei",sans-serif;fill:#203551;text-anchor:middle}
+.enrollment-flowchart .flow-step{fill:#fff;stroke:#a8bcd5;stroke-width:1.4}
+.enrollment-flowchart .flow-choice{fill:#ebf4ff;stroke:#5d91cd;stroke-width:1.5}
+.enrollment-flowchart .flow-terminal{fill:#dcecff;stroke:#73a2d9;stroke-width:1.5}
+.enrollment-flowchart .flow-link{stroke:#47698d;stroke-width:1.7;fill:none;stroke-linejoin:round}
+.enrollment-flowchart .flow-label{font-size:14px;fill:#124f9a;paint-order:stroke;stroke:#f8fbff;stroke-width:7px;stroke-linejoin:round}
+  </style>
+</head>
+<body>
+<header>
+  <div>
+    <span class="brand">VISBODY</span>
+    <h1>训练系统流程总览</h1>
+    <p>会员可以直接训练，也可以用评估生成夸父计划。两条路径在开练、保存和报告汇合。教练处理已推送的计划审核和恢复复核。</p>
+  </div>
+</header>
+<main>
+  <nav aria-label="页面目录">
+    <a href="#overview">整体流程</a>
+    <a href="#assessment">评估与首份计划</a>
+    <a href="#cycle">夸父四周</a>
+    <a href="#recovery">不适与恢复</a>
+    <a href="#report">训练报告</a>
+    <a href="#ownership">各端职责</a>
+  </nav>
+
+  <section id="overview" class="panel">
+    <h2>两条路径，共用一套训练流程</h2>
+    <p class="subtitle">左侧是会员自主训练，右侧是由有效评估发起的夸父计划。</p>
+    <figure class="diagram" tabindex="0" aria-label="整体流程图，可横向滚动">
+      <svg viewBox="0 0 1160 633" role="img" aria-labelledby="map-title map-desc">
+        <title id="map-title">会员训练入口、夸父计划和报告的整体流程</title>
+        <desc id="map-desc">会员可直接训练，或者选择体测和 MotionStation 首评。有有效基线时可生成夸父方案，教练确认后下发第一周。两条路径统一检查训练限制，随后实际训练、保存并生成报告。教练待审期间仍可使用直接训练入口。</desc>
+        <defs>
+          <marker id="end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0 0L8 4L0 8Z" fill="#59718e"/>
+          </marker>
+        </defs>
+        <g class="edge" marker-end="url(#end)">
+          <path d="M580 72V96H293V119"/>
+          <path d="M580 72V96H867V119"/>
+          <path d="M293 189V417H386"/>
+          <path d="M867 189V213"/>
+          <path d="M741 252H293"/>
+          <path d="M867 291V314"/>
+          <path d="M867 380V417H774"/>
+          <path d="M580 452V477"/>
+          <path d="M580 535V560"/>
+        </g>
+        <rect class="node" x="407" y="16" width="346" height="56" rx="18"/>
+        <text class="label" x="580" y="51">会员打开 Visbody App</text>
+        <rect class="node" x="77" y="119" width="432" height="70" rx="13"/>
+        <text class="label" x="293" y="148">直接训练</text>
+        <text class="detail" x="293" y="172">动作、课程／模板、官方计划、自由训练</text>
+        <rect class="node" x="651" y="119" width="432" height="70" rx="13"/>
+        <text class="label" x="867" y="148">选择训练评估</text>
+        <text class="detail" x="867" y="172">按本店设备选择体测或练前评估</text>
+        <polygon class="decision" points="867,213 993,252 867,291 741,252"/>
+        <text class="label" x="867" y="259">手机已申请？</text>
+        <text class="edge-label" x="563" y="242">否 · 可以直接开练</text>
+        <text class="edge-label" x="893" y="308">是</text>
+        <rect class="node" x="651" y="314" width="432" height="66" rx="13"/>
+        <text class="label" x="867" y="342">夸父生成方案 → 教练首审</text>
+        <text class="detail" x="867" y="365">查看四周路线 · 确认后只下发第 1 周</text>
+        <rect class="decision" x="386" y="382" width="388" height="70" rx="13"/>
+        <text class="label" x="580" y="411">统一开练检查</text>
+        <text class="detail" x="580" y="434">无限制直接练 · 局部筛选 · 全局暂缓拦截</text>
+        <rect class="node" x="386" y="477" width="388" height="58" rx="13"/>
+        <text class="label" x="580" y="504">实际训练 · 完成或中途结束</text>
+        <text class="detail" x="580" y="525">MotionStation 上机执行 · 编排训练支持组间反馈</text>
+        <rect class="result" x="386" y="560" width="388" height="58" rx="13"/>
+        <text class="label" x="580" y="587">保存训练报告</text>
+        <text class="detail" x="580" y="609">按实练归档 · 有归属的夸父报告参与周期核对</text>
+      </svg>
+    </figure>
+    <p class="callout">没有做评估、报告无效或夸父仍在待审时，直接训练入口照常开放，实际开练按当前不适限制处理。暂停可在本次继续。保存后场次只读，未保存不记训练。已确认的不适独立留存。</p>
+  </section>
+
+  <section id="assessment" class="panel">
+    <h2>评估与首份计划</h2>
+    <p>「今天」提供首次引导，直接开练并保存后收起。以后从「训练 → 我的计划」或「我的 → 健康与评估」随时进入训练评估。原体测训练大纲继续独立运行。手机 App 只读取已授权的有效报告，会员在统一申请页点击「生成夸父训练计划」才提交教练。</p>
+    <details class="entry-flow"><summary>查看流程图 · 练前评估与健康档案</summary><figure class="enrollment-flow"><figcaption>从选择练前评估到返回手机申请页</figcaption>
+<svg class="enrollment-flowchart" viewBox="0 0 520 720" role="img" aria-label="健康档案校验、评估准备、设备连接、完成评估与申请计划">
+<defs><marker id="motion-health-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#47698d"/></marker></defs>
+<g class="flow-link" marker-end="url(#motion-health-arrow)">
+<path d="M151 47V75"/><path d="M151 155V223"/><path d="M262 115H315"/><path d="M409 140V185H200V223"/>
+<path d="M151 283V316"/><path d="M262 356H312"/><path d="M407 329V304H212V283"/>
+<path d="M151 396V438"/><path d="M151 490V525"/><path d="M262 565H311"/>
+<path d="M151 605V654"/><path d="M410 589V654"/>
+</g>
+<rect class="flow-terminal" x="36" y="5" width="230" height="42" rx="21"/><text x="151" y="32">手机选择「做练前评估」</text>
+<polygon class="flow-choice" points="151,75 262,115 151,155 40,115"/><text x="151" y="120">档案完整？</text>
+<text class="flow-label" x="286" y="110">否</text><text class="flow-label" x="133" y="184">是</text>
+<rect class="flow-step" x="315" y="90" width="188" height="50" rx="10"/><text x="409" y="120">填写健康档案</text>
+<text class="flow-label" x="303" y="190">保存成功</text>
+<rect class="flow-step" x="24" y="223" width="254" height="60" rx="10"/><text x="151" y="247">核对档案、版本和动作</text><text x="151" y="270">可修改健康档案</text>
+<polygon class="flow-choice" points="151,316 262,356 151,396 40,356"/><text x="151" y="361">设备已连接？</text>
+<text class="flow-label" x="287" y="351">否</text><text class="flow-label" x="131" y="416">是</text>
+<rect class="flow-step" x="312" y="329" width="190" height="54" rx="10"/><text x="407" y="361">连接 MotionStation</text>
+<rect class="flow-step" x="24" y="438" width="254" height="52" rx="10"/><text x="151" y="469">点击开始，逐项测量</text>
+<polygon class="flow-choice" points="151,525 262,565 151,605 40,565"/><text x="151" y="570">结果有效？</text>
+<text class="flow-label" x="287" y="560">否</text><text class="flow-label" x="131" y="630">是</text>
+<rect class="flow-step" x="311" y="541" width="198" height="48" rx="10"/><text x="410" y="570">保留实测结果</text>
+<rect class="flow-terminal" x="24" y="654" width="254" height="52" rx="23"/><text x="151" y="676">可前往手机申请页</text><text x="151" y="695">会员自行决定是否提交</text>
+<rect class="flow-terminal" x="311" y="654" width="198" height="52" rx="23"/><text x="410" y="685">本次不计入进度</text>
+</svg><p class="enrollment-flow-note">填写时返回、取消连接、退出准备页均不产生评估报告。只做体测或直接开练可跳过此流程。</p></figure></details>
+    <p>健康档案只在做练前评估时必填。体测、仅凭体测申请和直接训练均可跳过。设备上传报告不发起计划。旧训练大纲与新夸父计划可同时保留，各自审核、各自生效。</p>
+    <details class="entry-flow"><summary>查看流程图 · 先评估或先训练</summary><figure class="enrollment-flow"><figcaption>从首次进入到收到第 1 周训练计划</figcaption><svg class="enrollment-flowchart" viewBox="0 0 520 810" role="img" aria-label="直接开练、稍后评估、生成计划与教练确认流程">
+<defs><marker id="member-entry-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#47698d"/></marker></defs>
+<path class="flow-link" d="M260 49V68" marker-end="url(#member-entry-arrow)"/>
+<path class="flow-link" d="M178 104H133V165" marker-end="url(#member-entry-arrow)"/>
+<path class="flow-link" d="M342 104H391V165" marker-end="url(#member-entry-arrow)"/>
+<path class="flow-link" d="M133 219V253" marker-end="url(#member-entry-arrow)"/>
+<path class="flow-link" d="M391 219V253" marker-end="url(#member-entry-arrow)"/>
+<path class="flow-link" d="M286 283H242" marker-end="url(#member-entry-arrow)"/>
+<path class="flow-link" d="M133 313V345" marker-end="url(#member-entry-arrow)"/>
+<path class="flow-link" d="M242 387H293" marker-end="url(#member-entry-arrow)"/>
+<path class="flow-link" d="M133 429V456" marker-end="url(#member-entry-arrow)"/>
+<path class="flow-link" d="M133 514V545" marker-end="url(#member-entry-arrow)"/>
+<path class="flow-link" d="M242 587H293" marker-end="url(#member-entry-arrow)"/>
+<path class="flow-link" d="M133 629V661" marker-end="url(#member-entry-arrow)"/>
+<path class="flow-link" d="M133 711V747" marker-end="url(#member-entry-arrow)"/>
+<path class="flow-link" d="M242 686H293" marker-end="url(#member-entry-arrow)"/>
+<rect class="flow-terminal" x="150" y="5" width="220" height="44" rx="22"/>
+<text x="260" y="32">绑定门店，进入「今天」</text>
+<polygon class="flow-choice" points="260,68 342,104 260,140 178,104"/>
+<text x="260" y="109">会员选择</text>
+<rect class="flow-step" x="24" y="165" width="218" height="54" rx="9"/>
+<text x="133" y="187">训练评估</text>
+<text x="133" y="207">按本店设备任选一项</text>
+<rect class="flow-step" x="286" y="165" width="210" height="54" rx="9"/>
+<text x="391" y="187">普通训练，按实练保存</text>
+<text x="391" y="207">首次保存后收起首页引导</text>
+<rect class="flow-step" x="286" y="253" width="210" height="60" rx="9"/>
+<text x="391" y="278">训练 → 我的计划</text>
+<text x="391" y="298">我的 → 健康与评估</text>
+<rect class="flow-step" x="24" y="253" width="218" height="60" rx="9"/>
+<text x="133" y="278">查看当前评估结果</text>
+<text x="133" y="298">可选择再做另一项</text>
+<polygon class="flow-choice" points="133,345 242,387 133,429 24,387"/>
+<text x="133" y="392">评估有效吗？</text>
+<rect class="flow-terminal" x="293" y="361" width="210" height="52" rx="26"/>
+<text x="398" y="382">可直接训练</text>
+<text x="398" y="402">暂不生成计划</text>
+<rect class="flow-step" x="24" y="456" width="218" height="58" rx="9"/>
+<text x="133" y="480">手机展示申请依据</text>
+<text x="133" y="500">一项可用，两项合并</text>
+<polygon class="flow-choice" points="133,545 242,587 133,629 24,587"/>
+<text x="133" y="592">手机确认生成？</text>
+<rect class="flow-terminal" x="293" y="561" width="210" height="52" rx="26"/>
+<text x="398" y="582">保存报告，返回上页</text>
+<text x="398" y="602">不创建教练待办</text>
+<rect class="flow-step" x="24" y="661" width="218" height="50" rx="9"/>
+<text x="133" y="681">夸父生成方案</text>
+<text x="133" y="701">提交教练审核</text>
+<rect class="flow-terminal" x="293" y="660" width="210" height="52" rx="26"/>
+<text x="398" y="681">保留待审状态</text>
+<text x="398" y="701">日常训练照常</text>
+<rect class="flow-terminal" x="15" y="747" width="236" height="54" rx="27"/>
+<text x="133" y="769">收到第 1 周训练计划</text>
+<text x="133" y="789">按排期训练</text>
+<text class="flow-label" x="133" y="139">开始评估</text>
+<text class="flow-label" x="391" y="139">直接开练</text>
+<text class="flow-label" x="409" y="242">以后想生成计划</text>
+<text class="flow-label" x="267" y="377">否</text>
+<text class="flow-label" x="153" y="449">是</text>
+<text class="flow-label" x="267" y="577">返回</text>
+<text class="flow-label" x="153" y="650">是</text>
+<text class="flow-label" x="267" y="677">未确认</text>
+<text class="flow-label" x="165" y="737">已确认</text>
+</svg></figure></details>
+    <p class="subtitle">报告沿用体测端的会员唯一标识和所属门店绑定。按门店设备开放入口，双设备显示 0/2、1/2、2/2。任一项有效即可主动生成。普通 AI 训练不计为评估。</p>
+    <div class="table-wrap" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">有效基线</th><th scope="col">夸父使用什么</th><th scope="col">如何进入审核</th></tr></thead>
+        <tbody>
+          <tr><td>两项均无</td><td>可用日常训练功能，保留评估入口。</td><td>没有首份个性化方案或教练待办。</td></tr>
+          <tr><td>仅体测</td><td>有效体成分和可用体态数据。</td><td>会员主动生成即可送审。若有 MotionStation，可选做练前评估。</td></tr>
+          <tr><td>仅 MotionStation</td><td>按评估版本取四项有效结果。标准版各 1 组，单臂斜拉左右均测。</td><td>可直接生成。本店有体测仪时，提示结合体测会更精准。</td></tr>
+          <tr><td>两项均有效</td><td>两份报告合并作为基线，保留各自缺项和来源。</td><td>在手机统一申请页生成一份方案。提交后新增报告只归档，不重审、不改计划。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="callout">教练首审看到四周路线和第 1 周逐场处方，确认后会员收到第 1 周排期。首版审核入口为「确认并下发第 1 周」。</p>
+    <p class="links"><a href="06 训练详细需求.html#app/loop-outline">查看首份计划详细需求</a></p>
+  </section>
+
+  <section id="cycle" class="panel">
+    <h2>夸父计划如何走完四周</h2>
+    <div class="grid timeline">
+      <article class="flow-card"><span>第 1 周</span><h3>下发后按场练</h3><p>保存实练和组间反馈。改期保留原场次及周次，跳过计未练。</p></article>
+      <article class="flow-card"><span>第 2 周</span><h3>按证据提出建议</h3><p>读取首周同动作、同条件的有效训练。会员直接接受，或委托教练确认。确认即生效，只改本周尚未开练的适用场次。</p></article>
+      <article class="flow-card"><span>第 3 周</span><h3>继续已生效安排</h3><p>按审核过的路线逐周生成。待审、未处理、证据不足或建议到期，继续执行已生效处方。</p></article>
+      <article class="flow-card"><span>第 4 周</span><h3>总结后结案</h3><p>第 28 日结束时按有效完成场次总结。达标发一次复测建议，会员可去复测或不再提醒。</p></article>
+    </div>
+    <p class="callout">会员随时可以主动复测。报告入库后继续按原计划训练，主动生成的新计划成功生效才替换旧待练安排，并从新计划第 1 日开始。复测建议和报告入库无需教练处理。</p>
+    <p class="links">
+      <a href="06 训练详细需求.html#app/loop-kuafu-cycle">查看四周联动详细需求</a>
+      <a href="06 训练详细需求.html#app/loop-week2">查看第 2 周规则</a>
+      <a href="06 训练详细需求.html#app/loop-week4">查看第 4 周规则</a>
+    </p>
+  </section>
+
+  <section id="recovery" class="panel">
+    <h2>局部暂缓后如何结束和恢复</h2>
+    <div class="row-flows" aria-label="结束与恢复的三个阶段">
+      <div>
+        <article class="flow-card"><span>会员 · 本次训练</span><h3>跳过暂缓动作后保存</h3><p>只展示实际完成的内容。本场记为「已训练」，不再开放。未保存则不计本次训练。</p></article>
+        <span class="arrow" aria-hidden="true">→</span>
+        <article class="flow-card"><span>会员与教练</span><h3>会员缓解后申请复核</h3><p>等待或继续暂缓时限制仍生效。通过后只解除教练确认的范围。</p></article>
+        <span class="arrow" aria-hidden="true">→</span>
+        <article class="flow-card"><span>会员 · 后续训练</span><h3>重新检查开练限制</h3><p>已训练的原场只可回看。未保存的当日场次可从头开练，其他场次按当前限制检查。</p></article>
+      </div>
+    </div>
+    <p>明显疼、疼 · 肿或部位含「其他」时全局暂缓。独立动作按该动作判断。设备自由训练没有动作清单，有生效限制时暂停开练。</p>
+    <p class="links">
+      <a href="06 训练详细需求.html#app/loop-training-start/3">查看统一开练、局部暂缓与恢复</a>
+    </p>
+  </section>
+
+  <section id="report" class="panel">
+    <h2>训练报告怎么归档</h2>
+    <div class="grid">
+      <article class="flow-card"><h3>课程与计划训练</h3><p>按实际动作和组次记录，支持普通、AI 和混合。中途保存也只展示实练。反馈时间、动作组次和当时的已练与未练清单由教练在不适跟进中查看。</p></article>
+      <article class="flow-card"><h3>自由训练与独立 AI 动作</h3><p>力量、有氧、普拉提展示适用的整场指标。独立 AI 动作按实际次数记录，复盘按「第 X 次」定位。</p></article>
+      <article class="flow-card"><h3>首次评估</h3><p>复用日常训练报告正文，顶部标「首次评估」，可从左上角返回。「前往生成夸父计划」只打开手机申请页，会员确认后才提交。有效基线用于夸父生成方案。</p></article>
+    </div>
+    <p class="callout">「训练」首页保留最近 3 条记录。「我的 → 训练统计」按周或月查看训练量、平均本节分数和左右力量，点击记录打开原报告。首次评估与动作复测可查阅，不计入日常训练汇总。</p>
+    <p class="links"><a href="06 训练详细需求.html#app/loop-report">查看训练报告详细需求</a><a href="06 训练详细需求.html#app/history">查看训练统计与记录</a></p>
+  </section>
+
+  <section id="ownership" class="panel">
+    <h2>各端负责什么</h2>
+    <div class="table-wrap" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">端或模块</th><th scope="col">职责</th></tr></thead>
+        <tbody>
+          <tr><td>Visbody 会员 App</td><td>选训练、看计划排期、控制开练、看报告、处理建议、申请恢复及自主复测。</td></tr>
+          <tr><td>体测仪、MotionStation 和算法</td><td>绑定会员，采集评估和实练数据，输出有效指标、动作识别和可用复盘。</td></tr>
+          <tr><td>夸父</td><td>以有效评估生成计划，从本计划训练取证做周度核对，并输出总结和复测建议。</td></tr>
+          <tr><td>教练 App</td><td>审核会员主动申请的首份计划和会员委托的第 2 周建议，跟进不适、处理会员恢复申请。</td></tr>
+          <tr><td>门店及运营后台</td><td>维护门店设备、会员与负责教练的绑定，以及动作、课程与推荐计划的运营配置。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+</body>
+</html>
