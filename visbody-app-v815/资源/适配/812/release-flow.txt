@@ -1,0 +1,17 @@
+buy 解锁，USD
+outline 补充健康档案
+limited 限时免费生成
+retry 免费重试
+buy 去支付
+outline 保存并返回预览
+limited 正在解读这份报告
+retry 正在解读这份报告
+buy 支付 9.00 USD
+outline 免费生成完整内容
+buy 成功
+outline 正在生成训练大纲
+buy 正在解读这份报告
+limited 本次测量解读
+retry 本次测量解读
+outline 待教练审核
+buy 本次测量解读
