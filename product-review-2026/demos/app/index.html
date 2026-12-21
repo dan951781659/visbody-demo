@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><body><script src="resources.js"></script><script>
+window.open=()=>null;
+window.fetch=async input=>{
+ const url=decodeURIComponent(new URL(input.url||input,location.href).pathname);
+ const key=url.endsWith('.wasm')?'canvaskit.wasm':url.slice(url.indexOf('/assets/')+1);
+ if(!resources[key])return new Response('',{status:404});
+ const bytes=Uint8Array.fromBase64?Uint8Array.fromBase64(resources[key]):Uint8Array.from(atob(resources[key]),c=>c.charCodeAt(0));
+ return new Response(bytes,{headers:{'Content-Type':key.endsWith('.wasm')?'application/wasm':'application/octet-stream'}});
+};
+</script><script src="start.js"></script><script src="../bridge.js"></script>

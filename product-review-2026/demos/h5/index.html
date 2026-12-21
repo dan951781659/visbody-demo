@@ -1,0 +1,5 @@
+<meta charset="utf-8"><link rel="stylesheet" href="wellnesshub-h5-react-demo.css"><style>.flow-simulator,.device-picker-trigger{display:none!important}body{background:white}</style><script>
+function demoStorage(){const data=new Map();return {getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,String(v)),removeItem:k=>data.delete(k),clear:()=>data.clear()}}
+for(const key of ['localStorage','sessionStorage']) Object.defineProperty(window,key,{value:demoStorage()});
+localStorage.setItem('wellnesshub.session.v1','true');localStorage.setItem('wellnesshub.consent.v1','true');
+</script><div id="root"></div><script src="model.js"></script><script src="demo.js"></script><script src="../bridge.js"></script>

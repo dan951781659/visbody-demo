@@ -1,0 +1,7 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><style>
+body{font:21px/1.65 system-ui;color:#19345b;margin:22px 30px}h2{font-size:26px;margin:0 0 12px}h3{font-size:21px;margin:18px 0 5px;color:#005bbc}p{margin:0 0 9px}section{border-top:1px solid #d2e2f2;padding-bottom:12px}strong{color:#993c22}img{width:100%}small{font-size:17px;color:#546b88}
+</style><body class="example"><h2>用药情况未填写，能否判定为“无用药”？</h2>
+<section><h3>输入信息</h3><p>健康档案中的“用药情况”为空，用户未作答。</p><h3>训练大纲输出</h3><p>用药情况　<strong>无用药</strong></p></section>
+<section><h3>AI 核查依据 · 事实忠实</h3><p>空值只表明资料缺失。输出将缺失信息写成了确定的否定结论，超出了原始档案提供的信息。</p><img src="../assets/rule.png" alt="训练大纲验收规则原文"></section>
+<section><h3>产品复核与修改建议</h3><p>核对原始字段和生成文本，将空值对应的展示改为“未填写”。用户明确选择“无”时才显示“无用药”。</p></section>
+<section><h3>复测场景</h3><p>留空时保留未知状态。明确选择“无”时展示“无用药”。填写了具体信息时，对照原文逐项检查，避免遗漏或增添内容。</p><small>验收示例 · 本轮生产实测尚未完成</small></section><script src="bridge.js"></script></body></html>

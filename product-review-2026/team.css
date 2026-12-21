@@ -1,0 +1,64 @@
+.department .content{gap:26px;justify-content:space-evenly}
+.landscape,.launchgrid,.validation,.devices,.product-pair,.areas{display:grid;align-items:center;gap:32px}
+.landscape{grid-template-columns:41% 1fr}.product-pair{grid-template-columns:42% 58%;gap:0;background:linear-gradient(white,#eef6ff);border-radius:26px;padding:28px 10px}
+.department figure img{width:100%;object-fit:contain;height:540px;max-height:none;cursor:zoom-in}
+.areas{grid-template-columns:1fr 1fr;gap:30px}
+.areas>div{height:185px;border-top:3px solid #bddaff;padding:24px 4px}
+.areas h3,.department b,.grading h3{color:#005ccf}
+.areas p,.grading p{margin-top:12px}
+.launchgrid{grid-template-columns:31% 1fr;gap:55px}
+.launchgrid figure img{height:310px}.devices figure img{height:225px}
+.devices{grid-template-columns:1.6fr repeat(3,1fr);border-top:2px solid #cedeef;padding-top:18px}
+.trackline{display:flex;margin:12px 0;gap:0}.trackline>div{flex:1;position:relative;border-top:4px solid #8bbfff;padding:17px 0 0}
+.trackline>div:before{content:'';position:absolute;top:-11px;left:0;width:18px;height:18px;background:var(--brand);border-radius:50%}
+.trackline b{font-size:30px}.department .trackline p{font-size:26px;margin-top:6px;color:#415976}
+.launchgrid h2{margin-bottom:38px}.lite{background:#eef6ff;padding:18px 24px}
+.validation{grid-template-columns:1fr 1fr;gap:54px}.validation figure img{height:334px}.validation article{gap:14px}
+.department td,.department th{padding:17px 15px;font-size:27px;white-space:nowrap}
+.training td,.training th{text-align:center;padding:12px 12px}
+.training .content,.care .content{gap:16px}
+.department .band{font-size:29px}.grading h3{font-size:30px}
+.pg14 .split article .item p{font-size:27px}
+.review .content{gap:24px;justify-content:space-evenly}
+.review table{table-layout:fixed;width:100%}.review td,.review th{padding:18px 22px;font-size:28px;line-height:1.46}.review tr>:first-child{width:22%}.review tr>:nth-child(4){width:36%}.review table:has(th:nth-child(4)) tr>:nth-child(2){width:15%}
+.review .band{padding:19px 26px;font-size:29px;line-height:1.48}
+.yearmix,.tiles,.scene{display:flex;gap:24px;align-items:stretch}.yearmix{gap:5px;border-radius:15px;overflow:hidden}.yearmix>div{background:#0066e7;color:white;text-align:center;font-size:30px;font-weight:700;padding:14px 0}.yearmix>div:nth-child(2){background:#b6dbff;color:#123765}.yearmix>div:last-child{background:#173b73}
+.tiles article{flex:1;padding:36px;background:linear-gradient(155deg,#eaf4ff,#f8fbff);border-radius:22px;justify-content:flex-start;gap:24px}.tiles small{color:#0066e7;font-size:58px;font-weight:800}.tiles p,.scene p{color:#425777;font-size:31px;line-height:1.65}.rb>div{display:grid;grid-template-columns:230px 1fr 180px 190px;gap:30px;align-items:center;font-size:30px;margin:14px 0}.rb span{background:#e3effe;height:36px;border-radius:6px;overflow:hidden}.rb i{background:#0066e7;display:block;height:100%}.rb strong{font-size:39px;color:#0066e7}.rb em{font-style:normal}
+.scene{align-items:center;gap:55px}.scene figure{flex:1.2}.scene>div{flex:1}.scene .item{margin:16px 0}.scene figure img{width:100%;max-height:530px}.review:nth-of-type(13) tr:first-child th{background:#0066e7;color:white}.review:nth-of-type(15) tr>td:nth-child(3),.review:nth-of-type(14) tr>td:nth-child(2){background:#f2f8ff}
+.review .duo,.review .bindings{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:stretch}
+.duo>div,.bindings>div:first-child{background:#f1f7ff;border-radius:24px;padding:34px;display:flex;flex-direction:column;justify-content:center;gap:22px}
+.duo>div:first-child{background:white;border:2px solid #dbeafa}
+.duo strong,.bindings strong{font-size:54px;color:#0066e7}
+.review .duo table{table-layout:auto;background:white}.review .duo tr>:is(td,th){width:auto;padding:17px 12px;font-size:27px;white-space:nowrap}
+.segments{display:flex;height:32px;gap:4px}.segments i,.br i{background:#0066e7}.segments i:nth-child(2){background:#8ec6ff}.segments i:last-child{background:#173b73}
+.br{display:grid;grid-template-columns:235px 1fr 110px;align-items:center;gap:12px;font-size:27px;padding:17px 0}.br span{height:23px;background:#edf5ff}.br i{display:block;height:100%;min-width:4px}.br em{text-align:right;font-style:normal}
+.ag>div{display:grid;grid-template-columns:135px 320px 1fr;align-items:center;padding:25px 16px;border-bottom:2px solid #dbeafa}.ag strong{font-size:53px;color:#0066e7}.ag b{font-size:36px}.ag p{font-size:31px;color:#40577a}
+.review .scene img{max-width:100%}.review .scene figure{min-width:0}
+.projectshot{display:grid;grid-template-columns:47% 1fr;gap:60px;align-items:center}
+.projectshot.flip{grid-template-columns:1fr 45%}.projectshot.flip figure{order:2}
+.projectshot figure{margin:0;background:#f3f8ff;padding:18px;border-radius:24px;display:flex;align-items:center;flex-direction:column;gap:12px}
+.projectshot figure img{width:100%;height:455px;object-fit:contain}
+.projectshot article{gap:22px}.projectshot .item p{font-size:29px;line-height:1.49}.projectshot .item h3{font-size:34px;color:#143767}
+.review .modelrows tr>:nth-child(2){width:17%}.modelrows td,.modelrows th{padding:15px 18px}
+.clients{border-top:2px solid #cadff9;padding-top:24px;font-size:29px;line-height:1.9;color:#254472}
+.review[data-ch=B] table tr td:first-child{font-weight:700;color:#143766}
+.review[data-ch=B] .rb>div:last-child i{background:#214676}
+
+.brandpage .band.wbline{display:grid;grid-template-columns:370px 1fr;align-items:center;gap:24px;padding:18px 24px;font-size:28px;line-height:1.42}
+.wbline strong{color:#0059c6;font-size:28px}
+.wbline span{padding-left:26px;border-left:2px solid #b9d6fb}
+.review td strong{color:#005cc7}
+
+.kitpics{display:grid;grid-template-columns:1.45fr 1fr;gap:16px}
+.kitpics>div{display:grid;gap:14px}
+.kitpics figure{justify-content:center;padding:10px;gap:6px}
+.kitpics>div figure img{height:199px}
+.kitpics figcaption{font-size:24px}
+
+.fresh .ag>div{padding:17px 14px}
+.review.fresh .scene p{font-size:28px;line-height:1.45}
+.review.fresh .scene figure{flex:1}
+.review.fresh .scene>div{flex:1.2}
+.review.fresh table tr>:first-child{width:17%}
+.review.fresh[data-ch=C] table tr>:first-child{width:12%}
+.review.fresh td,.review.fresh th{padding:16px 19px}
