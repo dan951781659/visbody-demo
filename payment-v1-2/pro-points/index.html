@@ -1222,7 +1222,7 @@
       }
     }
   </style>
-<link rel="stylesheet" href="./platform.css"><link rel="stylesheet" href="../shared/cpay-desktop.css?v=12-release"></head>
+<link rel="stylesheet" href="./platform.css"><link rel="stylesheet" href="../shared/cpay-desktop.css?v=integrated"></head>
 <body>
   <div class="app">
     <aside class="sidebar">
@@ -1314,7 +1314,7 @@
     </div>
   </div>
 
-  <script src="./rollout.js"></script><script src="../shared/cpay.js?v=12-release"></script><script src="../shared/offers.js?v=12"></script><script src="../shared/cpay-desktop.js?v=12-release"></script>
+  <script src="./rollout.js"></script><script src="../shared/cpay.js?v=integrated"></script><script src="../shared/offers.js?v=12"></script><script src="../shared/cpay-desktop.js?v=integrated"></script>
   <script>
     const plan = {
       monthPrice: 129,
@@ -1328,6 +1328,7 @@
 
     const savedConfig = JSON.parse(localStorage.getItem('wellnesshub-pro-points-demo-v1') || 'null');
     if (savedConfig) {
+      if(savedConfig.prices)[plan.monthPrice,plan.yearPrice,plan.foreverPrice]=savedConfig.prices;
       [plan.monthPoints, plan.yearPoints, plan.foreverPoints] = savedConfig.grants;
       plan.packPrices = Object.fromEntries(savedConfig.tiers.map(row => [row.qty, row.cny]));
     }
@@ -1335,16 +1336,9 @@
     const packOptions = Object.keys(plan.packPrices).map(Number);
     const defaultPack = packOptions.includes(5000) ? 5000 : packOptions[0];
 
-    /** 积分包列表副文案（面向门店管理员，与当前单次扣减规则一致：解读 10 / 大纲 70 / 对话 1） */
-    const packPurchaseCopy = {
-      1000:
-        '按当前规则约可支持 100 次「AI 报告解读」，或约 14 次「AI 个性化训练大纲」，或约 1000 次「AI 自由对话」场景扣减。',
-      5000:
-        '适合测量与跟练较多的门店作月度补充；也可覆盖多次训练大纲与日常报告解读组合使用。',
-      10000:
-        '适合多设备、高频使用 AI 能力的门店，减少多次下单操作；积分与套餐获赠积分合并计算。'
-    };
-
+    const packPurchaseCopy = Object.fromEntries(packOptions.map(n=>[n,`可用于 ${Math.floor(n/CPay.costs().ai)} 次解读或 ${Math.floor(n/CPay.costs().training)} 次大纲，按实际使用扣分。`]));
+    const isBranch=()=>CPay.state().role==='branch';
+    function canPack(){return !isBranch()&&!isExpired()}
     const devices = [
       { id: 'm30', name: 'Visbody-M30', store: '【测试】西安测试', sn: 'M0C0123456789145', openedAt: '2025-05-15 14:58:40', proExpire: '2026-05-15 08:00:00', expire: '2026-12-24 23:59:59', status: '已激活' },
       { id: 's30', name: 'Visbody-S30', store: '【测试】西安测试', sn: '57123456789136', openedAt: '2025-07-19 11:43:34', proExpire: '2026-08-14 08:00:00', expire: '2026-12-24 23:59:59', status: '已激活' },
@@ -1879,7 +1873,8 @@
     }
 
     function renewPaidAmount() {
-      return Math.max(0, renewSubtotal() - (getSelectedCoupon().discount || 0));
+      const n=totalSelectedDevices(),rate=n<=5?1:n<=10?.95:n<=20?.9:n<=30?.85:.8;
+      return Number(Math.max(0,renewSubtotal()*rate-(getSelectedCoupon().discount||0)).toFixed(2));
     }
 
     function renewAwardPoints() {
@@ -1937,7 +1932,7 @@
       state.selectedPack = defaultPack;
       state.selectedDeviceIds = ['m30'];
       state.usageRows = buildUsageRows(sceneKey);
-      state.paymentRows = [...(CPay.state().hubBills||[]),...buildPaymentRows(sceneKey)];
+      state.paymentRows = [...(CPay.state().hubBills||[]).filter(o=>!isBranch()||o.store==='演示子门店'),...buildPaymentRows(sceneKey).filter(o=>!isBranch()||o.type!=='pack')];
       state.activePaymentId = state.paymentRows[0]?.id || '';
       state.page = 'account';
       state.modal = null;
@@ -2001,12 +1996,13 @@
         openModal('expired');
         return;
       }
+      if(state.scene==='normal')state.balance=CPay.balance('customer')-CPay.reserved('customer');
       if (state.balance < feature.points) {
         state.pendingFeatureId = id;
         openModal('insufficient');
         return;
       }
-      if(state.scene==='normal'){pointsRollout.add({id:'hub-'+Date.now(),source:'Hub AI 消耗',name:feature.usageTitle,points:-feature.points,time:new Date().toLocaleString()});lastRolloutBalance=pointsRollout.balance()}
+      if(state.scene==='normal'){pointsRollout.add({id:'hub-'+Date.now(),source:'Hub AI 消耗',store:isBranch()?'演示子门店':'演示总门店',name:feature.usageTitle,points:-feature.points,time:new Date().toLocaleString()});lastRolloutBalance=pointsRollout.balance()}
       state.balance -= feature.points;
       state.used30 += feature.points;
       state.usageRows.unshift({
@@ -2053,7 +2049,7 @@
         const key=id+'-'+d.id,points=renewUnitPoints(),previous=CPay.state().hubBills?.flatMap(r=>r.detail.awards||[]).find(x=>x.device===d.id);
         const start=wasExpired?'2026-03-25':previous?.end||d.proExpire.slice(0,10);
         const due=start>(CPay.state().cycleDate||'2026-03-25')?start:(CPay.state().cycleDate||'2026-03-25');
-        const entry={id:key,device:d.id,source:'套餐赠分',name:orderNo+' · '+d.name,points,time:due,end:state.selectedCycle==='forever'?'永久':nextExpiry(due,extendDays).slice(0,10)};
+        const entry={id:key,device:d.id,store:d.store,source:'套餐赠分',name:orderNo+' · '+d.name,points,time:due,end:state.selectedCycle==='forever'?'永久':nextExpiry(due,extendDays).slice(0,10)};
         if(due<=(CPay.state().cycleDate||'2026-03-25'))pointsRollout.add(entry);
         return entry
       });
@@ -2088,7 +2084,7 @@
         state.selectedCouponId = 'none';
       }
       if(state.paymentRows[0]?.id===id&&/^(renew|pack)-/.test(id)){
-        const s=CPay.state();s.hubBills=[state.paymentRows[0],...(s.hubBills||[]).filter(r=>r.id!==id)];CPay.save(s)
+        state.paymentRows[0].store=isBranch()?'演示子门店':'演示总门店';const s=CPay.state();s.hubBills=[state.paymentRows[0],...(s.hubBills||[]).filter(r=>r.id!==id)];CPay.save(s)
       }
       state.activePaymentId = id;
       state.page = 'paymentDetail';
@@ -2096,11 +2092,18 @@
     }
 
     function confirmPack() {
-      const id = `pack-${Date.now()}`;
-      const orderNo = `${Date.now()}`.slice(-18);
-      const price = plan.packPrices[state.selectedPack];
-      if (isExpired() || !Number.isFinite(price)) return;
-      pointsRollout.add({id,source:'积分包购买',name:orderNo,points:state.selectedPack,time:new Date().toLocaleString()});lastRolloutBalance=pointsRollout.balance();state.balance += state.selectedPack;
+      const shared=CPay.state(),old=shared.pendingPack;
+      const orderNo=old?.orderNo||String(Date.now()),id='pack-'+orderNo;
+      const quantity=old?.quantity??state.selectedPack,price=old?.price??plan.packPrices[quantity];
+      if (!canPack() || (state.page!=='pack'&&state.modal!=='pack') || !Number.isFinite(price)||price<=0) return;
+      if(shared.packCheck==='checking'){
+        if(!old){shared.pendingPack={orderNo,quantity,price};CPay.save(shared)}
+        renderPackPage();return;
+      }
+      delete shared.pendingPack;
+      if(shared.packCheck==='failure'){CPay.save(shared);renderPackPage();document.querySelector('#packFeedback').textContent='未收到款项，未发放积分。请重新确认后支付。';return}
+      if(!pointsRollout.add({id,source:'积分包购买',name:orderNo,points:quantity,time:new Date().toLocaleString()}))return;
+      CPay.save(shared);lastRolloutBalance=pointsRollout.balance();state.balance+=quantity;
       state.paymentRows.unshift({
         id,
         orderNo,
@@ -2111,13 +2114,13 @@
         payTime: '2026-03-25 10:28:18',
         type: 'pack',
         detail: {
-          packSize: `${state.selectedPack} 积分包`,
-          points: state.selectedPack,
+          packSize: `${quantity} 积分包`,
+          points: quantity,
           subtotal: `¥${price.toFixed(2)}`
         }
       });
       if(state.paymentRows[0]?.id===id&&/^(renew|pack)-/.test(id)){
-        const s=CPay.state();s.hubBills=[state.paymentRows[0],...(s.hubBills||[]).filter(r=>r.id!==id)];CPay.save(s)
+        state.paymentRows[0].store=isBranch()?'演示子门店':'演示总门店';const s=CPay.state();s.hubBills=[state.paymentRows[0],...(s.hubBills||[]).filter(r=>r.id!==id)];CPay.save(s)
       }
       state.activePaymentId = id;
       closeModal();
@@ -2222,9 +2225,9 @@
 
           <div class="summary-grid">
             <div class="summary-card">
-              <div class="label">当前积分余额</div>
+              <div class="label">当前可用积分</div>
               <div class="value">${state.balance}</div>
-              <div class="meta">可用积分 · 预留 ${CPay.reserved("customer")} 分</div>
+              <div class="meta">${isBranch()?"子门店共享 · 补购请联系总店<br>":""}账面 ${state.balance+CPay.reserved("customer")} 分 · 预留 ${CPay.reserved("customer")} 分</div>
             </div>
             <div class="summary-card">
               <div class="label">Pro 到期时间</div>
@@ -2318,7 +2321,7 @@
         btn.onclick = () => goRenew(btn.getAttribute('data-renew-device'));
       });
       document.getElementById('goUsageFromSnapshot').onclick = () => openPage('usage');
-      if (!isExpired()) {
+      if(!canPack())document.getElementById('openPackBtn').remove();else {
         document.getElementById('openPackBtn').onclick = () => openPage('pack');
       }
     }
@@ -2384,7 +2387,7 @@
 
               <button type="button" class="btn light" id="renewCouponBtn">优惠券 · ${getSelectedCoupon().name}</button>
               <div class="renew-tip-banner">
-                已选 <strong>${n}</strong> 台设备，优惠 <strong>¥${(renewSubtotal() - renewPaidAmount()).toFixed(2)}</strong>，实付 <strong>¥${renewPaidAmount().toFixed(2)}</strong>，预计到账 <strong>${renewAwardPoints()}</strong> 积分。
+                已选 <strong>${n}</strong> 台设备，原价 ¥${renewSubtotal().toFixed(2)}，优惠 <strong>¥${(renewSubtotal() - renewPaidAmount()).toFixed(2)}</strong>，实付 <strong>¥${renewPaidAmount().toFixed(2)}</strong>，预计到账 <strong>${renewAwardPoints()}</strong> 积分。
               </div>
 
               <div class="renew-actions">
@@ -2436,7 +2439,7 @@
                     <div class="rules-card">
                       <strong>套餐计费</strong><br />
                       应付金额按所选套餐单价、勾选设备台数，并结合阶梯折扣计算。<br />
-                      示例：10 台设备、单价 100 元、9 折时，合计约为 10 × 100 × 0.9 = 900 元（以支付页为准）。<br />
+                      示例：10 台设备、单价 100 元、9.5 折时，合计约为 10 × 100 × 0.95 = 950 元（以支付页为准）。<br />
                       若设备 Basic 版到期早于本次升级日，仅需补缴至 Basic 有效期的差价，无额外费用。<br />
                       阶梯折扣参考：
                       <table class="rules-table">
@@ -2481,7 +2484,9 @@
 
     function renderPackPage() {
       const page = document.getElementById('pagePack');
-      page.classList.toggle('active', state.page === 'pack');
+      page.classList.toggle('active', state.page === 'pack');if(!canPack()){page.replaceChildren();return}
+      const pending=CPay.state().pendingPack;
+      if(pending)state.selectedPack=pending.quantity;
       page.innerHTML = `
         <div class="pack-wrap">
           <div class="page-head">
@@ -2505,12 +2510,13 @@
           </div>
 
           <div class="renew-tip-banner" style="margin-top:16px;">
-            本次到账 <strong>${state.selectedPack}</strong> 积分，应付金额 <strong>¥${plan.packPrices[state.selectedPack]}</strong>。
+            <span id="packFeedback" role="status">${pending?'订单 '+pending.orderNo+' 正在查款，未到账前请勿重复支付。':'确认支付后到账。'}</span>
+            预计到账 <strong>${state.selectedPack}</strong> 积分，应付金额 <strong>¥${pending?.price??plan.packPrices[state.selectedPack]}</strong>。
           </div>
 
           <div class="renew-actions">
             <button class="btn light" id="packCancelPageBtn">取消</button>
-            <button class="btn primary" id="packConfirmPageBtn">确认并支付</button>
+            <button class="btn primary" id="packConfirmPageBtn">${pending?"查询支付结果":"确认并支付"}</button>
           </div>
         </div>
       `;
@@ -2518,7 +2524,7 @@
       document.getElementById('packBack').onclick = () => openPage('account');
       page.querySelectorAll('[data-pack-page]').forEach((el) => {
         el.onclick = () => {
-          state.selectedPack = Number(el.getAttribute('data-pack-page'));
+          if(pending)return;state.selectedPack = Number(el.getAttribute('data-pack-page'));
           renderPackPage();
         };
       });
@@ -2558,8 +2564,9 @@
 
           ${state.scene === 'normal' && pointsRollout.customerEntries().length ? `
             <div class="table-card" id="rolloutReceipts">
-              <strong>积分到账与 C 端服务消耗记录</strong>
-              <table class="feature-table"><thead><tr><th>时间</th><th>来源</th><th>活动／服务名称</th><th>积分变动</th></tr></thead><tbody>${pointsRollout.customerEntries().map(entry => `<tr><td>${escAttr(entry.time || '—')}</td><td>${escAttr(entry.source)}</td><td>${escAttr(entry.name || '—')}</td><td>${Number(entry.points)>0?'+':''}${Number(entry.points)}</td></tr>`).join('')}</tbody></table>
+              <strong>共享积分流水</strong>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0"><input aria-label="流水日期" type="date" id="billDate"><select id="billStore" aria-label="门店"><option value="">全部门店</option></select><select id="billSource" aria-label="来源"><option value="">全部来源</option></select></div>
+              <div style="overflow:auto"><table class="feature-table"><thead><tr><th>时间</th><th>门店</th><th>来源</th><th>活动／服务</th><th>关联单号</th><th>积分变动</th><th>账面余额</th></tr></thead><tbody id="billRows"></tbody></table></div>
             </div>
           ` : ''}
 
@@ -2981,7 +2988,7 @@
         const feature = currentFeature(state.pendingFeatureId);
         modal.innerHTML = `
           <h3>积分不足</h3>
-          <p>当前可用积分不足以完成本次「${feature.usageTitle}」。购买积分包后积分立即到账，可马上继续使用；若您还需要为新设备开通 Pro 或延长多台设备服务周期，请前往设备管理选择套餐。</p>
+          <p>当前可用积分不足以完成本次「${feature.usageTitle}」。${isBranch()?"请联系总门店补购积分。":"购买积分包后积分立即到账，可马上继续使用。"}若您还需要为新设备开通 Pro 或延长多台设备服务周期，请前往设备管理选择套餐。</p>
           <div class="modal-summary">
             当前可用积分：<strong>${state.balance}</strong><br />
             本次需要：<strong>${feature.points}</strong> 积分
@@ -2997,7 +3004,7 @@
           closeModal();
           goRenew();
         };
-        document.getElementById('insufficientPackBtn').onclick = () => {
+        if(!canPack())document.getElementById('insufficientPackBtn').remove();else document.getElementById('insufficientPackBtn').onclick = () => {
           closeModal();
           openPage('pack');
         };
@@ -3027,6 +3034,7 @@
 
     window.cpNavigate = (page) => { state.page=page; render(); };
     function render() {
+      if(!canPack()){if(state.page==='pack')state.page='account';if(state.modal==='pack')state.modal=null}
       if(state.scene==='normal')state.balance=CPay.balance('customer')-CPay.reserved('customer');
       renderSceneSwitch();
       renderSimulateSwitch();
@@ -3035,6 +3043,24 @@
       renderRenewPage();
       renderPackPage();
       renderUsagePage();
+      const rows=document.querySelector('#billRows');
+      if(rows){
+        let total=420;
+        const entries=pointsRollout.customerEntries().map(e=>({...e,store:e.store||(e.id==='cpay-EX22-2-ai'?'演示子门店':'演示总门店'),balance:total+=Number(e.points)})).filter(e=>!isBranch()||e.store==='演示子门店').reverse();
+        const [date,shop,source]=['billDate','billStore','billSource'].map(id=>document.getElementById(id));
+        for(const e of entries)for(const [box,val] of [[shop,e.store],[source,e.source]])if(val&&![...box.options].some(o=>o.value===val))box.add(new Option(val,val));
+        function showLedger(){
+          rows.replaceChildren();
+          for(const e of entries){
+            const d=String(e.time||'').split(' ')[0].split(/[/-]/).map(x=>x.padStart(2,'0')).join('-');
+            if(date.value&&date.value!==d||shop.value&&shop.value!==e.store||source.value&&source.value!==e.source)continue;
+            const tr=rows.insertRow();
+            for(const v of [e.time,e.store,e.source,e.name,e.orderId||e.name?.match(/^\d{8,}/)?.[0]||e.id,(e.points>0?'+':'')+e.points,e.balance])tr.insertCell().textContent=v??'—';
+          }
+          if(!rows.rows.length){const c=rows.insertRow().insertCell();c.colSpan=7;c.textContent='暂无符合条件的流水'}
+        }
+        date.onchange=shop.onchange=source.onchange=showLedger;showLedger();
+      }
       renderPaymentsPage();
       renderPaymentDetailPage();
       renderModal();
@@ -3077,7 +3103,7 @@
     if(location.hash.startsWith("#cpay-")) window.cpNavigate(location.hash.slice(1));
     let lastRolloutBalance = pointsRollout.balance();
     window.addEventListener('storage', event => {
-      if(event.key===CPay.KEY&&['account','usage','payments','paymentDetail'].includes(state.page)){render();return}if (event.key !== pointsRollout.key) return;
+      if(event.key==='wellnesshub-pro-points-demo-v1'){location.reload();return}if(event.key===CPay.KEY&&['account','usage','payments','paymentDetail','pack','cpay-store'].includes(state.page)){render();return}if (event.key !== pointsRollout.key) return;
       const balance = pointsRollout.balance();
       if (state.scene === 'normal') {
         state.balance += balance - lastRolloutBalance;

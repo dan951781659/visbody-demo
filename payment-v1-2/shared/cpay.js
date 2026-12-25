@@ -8,48 +8,66 @@ function read(key,fallback){try{return JSON.parse(localStorage.getItem(key))||fa
 function state(){
  const s={...defaults(),...read(KEY,{})};
  for(const o of s.orders){
+  if(o.example&&o.id==='EX22-2')o.store='演示子门店';
   if(o.activityId)o.deadline ||= s.activities.find(a=>a.id===o.activityId)?.end;
   if(o.status==='paid'&&o.deadline&&localMinute(o.customer)>=o.deadline)
    for(const i of o.items)if(i.status==='ready'&&!i.started)i.status='expired';
-  if(o.status==='pending'&&o.until&&Date.now()>=o.until)o.status='cancelled';
+  if(['pending','failed'].includes(o.status)&&o.until&&Date.now()>=o.until)o.status='checking';
   if(o.status==='paid'&&o.pauseReason?.includes('到期'))delete o.pauseReason;
  }
  return s
 }
 function save(s){localStorage.setItem(KEY,JSON.stringify(s));global.dispatchEvent?.(new Event('cpay-change'));return s;}
-function costs(){const c=read(POINTS,{}).consume;return {ai:c?.[0]??10,training:c?.[1]??70};} // existing app defaults, not newly approved rates
+function costs(){
+ const c=read(POINTS,{consume:[10,70,1]}).consume;
+ if(!Array.isArray(c)||c.length!==3||!c.every(n=>Number.isSafeInteger(n)&&n>0))throw Error('请在积分模式配置中补齐各项正整数分值');
+ return {ai:c[0],training:c[1]};
+} // existing app defaults, not newly approved rates
 function balance(account){if(account==='platform')return state().platformBudget-state().orders.flatMap(o=>o.items).filter(i=>i.account==='platform'&&i.status==='done').reduce((n,i)=>n+i.points,0);const total=420+read(LEDGER,[]).filter(e=>!e.customerId||e.customerId==='10086').reduce((n,e)=>n+e.points,0);return state().pro?total:reserved('customer');}
-function reserved(account){return state().orders.filter(o=>['pending','paid'].includes(o.status)&&o.customer==='10086'&&!o.refundRequest).flatMap(o=>o.items).filter(i=>i.account===account&&['failed','ready'].includes(i.status)).reduce((n,i)=>n+i.points,0);}
+function reserved(account){return state().orders.filter(o=>['pending','failed','checking','paid'].includes(o.status)&&o.customer==='10086'&&!o.refundRequest).flatMap(o=>o.items).filter(i=>i.account===account&&['failed','ready'].includes(i.status)).reduce((n,i)=>n+i.points,0);}
 function effective(s=state()){return s.mode==='platform'?'platform':s.mode==='customer'&&s.enabled?'customer':'off';}
 function validatePrice(p){return ['single','bundle'].includes(p.sale)&&['USD','CNY','EUR'].includes(p.currency)&&['ai','training','bundle'].every(k=>Number.isFinite(p[k])&&p[k]>0&&Math.abs(Math.round(p[k]*100)-p[k]*100)<0.000001);}
 function validSubject(v){return !!v&&['name','country','address','email'].every(k=>String(v[k]||'').trim())&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email);}
 function paused(o,s=state()){return o.status!=='paid'&&o.mode!=='platform'&&!s.pro;}
 function canGenerate(s=state()){return s.syncAI&&(s.mode==='platform'?s.platformReady:s.pro);}
-function orders(scope='admin',user='review-user'){return state().orders.filter(o=>!o.coach&&(scope==='admin'||o.customer==='10086'&&(scope!=='user'||o.user===user)));}
-function update(patch,actor){const s=state();if(patch.customer&&!validatePrice(patch.customer)||patch.platform&&!validatePrice(patch.platform))throw Error('价格必须为大于 0、最多两位小数的金额。');if(patch.enabled===true&&(!s.pro||s.mode!=='customer'||!validSubject(patch.subject||s.subject)))throw Error('须有有效 Pro，并填写完整收款主体信息和有效联系邮箱。');if(patch.subject)patch.merchant=validSubject(patch.subject);const before=JSON.stringify({mode:s.mode,customer:s.customer,platform:s.platform});if(patch.pro===true&&!s.pro&&actor==='客户续费成功'){
+function orders(scope='admin',user='review-user'){const s=state();return s.orders.filter(o=>!o.coach&&(scope!=='customer'||s.role!=='branch'||o.store==='演示子门店')&&(scope==='admin'||o.customer==='10086'&&(scope!=='user'||o.user===user)));}
+function update(patch,actor){const s=state();if(s.role==='branch'&&['enabled','customer','subject','syncAI'].some(k=>k in patch))throw Error('仅总门店管理员可修改平台配置。');if(patch.customer&&!validatePrice(patch.customer)||patch.platform&&!validatePrice(patch.platform))throw Error('价格必须为大于 0、最多两位小数的金额。');if(patch.enabled===true&&(!s.pro||s.mode!=='customer'||!validSubject(patch.subject||s.subject)))throw Error('须有有效 Pro，并填写完整收款主体信息和有效联系邮箱。');if(patch.subject)patch.merchant=validSubject(patch.subject);const before=JSON.stringify({mode:s.mode,customer:s.customer,platform:s.platform});if(patch.pro===true&&!s.pro&&actor==='客户续费成功'){
  const ledger=read(LEDGER,[]),total=420+ledger.filter(e=>!e.customerId||e.customerId==='10086').reduce((n,e)=>n+e.points,0);
  const excess=total-reserved('customer');if(excess>0){ledger.push({id:'expiry-'+Date.now(),source:'到期清零',name:'保留原单预留',time:new Date().toLocaleString(),points:-excess});localStorage.setItem(LEDGER,JSON.stringify(ledger))}
-}Object.assign(s,patch);s.revision++;s.audit.unshift({time:new Date().toLocaleString('zh-CN'),actor,action:'更新配置',before,revision:s.revision});s.orders.filter(o=>['pending','failed'].includes(o.status)).forEach(o=>o.status='cancelled');return save(s);}
+}Object.assign(s,patch);s.revision++;s.audit.unshift({time:new Date().toLocaleString('zh-CN'),actor,action:'更新配置',before,revision:s.revision});s.orders.filter(o=>!o.example&&['pending','failed'].includes(o.status)).forEach(o=>o.status='cancelled');return save(s);}
 function find(report,type){return state().orders.find(o=>o.customer==='10086'&&o.user==='review-user'&&!o.refundRequest&&o.report===report&&o.status==='paid'&&o.items.some(i=>i.type===type&&!['refunded','expired'].includes(i.status)));}
-function available(type,report,prior){const old=find(report,type);if(old){const item=old.items.find(i=>i.type===type);if(item.status!=='done'&&(paused(old)||old.refundRequest))throw Error('服务已暂停；续费后恢复可用权益。');return {order:old};}const s=state(),mode=effective(s),cfg=mode==='platform'?s.platform:s.customer;
-if(!s.syncAI)throw Error('门店尚未开启移动端查看 AI 内容。');
+function available(type,report,prior){
+ if(state().orders.some(o=>o.status==='checking'&&o.report===report&&o.customer==='10086'&&o.user==='review-user'&&o.items.some(i=>i.type===type)))throw Error('支付结果确认中，请勿重复下单。');const old=find(report,type);if(old){const item=old.items.find(i=>i.type===type);if(item.status!=='done'&&(paused(old)||old.refundRequest))throw Error('服务已暂停；续费后恢复可用权益。');return {order:old};}const s=state(),mode=effective(s),cfg=mode==='platform'?s.platform:s.customer;
+if(mode==='off')throw Error('门店未开放自助购买，请查看教练已发布的内容。');if(!s.syncAI)throw Error('门店尚未开启移动端查看 AI 内容。');
 if(mode!=='platform'&&!s.pro)throw Error('门店 Pro 不可用，暂不能提供新服务。');
 if(mode==='customer'&&!s.merchant)throw Error('门店收款账户暂不可用。');
 if(mode==='platform'&&!s.platformReady)throw Error('维塑积分授权尚未配置，暂不能创建订单。');
 const types=mode!=='off'&&cfg.sale==='bundle'?['ai','training'].filter(t=>t===type||!find(report,t)):[type],account=mode==='platform'?'platform':'customer',c=costs(),points=types.reduce((n,t)=>n+c[t],0);
 
-if(s.reviewScene==='quota'||balance(account)-reserved(account)+((prior?.status==='pending'?prior:null)?.items.filter(i=>i.account===account).reduce((n,i)=>n+i.points,0)||0)<points)throw Error('当前服务额度不足，请联系门店；尚未扣款。');
+if(types.includes('training')&&!s.healthReady)throw Error('请先补齐健康档案。');
+if(!Number.isFinite(cfg[types.length===2?'bundle':type])||cfg[types.length===2?'bundle':type]<=0)throw Error('请先补齐服务单价。');
+if(s.reviewScene==='quota'||balance(account)-reserved(account)+((prior)?.items.filter(i=>i.account===account).reduce((n,i)=>n+i.points,0)||0)<points)throw Error('当前服务额度不足，请联系门店；尚未扣款。');
 return {mode,cfg,types,account,c};}
-function create(type,report,promo){const s=state();const prior=s.orders.find(o=>o.customer==='10086'&&o.user==='review-user'&&o.report===report&&['pending','failed'].includes(o.status)&&o.revision===s.revision&&o.items.some(i=>i.type===type));if(prior?.status==='failed')prior.status='cancelled';if(prior?.status==='pending'&&!promo?.free){if(paused(prior))throw Error('PRO 已到期，不能继续购买。');return prior;}const a=available(type,report,prior?.status==='pending'?prior:null);if(a.order)return a.order;
-const product=a.types.length===2?'bundle':type;const o={id:'CP'+Date.now()+Math.random().toString(36).slice(2,6),report,customer:'10086',store:'演示总门店',user:'review-user',product,label:labels[product],mode:a.mode,merchant:a.mode==='platform'?'维塑':s.subject.name,subject:JSON.parse(JSON.stringify(a.mode==='platform'?{name:'维塑'}:s.subject)),amount:a.mode==='off'?0:a.cfg[product],currency:a.cfg.currency,revision:s.revision,until:Date.now()+900000,status:a.mode==='off'?'paid':'pending',created:new Date().toLocaleString('zh-CN'),items:a.types.map(t=>({type:t,status:'ready',points:a.c[t],account:a.account})),refund:0};if(promo?.free){
+function create(type,report,promo){const s=state();const prior=s.orders.find(o=>o.customer==='10086'&&o.user==='review-user'&&o.report===report&&['pending','failed'].includes(o.status)&&o.revision===s.revision&&o.items.some(i=>i.type===type));if(prior&&!promo?.free){if(paused(prior))throw Error('PRO 已到期，不能继续购买。');return prior;}const a=available(type,report,prior);if(a.order)return a.order;
+const product=a.types.length===2?'bundle':type;const o={id:'CP'+Date.now()+Math.random().toString(36).slice(2,6),report,customer:'10086',store:s.role==='branch'?'演示子门店':'演示总门店',user:'review-user',product,label:labels[product],mode:a.mode,merchant:a.mode==='platform'?'维塑':s.subject.name,subject:JSON.parse(JSON.stringify(a.mode==='platform'?{name:'维塑'}:s.subject)),amount:a.mode==='off'?0:a.cfg[product],currency:a.cfg.currency,revision:s.revision,until:Date.now()+900000,status:a.mode==='off'?'paid':'pending',created:new Date().toLocaleString('zh-CN'),items:a.types.map(t=>({type:t,status:'ready',points:a.c[t],account:a.account})),refund:0};if(promo?.free){
  const current=promotion({date:promo.reportDate},product,s);
  if(!current.free||current.activityId!==promo.activityId)serviceError('priceChanged');
  if(prior)prior.status='cancelled';
  Object.assign(o,{deadline:current.end,activityId:current.activityId,activityName:current.activityName,original:o.amount,discount:o.amount,amount:0,status:'paid'});
  }
- s.orders.unshift(o);save(s);return o;}
-function pay(id,outcome='success',method='card'){const s=state(),o=s.orders.find(o=>o.id===id);if(!o)throw Error('订单不存在');if(o.status==='paid')return o;if(!['pending','failed'].includes(o.status))throw Error('订单已关闭，请重新确认价格。');if(paused(o))throw Error('PRO 已到期，不能继续支付。');if(outcome==='failed'){o.status='failed';save(s);return o;}const mode=effective(s);if(o.revision!==s.revision||mode!==o.mode)throw Error('配置已变更，请重新下单。');if(o.mode==='customer'&&(!s.pro||!s.merchant)||o.mode==='platform'&&!s.platformReady)throw Error('当前收款或交付条件不可用。');if(o.inputSnapshot&&promotion(o.inputSnapshot,o.product,s).free)serviceError('priceChanged');if(s.reviewScene==='quota'||!s.syncAI||balance(o.items[0].account)-reserved(o.items[0].account)<0)throw Error('服务额度不足或门店暂停服务，尚未扣款。');o.paymentMethod=method;o.status='paid';o.paidAt=new Date().toLocaleString('zh-CN');save(s);return o;}
-function generate(id,type,success=true){const s=state(),o=s.orders.find(o=>o.id===id),i=o?.items.find(i=>i.type===type);if(!o||o.status!=='paid'||!i||i.status==='refunded')throw Error('无可用的服务权益');if(i.status==='done')return o;if(paused(o)||o.refundRequest)throw Error('服务暂停：PRO 已到期或退款处理中。');if(i.status==='expired')throw Error('该项限免已过期');i.started=true;if(!success){i.status='failed';save(s);return o;}const entryId=`cpay-${id}-${type}`;if(i.account==='customer'){const ledger=read(LEDGER,[]);if(!ledger.some(e=>e.id===entryId)){ledger.push({id:entryId,customerId:o.customer,source:o.coach?'教练生成':'C 端服务消耗',name:labels[type],orderId:id,points:-i.points,time:new Date().toLocaleString('zh-CN')});localStorage.setItem(LEDGER,JSON.stringify(ledger));}}i.status='done';if(type==='training'&&!o.coach&&s.auditTraining!==false)i.review='待审核';i.completedAt=new Date().toLocaleString('zh-CN');save(s);return o;}
+ s.orders.unshift(o);save(s);return o.activityId?dispatchNew(o):o;}
+function reconcile(id,received){
+ const s=state(),o=s.orders.find(o=>o.id===id);
+ if(!o||o.status!=='checking'||typeof received!=='boolean')throw Error('仅可处理查款中的订单');
+ if(!received){o.status='cancelled';save(s);return o}
+ o.paidAt=new Date().toLocaleString('zh-CN');o.status='paid';save(s);return dispatchNew(o);
+}
+function dispatchNew(o,failType){
+ for(const item of o.items)generate(o.id,item.type,item.type!==failType);
+ return state().orders.find(x=>x.id===o.id);
+}
+function pay(id,outcome='success',method='card',failType=null){const s=state(),o=s.orders.find(o=>o.id===id);if(!o)throw Error('订单不存在');if(o.status==='paid')return o;if(!['pending','failed'].includes(o.status))throw Error('订单已关闭，请重新确认价格。');if(paused(o))throw Error('PRO 已到期，不能继续支付。');if(outcome==='failed'){o.status='failed';save(s);return o;}const mode=effective(s);if(o.revision!==s.revision||mode!==o.mode)throw Error('配置已变更，请重新下单。');if(o.mode==='customer'&&(!s.pro||!s.merchant)||o.mode==='platform'&&!s.platformReady)throw Error('当前收款或交付条件不可用。');if(o.inputSnapshot&&promotion(o.inputSnapshot,o.product,s).free)serviceError('priceChanged');if(s.reviewScene==='quota'||!s.syncAI||balance(o.items[0].account)-reserved(o.items[0].account)<0)throw Error('服务额度不足或门店暂停服务，尚未扣款。');o.paymentMethod=method;o.status='paid';o.paidAt=new Date().toLocaleString('zh-CN');save(s);return dispatchNew(o,failType);}
+function generate(id,type,success=true){const s=state(),o=s.orders.find(o=>o.id===id),i=o?.items.find(i=>i.type===type);if(!o||o.status!=='paid'||!i||i.status==='refunded')throw Error('无可用的服务权益');if(i.status==='done')return o;if(paused(o)||o.refundRequest)throw Error('服务暂停：PRO 已到期或退款处理中。');if(i.status==='expired')throw Error('该项限免已过期');i.started=true;i.acceptedAt ||= new Date().toLocaleString('zh-CN');if(!success){i.status='failed';save(s);return o;}const entryId=`cpay-${id}-${type}`;if(i.account==='customer'){const ledger=read(LEDGER,[]);if(!ledger.some(e=>e.id===entryId)){ledger.push({id:entryId,customerId:o.customer,store:o.store,source:o.coach?'教练生成':'C 端服务消耗',name:labels[type],orderId:id,points:-i.points,time:new Date().toLocaleString('zh-CN')});localStorage.setItem(LEDGER,JSON.stringify(ledger));}}i.status='done';if(type==='training'&&!o.coach&&s.auditTraining!==false)i.review='待审核';i.completedAt=new Date().toLocaleString('zh-CN');save(s);return o;}
 function cancel(id){const s=state(),o=s.orders.find(o=>o.id===id);if(['pending','failed'].includes(o?.status)){o.status='cancelled';save(s);}}
 function refund(id){const s=state(),o=s.orders.find(o=>o.id===id);if(!o||o.status!=='paid')return;if(o.items.some(i=>i.status==='done'))throw Error('含已交付服务，须人工确认退款范围。');o.status='refunded';if(o.refundRequest)o.refundRequest.status='已退款';o.refund=o.amount;o.items.forEach(i=>i.status='refunded');save(s);}
 function requestRefund(id){const s=state(),o=s.orders.find(o=>o.id===id);if(!o||o.status!=='paid'||o.items.every(i=>i.status==='done'))throw Error('没有可申请退款的未交付服务');if(o.refundRequest)return o;o.refundRequest={status:'待审核',time:new Date().toLocaleString('zh-CN'),scope:o.items.filter(i=>i.status!=='done').map(i=>i.type),amount:o.items.some(i=>i.status==='done')?null:o.amount};save(s);return o;}
@@ -111,7 +129,7 @@ function checkActivity(s,a){
 }
 function activity(a,action='save'){
  const s=state(),old=s.activities.find(x=>x.id===a.id);
- if(a.id&&!old)throw Error('活动已变更');
+ if(s.role==='branch'&&(old||a).mode==='customer')throw Error('仅总门店管理员可配置限免。');if(a.id&&!old)throw Error('活动已变更');
  if(old?.mode==='customer'&&(!s.pro||effective(s)!=='customer'))throw Error('当前不可编辑门店活动');
  if(old&&action==='stop'){old.status='stopped';save(s);return;}
  if(old&&old.status!=='pending'&&phase(old,s)!=='未开始')throw Error('活动生效后仅可停用');
@@ -164,21 +182,21 @@ function readFull(id,type){const o=orders('user').find(o=>o.id===id),i=o?.items.
 function generateFull(id,type,success=true){const o=orders('user').find(o=>o.id===id);if(!o?.inputSnapshot)serviceError('unavailable');generate(id,type,success);if(!success)return null;let full=readFull(id,type);if(full)return full;const s=state(),input=o.inputSnapshot,t=publicCopy(input.locale),pub=orderSummary(id,type);const sections=type==='ai'?[{title:t.dimensions,body:input.modules.slice(1).map(m=>m.title+' · '+m.finding).join('\n\n')||t.actionsBody,metrics:input.modules.slice(1).flatMap(m=>m.metrics||[])},{title:t.priority,body:t.priorityBody},{title:t.actions,body:t.actionsBody}]:[{title:t.schedule,body:t.scheduleBody,blocks:input.trainingTemplate?.phases?.slice(1).map(p=>({title:p.weeks+' · '+p.name,body:p.desc}))},{title:t.practice,body:t.practiceBody,blocks:input.trainingTemplate?.exercises?.map(x=>({title:x.name+' · '+x.rx,body:x.tip}))},{title:t.progress,body:t.progressBody}];full={report:o.report,type,chapters:[...(pub?.chapters||[]),...sections],notice:t.notice};const latest=state();latest.results={...latest.results,[id+':'+type]:full};save(latest);return full;}
 function queryPayment(id){return orders('user').find(o=>o.id===id)||null;}
 
-function itemText(i){return i.review||({expired:'已过期',ready:'待使用',done:'已交付',failed:'失败可重试',refunded:'已退款'})[i.status]||i.status}
+function itemText(i){return i.review||({expired:'已过期',ready:'尚未受理',done:'已交付',failed:'失败可重试',refunded:'已退款'})[i.status]||i.status}
 function coachAI(report){
  const s=state();if(!s.pro)throw Error('仅可处理会员已有订单');
  const old=find(report,'ai');if(old)return old;
- if(s.orders.some(o=>o.report===report&&o.status==='pending'&&o.items.some(i=>i.type==='ai')))throw Error('会员正在支付，请稍后查看');
+ if(s.orders.some(o=>o.report===report&&['pending','failed','checking'].includes(o.status)&&o.items.some(i=>i.type==='ai')))throw Error('会员正在支付，请稍后查看');
  const points=costs().ai;if(balance('customer')-reserved('customer')<points)throw Error('客户积分不足');
- const id='COACH'+Date.now();s.orders.unshift({id,report,coach:true,label:labels.ai,product:'ai',customer:'10086',user:'review-user',store:'演示总门店',mode:'off',merchant:'门店教练',created:new Date().toLocaleString('zh-CN'),amount:0,status:'paid',items:[{type:'ai',status:'ready',account:'customer',points}]});
+ const id='COACH'+Date.now();s.orders.unshift({id,report,coach:true,label:labels.ai,product:'ai',customer:'10086',user:'review-user',store:s.role==='branch'?'演示子门店':'演示总门店',mode:'off',merchant:'门店教练',created:new Date().toLocaleString('zh-CN'),amount:0,status:'paid',items:[{type:'ai',status:'ready',account:'customer',points}]});
  save(s);return generate(id,'ai')
 }
 function review(id,action,note){
- const s=state(),o=s.orders.find(o=>o.id===id&&o.customer==='10086'&&o.status==='paid'&&!o.refundRequest),i=o?.items.find(i=>i.type==='training'&&i.status==='done'&&i.review&&i.review!=='已发布');
+ const s=state(),o=s.orders.find(o=>o.id===id&&o.customer==='10086'&&(s.role!=='branch'||o.store==='演示子门店')&&o.status==='paid'&&!o.refundRequest),i=o?.items.find(i=>i.type==='training'&&i.status==='done'&&i.review&&i.review!=='已发布');
  if(!i)throw Error('任务已更新');
  if(action==='转派')i.owner=note;
  else {i.note=note;i.review=action==='发布'?'已发布':action==='退回修订'?'待修订':'待审核'}
  s.audit.unshift({id,action,time:new Date().toISOString()});save(s)
 }
-global.CPay={review,itemText,coachAI,phase,activity,claims,scene,clearScene,badge,localMinute,zones,publicCopy,getSummary,getQuote,createFromSummary,orderSummary,readFull,generateFull,queryPayment,KEY,labels,state,save,update,costs,balance,reserved,effective,find,available,create,pay,generate,cancel,refund,reset,validSubject,paused,canGenerate,orders,requestRefund,seedExamples,resetExamples};
+global.CPay={reconcile,promotion,review,itemText,coachAI,phase,activity,claims,scene,clearScene,badge,localMinute,zones,publicCopy,getSummary,getQuote,createFromSummary,orderSummary,readFull,generateFull,queryPayment,KEY,labels,state,save,update,costs,balance,reserved,effective,find,available,create,pay,generate,cancel,refund,reset,validSubject,paused,canGenerate,orders,requestRefund,seedExamples,resetExamples};
 })(typeof window!=='undefined'?window:globalThis);
